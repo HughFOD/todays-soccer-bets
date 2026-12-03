@@ -16553,3 +16553,852 @@ fetched_at,id,league,kickoff,home,away,site,h,d,a
 2026-12-02T02:58-05:00,15e64ed6ae8d265124512edb7b2f415a,Nations League,2027-03-27T19:45:00Z,Republic of Ireland,Croatia,betmgm,4.2,3.5,1.85
 2026-12-02T02:58-05:00,12edfcb24921dde76db7adc9d66f5c1e,Nations League,2027-03-27T19:45:00Z,Netherlands,Portugal,betmgm,2.35,3.6,2.75
 2026-12-02T02:58-05:00,b7402b6f4b06efbd083d19129cb51714,Nations League,2027-03-27T19:45:00Z,Slovenia,Wales,betmgm,2.55,3.5,2.55
+2026-12-03T07:35-05:00,0c1ccc010b185ada698661a21316696c,Premier League,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,fanduel,1.77,3.7,4.6
+2026-12-03T07:35-05:00,0c1ccc010b185ada698661a21316696c,Premier League,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,fanatics,1.74,3.65,4.75
+2026-12-03T07:35-05:00,0c1ccc010b185ada698661a21316696c,Premier League,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,draftkings,1.77,3.8,4.6
+2026-12-03T07:35-05:00,0c1ccc010b185ada698661a21316696c,Premier League,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,williamhill_us,1.71,3.65,4.5
+2026-12-03T07:35-05:00,04d179c8e39e54b01cb2a4477a92b5f5,Premier League,2026-12-05T12:30:00Z,Chelsea,Liverpool,fanatics,3.3,3.8,2.05
+2026-12-03T07:35-05:00,04d179c8e39e54b01cb2a4477a92b5f5,Premier League,2026-12-05T12:30:00Z,Chelsea,Liverpool,draftkings,3.35,3.85,2.05
+2026-12-03T07:35-05:00,04d179c8e39e54b01cb2a4477a92b5f5,Premier League,2026-12-05T12:30:00Z,Chelsea,Liverpool,fanduel,3.4,3.8,2.0
+2026-12-03T07:35-05:00,04d179c8e39e54b01cb2a4477a92b5f5,Premier League,2026-12-05T12:30:00Z,Chelsea,Liverpool,williamhill_us,3.2,3.75,2.03
+2026-12-03T07:35-05:00,c1b32a69a95876364c09e6c6fbae8a18,Premier League,2026-12-05T15:00:00Z,Aston Villa,Crystal Palace,fanatics,1.69,4.1,4.75
+2026-12-03T07:35-05:00,c1b32a69a95876364c09e6c6fbae8a18,Premier League,2026-12-05T15:00:00Z,Aston Villa,Crystal Palace,draftkings,1.69,4.2,4.7
+2026-12-03T07:35-05:00,c1b32a69a95876364c09e6c6fbae8a18,Premier League,2026-12-05T15:00:00Z,Aston Villa,Crystal Palace,fanduel,1.62,4.0,4.8
+2026-12-03T07:35-05:00,c1b32a69a95876364c09e6c6fbae8a18,Premier League,2026-12-05T15:00:00Z,Aston Villa,Crystal Palace,williamhill_us,1.66,4.05,4.5
+2026-12-03T07:35-05:00,88d35821624d281c227d9e8d6aa4e2b8,Premier League,2026-12-05T15:00:00Z,Bournemouth,Hull City,fanatics,1.4,5.0,7.0
+2026-12-03T07:35-05:00,88d35821624d281c227d9e8d6aa4e2b8,Premier League,2026-12-05T15:00:00Z,Bournemouth,Hull City,draftkings,1.4,5.0,7.5
+2026-12-03T07:35-05:00,88d35821624d281c227d9e8d6aa4e2b8,Premier League,2026-12-05T15:00:00Z,Bournemouth,Hull City,fanduel,1.37,4.9,7.5
+2026-12-03T07:35-05:00,88d35821624d281c227d9e8d6aa4e2b8,Premier League,2026-12-05T15:00:00Z,Bournemouth,Hull City,williamhill_us,1.38,4.9,7.25
+2026-12-03T07:35-05:00,fead8c029f933d58e55e0bd36236e87e,Premier League,2026-12-05T15:00:00Z,Manchester United,Coventry City,fanatics,1.48,4.75,5.75
+2026-12-03T07:35-05:00,fead8c029f933d58e55e0bd36236e87e,Premier League,2026-12-05T15:00:00Z,Manchester United,Coventry City,draftkings,1.51,4.7,5.75
+2026-12-03T07:35-05:00,fead8c029f933d58e55e0bd36236e87e,Premier League,2026-12-05T15:00:00Z,Manchester United,Coventry City,fanduel,1.48,4.6,5.8
+2026-12-03T07:35-05:00,fead8c029f933d58e55e0bd36236e87e,Premier League,2026-12-05T15:00:00Z,Manchester United,Coventry City,williamhill_us,1.49,4.6,5.75
+2026-12-03T07:35-05:00,d9b748c2294aa4a1c25edef3545c3dc1,Premier League,2026-12-05T15:00:00Z,Leeds United,Ipswich Town,fanatics,1.48,4.5,6.5
+2026-12-03T07:35-05:00,d9b748c2294aa4a1c25edef3545c3dc1,Premier League,2026-12-05T15:00:00Z,Leeds United,Ipswich Town,draftkings,1.47,4.6,6.5
+2026-12-03T07:35-05:00,d9b748c2294aa4a1c25edef3545c3dc1,Premier League,2026-12-05T15:00:00Z,Leeds United,Ipswich Town,fanduel,1.4,4.6,6.5
+2026-12-03T07:35-05:00,d9b748c2294aa4a1c25edef3545c3dc1,Premier League,2026-12-05T15:00:00Z,Leeds United,Ipswich Town,williamhill_us,1.46,4.5,6.25
+2026-12-03T07:35-05:00,dfaf905afe62b3d0dbfe1757da362f21,Premier League,2026-12-05T17:30:00Z,Nottingham Forest,Brighton and Hove Albion,fanatics,2.85,3.4,2.4
+2026-12-03T07:35-05:00,dfaf905afe62b3d0dbfe1757da362f21,Premier League,2026-12-05T17:30:00Z,Nottingham Forest,Brighton and Hove Albion,draftkings,2.85,3.4,2.5
+2026-12-03T07:35-05:00,dfaf905afe62b3d0dbfe1757da362f21,Premier League,2026-12-05T17:30:00Z,Nottingham Forest,Brighton and Hove Albion,fanduel,2.8,3.3,2.45
+2026-12-03T07:35-05:00,dfaf905afe62b3d0dbfe1757da362f21,Premier League,2026-12-05T17:30:00Z,Nottingham Forest,Brighton and Hove Albion,williamhill_us,2.77,3.35,2.4
+2026-12-03T07:35-05:00,0914c4bf6d6a0d17ddd946b34b4e8912,Premier League,2026-12-05T20:00:00Z,Brentford,Manchester City,fanatics,3.3,3.8,2.0
+2026-12-03T07:35-05:00,0914c4bf6d6a0d17ddd946b34b4e8912,Premier League,2026-12-05T20:00:00Z,Brentford,Manchester City,draftkings,3.35,4.0,2.0
+2026-12-03T07:35-05:00,0914c4bf6d6a0d17ddd946b34b4e8912,Premier League,2026-12-05T20:00:00Z,Brentford,Manchester City,fanduel,3.3,3.9,2.0
+2026-12-03T07:35-05:00,0914c4bf6d6a0d17ddd946b34b4e8912,Premier League,2026-12-05T20:00:00Z,Brentford,Manchester City,williamhill_us,3.25,3.85,1.94
+2026-12-03T07:35-05:00,b8725d38e30dcd0b3f19e689a65387d9,Premier League,2026-12-06T14:00:00Z,Everton,Fulham,fanatics,2.3,3.4,3.0
+2026-12-03T07:35-05:00,b8725d38e30dcd0b3f19e689a65387d9,Premier League,2026-12-06T14:00:00Z,Everton,Fulham,draftkings,2.4,3.4,2.9
+2026-12-03T07:35-05:00,b8725d38e30dcd0b3f19e689a65387d9,Premier League,2026-12-06T14:00:00Z,Everton,Fulham,fanduel,2.3,3.3,3.0
+2026-12-03T07:35-05:00,b8725d38e30dcd0b3f19e689a65387d9,Premier League,2026-12-06T14:00:00Z,Everton,Fulham,williamhill_us,2.3,3.3,2.94
+2026-12-03T07:35-05:00,e6ead961d2200d2a81bb31c2e3e4b09b,Premier League,2026-12-06T14:00:00Z,Newcastle United,Sunderland,fanatics,1.74,3.8,4.75
+2026-12-03T07:35-05:00,e6ead961d2200d2a81bb31c2e3e4b09b,Premier League,2026-12-06T14:00:00Z,Newcastle United,Sunderland,draftkings,1.74,3.8,4.6
+2026-12-03T07:35-05:00,e6ead961d2200d2a81bb31c2e3e4b09b,Premier League,2026-12-06T14:00:00Z,Newcastle United,Sunderland,fanduel,1.65,3.8,4.7
+2026-12-03T07:35-05:00,e6ead961d2200d2a81bb31c2e3e4b09b,Premier League,2026-12-06T14:00:00Z,Newcastle United,Sunderland,williamhill_us,1.74,3.75,4.4
+2026-12-03T07:35-05:00,cd691e8b28d5b604d02299341205b52c,Premier League,2026-12-06T16:30:00Z,Tottenham Hotspur,Arsenal,fanatics,3.5,3.4,2.05
+2026-12-03T07:35-05:00,cd691e8b28d5b604d02299341205b52c,Premier League,2026-12-06T16:30:00Z,Tottenham Hotspur,Arsenal,draftkings,3.55,3.5,2.05
+2026-12-03T07:35-05:00,cd691e8b28d5b604d02299341205b52c,Premier League,2026-12-06T16:30:00Z,Tottenham Hotspur,Arsenal,fanduel,3.6,3.4,2.05
+2026-12-03T07:35-05:00,cd691e8b28d5b604d02299341205b52c,Premier League,2026-12-06T16:30:00Z,Tottenham Hotspur,Arsenal,williamhill_us,3.55,3.45,1.97
+2026-12-03T07:35-05:00,801891db3ea7475f18fd0a6454759397,Premier League,2026-12-12T15:00:00Z,Fulham,Brentford,fanatics,2.6,3.5,2.5
+2026-12-03T07:35-05:00,801891db3ea7475f18fd0a6454759397,Premier League,2026-12-12T15:00:00Z,Fulham,Brentford,fanduel,2.5,3.6,2.6
+2026-12-03T07:35-05:00,801891db3ea7475f18fd0a6454759397,Premier League,2026-12-12T15:00:00Z,Fulham,Brentford,draftkings,2.5,3.55,2.6
+2026-12-03T07:35-05:00,719efb642d4e7a8c77f8eb9bd37e0039,Premier League,2026-12-12T15:00:00Z,Ipswich Town,Newcastle United,fanatics,3.1,3.6,2.2
+2026-12-03T07:35-05:00,719efb642d4e7a8c77f8eb9bd37e0039,Premier League,2026-12-12T15:00:00Z,Ipswich Town,Newcastle United,fanduel,3.0,3.6,2.2
+2026-12-03T07:35-05:00,719efb642d4e7a8c77f8eb9bd37e0039,Premier League,2026-12-12T15:00:00Z,Ipswich Town,Newcastle United,draftkings,2.95,3.55,2.2
+2026-12-03T07:35-05:00,6531f078db2bf0b53d3ea3c067f0ea9d,Premier League,2026-12-12T15:00:00Z,Liverpool,Leeds United,fanatics,1.69,4.0,4.75
+2026-12-03T07:35-05:00,6531f078db2bf0b53d3ea3c067f0ea9d,Premier League,2026-12-12T15:00:00Z,Liverpool,Leeds United,fanduel,1.62,4.0,4.7
+2026-12-03T07:35-05:00,6531f078db2bf0b53d3ea3c067f0ea9d,Premier League,2026-12-12T15:00:00Z,Liverpool,Leeds United,draftkings,1.65,4.0,4.8
+2026-12-03T07:35-05:00,6f104e29ae14ebba34d3b1059afbb51b,Premier League,2026-12-12T17:30:00Z,Manchester City,Chelsea,fanatics,1.48,4.75,5.75
+2026-12-03T07:35-05:00,6f104e29ae14ebba34d3b1059afbb51b,Premier League,2026-12-12T17:30:00Z,Manchester City,Chelsea,fanduel,1.43,4.9,5.8
+2026-12-03T07:35-05:00,6f104e29ae14ebba34d3b1059afbb51b,Premier League,2026-12-12T17:30:00Z,Manchester City,Chelsea,draftkings,1.48,4.7,5.5
+2026-12-03T07:35-05:00,2c8e89da011b4cea07b855999e1af51d,Premier League,2026-12-13T14:00:00Z,Arsenal,Bournemouth,fanatics,1.59,4.1,5.5
+2026-12-03T07:35-05:00,2c8e89da011b4cea07b855999e1af51d,Premier League,2026-12-13T14:00:00Z,Arsenal,Bournemouth,fanduel,1.51,4.3,5.7
+2026-12-03T07:35-05:00,2c8e89da011b4cea07b855999e1af51d,Premier League,2026-12-13T14:00:00Z,Arsenal,Bournemouth,draftkings,1.57,4.1,5.25
+2026-12-03T07:35-05:00,4ca33aecfb8b326b3972b8d72f3ee179,Premier League,2026-12-13T14:00:00Z,Brighton and Hove Albion,Everton,fanatics,1.62,4.1,5.25
+2026-12-03T07:35-05:00,4ca33aecfb8b326b3972b8d72f3ee179,Premier League,2026-12-13T14:00:00Z,Brighton and Hove Albion,Everton,fanduel,1.59,4.2,5.2
+2026-12-03T07:35-05:00,4ca33aecfb8b326b3972b8d72f3ee179,Premier League,2026-12-13T14:00:00Z,Brighton and Hove Albion,Everton,draftkings,1.61,4.1,5.0
+2026-12-03T07:35-05:00,34d1c7380c6c304f12e434c3c87e430f,Premier League,2026-12-13T14:00:00Z,Sunderland,Nottingham Forest,fanatics,3.2,3.3,2.3
+2026-12-03T07:35-05:00,34d1c7380c6c304f12e434c3c87e430f,Premier League,2026-12-13T14:00:00Z,Sunderland,Nottingham Forest,draftkings,3.05,3.2,2.35
+2026-12-03T07:35-05:00,df7807df6be2c01cc46b590122c1cd7c,Premier League,2026-12-13T16:30:00Z,Coventry City,Aston Villa,fanatics,3.6,3.8,1.95
+2026-12-03T07:35-05:00,df7807df6be2c01cc46b590122c1cd7c,Premier League,2026-12-13T16:30:00Z,Coventry City,Aston Villa,fanduel,3.7,3.8,1.87
+2026-12-03T07:35-05:00,df7807df6be2c01cc46b590122c1cd7c,Premier League,2026-12-13T16:30:00Z,Coventry City,Aston Villa,draftkings,3.65,3.75,1.87
+2026-12-03T07:35-05:00,547d4be26857a5298eebdcb3e90b2ffa,Premier League,2026-12-13T19:00:00Z,Crystal Palace,Manchester United,fanatics,3.4,3.8,2.0
+2026-12-03T07:35-05:00,547d4be26857a5298eebdcb3e90b2ffa,Premier League,2026-12-13T19:00:00Z,Crystal Palace,Manchester United,fanduel,3.4,3.8,2.0
+2026-12-03T07:35-05:00,547d4be26857a5298eebdcb3e90b2ffa,Premier League,2026-12-13T19:00:00Z,Crystal Palace,Manchester United,draftkings,3.3,3.7,2.0
+2026-12-03T07:35-05:00,3687b7421ae896a7d4f204ac3a424207,Premier League,2026-12-14T20:00:00Z,Hull City,Tottenham Hotspur,fanatics,5.0,4.1,1.62
+2026-12-03T07:35-05:00,3687b7421ae896a7d4f204ac3a424207,Premier League,2026-12-14T20:00:00Z,Hull City,Tottenham Hotspur,fanduel,5.1,4.2,1.59
+2026-12-03T07:35-05:00,3687b7421ae896a7d4f204ac3a424207,Premier League,2026-12-14T20:00:00Z,Hull City,Tottenham Hotspur,draftkings,5.0,4.1,1.59
+2026-12-03T07:35-05:00,0c1ccc010b185ada698661a21316696c,Premier League,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,kalshi,1.7644,3.6603,4.5106
+2026-12-03T07:35-05:00,0c1ccc010b185ada698661a21316696c,Premier League,2026-12-03T20:00:00Z,Tottenham Hotspur,Fulham,polymarket,1.7799,3.7126,4.5791
+2026-12-03T07:35-05:00,04d179c8e39e54b01cb2a4477a92b5f5,Premier League,2026-12-05T12:30:00Z,Chelsea,Liverpool,kalshi,3.2866,3.8005,2.0071
+2026-12-03T07:35-05:00,04d179c8e39e54b01cb2a4477a92b5f5,Premier League,2026-12-05T12:30:00Z,Chelsea,Liverpool,polymarket,3.3317,3.8554,2.0274
+2026-12-03T07:35-05:00,c1b32a69a95876364c09e6c6fbae8a18,Premier League,2026-12-05T15:00:00Z,Aston Villa,Crystal Palace,kalshi,1.671,4.1275,4.7348
+2026-12-03T07:35-05:00,c1b32a69a95876364c09e6c6fbae8a18,Premier League,2026-12-05T15:00:00Z,Aston Villa,Crystal Palace,polymarket,1.6847,4.1887,4.5791
+2026-12-03T07:35-05:00,88d35821624d281c227d9e8d6aa4e2b8,Premier League,2026-12-05T15:00:00Z,Bournemouth,Hull City,kalshi,1.4005,4.9778,7.8467
+2026-12-03T07:35-05:00,88d35821624d281c227d9e8d6aa4e2b8,Premier League,2026-12-05T15:00:00Z,Bournemouth,Hull City,polymarket,1.4088,5.0553,7.9789
+2026-12-03T07:35-05:00,fead8c029f933d58e55e0bd36236e87e,Premier League,2026-12-05T15:00:00Z,Manchester United,Coventry City,kalshi,1.5218,4.5106,5.5572
+2026-12-03T07:35-05:00,fead8c029f933d58e55e0bd36236e87e,Premier League,2026-12-05T15:00:00Z,Manchester United,Coventry City,polymarket,1.5325,4.5791,5.6457
+2026-12-03T07:35-05:00,d9b748c2294aa4a1c25edef3545c3dc1,Premier League,2026-12-05T15:00:00Z,Leeds United,Ipswich Town,kalshi,1.4378,4.7348,6.7346
+2026-12-03T07:35-05:00,d9b748c2294aa4a1c25edef3545c3dc1,Premier League,2026-12-05T15:00:00Z,Leeds United,Ipswich Town,polymarket,1.4469,4.5791,7.3694
+2026-12-03T07:35-05:00,dfaf905afe62b3d0dbfe1757da362f21,Premier League,2026-12-05T17:30:00Z,Nottingham Forest,Brighton and Hove Albion,kalshi,2.8102,3.2866,2.4553
+2026-12-03T07:35-05:00,dfaf905afe62b3d0dbfe1757da362f21,Premier League,2026-12-05T17:30:00Z,Nottingham Forest,Brighton and Hove Albion,polymarket,2.8461,3.3317,2.4843
+2026-12-03T07:35-05:00,0914c4bf6d6a0d17ddd946b34b4e8912,Premier League,2026-12-05T20:00:00Z,Brentford,Manchester City,kalshi,3.2866,3.9593,2.0071
+2026-12-03T07:35-05:00,0914c4bf6d6a0d17ddd946b34b4e8912,Premier League,2026-12-05T20:00:00Z,Brentford,Manchester City,polymarket,3.3317,4.0173,2.0274
+2026-12-03T07:35-05:00,b8725d38e30dcd0b3f19e689a65387d9,Premier League,2026-12-06T14:00:00Z,Everton,Fulham,kalshi,2.3432,3.3987,2.9783
+2026-12-03T07:35-05:00,b8725d38e30dcd0b3f19e689a65387d9,Premier League,2026-12-06T14:00:00Z,Everton,Fulham,polymarket,2.3701,3.3317,3.0175
+2026-12-03T07:35-05:00,e6ead961d2200d2a81bb31c2e3e4b09b,Premier League,2026-12-06T14:00:00Z,Newcastle United,Sunderland,kalshi,1.7364,3.6603,4.7348
+2026-12-03T07:35-05:00,e6ead961d2200d2a81bb31c2e3e4b09b,Premier League,2026-12-06T14:00:00Z,Newcastle United,Sunderland,polymarket,1.7514,3.8554,4.8077
+2026-12-03T07:35-05:00,cd691e8b28d5b604d02299341205b52c,Premier League,2026-12-06T16:30:00Z,Tottenham Hotspur,Arsenal,kalshi,3.5202,3.3987,2.0537
+2026-12-03T07:35-05:00,cd691e8b28d5b604d02299341205b52c,Premier League,2026-12-06T16:30:00Z,Tottenham Hotspur,Arsenal,polymarket,3.5698,3.446,2.075
+2026-12-03T07:35-05:00,801891db3ea7475f18fd0a6454759397,Premier League,2026-12-12T15:00:00Z,Fulham,Brentford,kalshi,2.5206,3.5202,2.586
+2026-12-03T07:35-05:00,719efb642d4e7a8c77f8eb9bd37e0039,Premier League,2026-12-12T15:00:00Z,Ipswich Town,Newcastle United,kalshi,2.9783,3.5202,2.2405
+2026-12-03T07:35-05:00,6531f078db2bf0b53d3ea3c067f0ea9d,Premier League,2026-12-12T15:00:00Z,Liverpool,Leeds United,kalshi,1.671,4.1275,4.7348
+2026-12-03T07:35-05:00,6f104e29ae14ebba34d3b1059afbb51b,Premier League,2026-12-12T17:30:00Z,Manchester City,Chelsea,kalshi,1.5031,4.7348,5.9029
+2026-12-03T07:35-05:00,2c8e89da011b4cea07b855999e1af51d,Premier League,2026-12-13T14:00:00Z,Arsenal,Bournemouth,kalshi,1.5684,4.1275,5.5572
+2026-12-03T07:35-05:00,4ca33aecfb8b326b3972b8d72f3ee179,Premier League,2026-12-13T14:00:00Z,Brighton and Hove Albion,Everton,kalshi,1.6244,3.9593,4.9778
+2026-12-03T07:35-05:00,34d1c7380c6c304f12e434c3c87e430f,Premier League,2026-12-13T14:00:00Z,Sunderland,Nottingham Forest,kalshi,3.0811,3.1745,2.3432
+2026-12-03T07:35-05:00,df7807df6be2c01cc46b590122c1cd7c,Premier League,2026-12-13T16:30:00Z,Coventry City,Aston Villa,kalshi,3.5202,3.6603,1.895
+2026-12-03T07:35-05:00,547d4be26857a5298eebdcb3e90b2ffa,Premier League,2026-12-13T19:00:00Z,Crystal Palace,Manchester United,kalshi,3.2866,3.6603,2.0071
+2026-12-03T07:35-05:00,3687b7421ae896a7d4f204ac3a424207,Premier League,2026-12-14T20:00:00Z,Hull City,Tottenham Hotspur,kalshi,4.9778,3.9593,1.5964
+2026-12-03T07:35-05:00,bb7e0cbeb7030e0c954aa0aeb5d1e8ee,Championship,2026-12-04T20:00:00Z,Sheffield United,West Ham United,betmgm,3.1,3.4,2.25
+2026-12-03T07:35-05:00,bb7e0cbeb7030e0c954aa0aeb5d1e8ee,Championship,2026-12-04T20:00:00Z,Sheffield United,West Ham United,fanatics,3.1,3.4,2.25
+2026-12-03T07:35-05:00,bb7e0cbeb7030e0c954aa0aeb5d1e8ee,Championship,2026-12-04T20:00:00Z,Sheffield United,West Ham United,draftkings,3.05,3.45,2.3
+2026-12-03T07:35-05:00,bb7e0cbeb7030e0c954aa0aeb5d1e8ee,Championship,2026-12-04T20:00:00Z,Sheffield United,West Ham United,fanduel,3.0,3.4,2.3
+2026-12-03T07:35-05:00,9473461a334be2eeb784cd2bf45636ca,Championship,2026-12-05T12:30:00Z,Bolton Wanderers,Blackburn Rovers,betmgm,2.3,3.6,2.85
+2026-12-03T07:35-05:00,9473461a334be2eeb784cd2bf45636ca,Championship,2026-12-05T12:30:00Z,Bolton Wanderers,Blackburn Rovers,fanatics,2.3,3.6,2.85
+2026-12-03T07:35-05:00,9473461a334be2eeb784cd2bf45636ca,Championship,2026-12-05T12:30:00Z,Bolton Wanderers,Blackburn Rovers,draftkings,2.35,3.6,2.95
+2026-12-03T07:35-05:00,9473461a334be2eeb784cd2bf45636ca,Championship,2026-12-05T12:30:00Z,Bolton Wanderers,Blackburn Rovers,fanduel,2.3,3.6,2.85
+2026-12-03T07:35-05:00,d3a7232e9d207b1417c35aa3c1b8cfcd,Championship,2026-12-05T12:30:00Z,Bristol City,Swansea City,betmgm,2.5,3.5,2.65
+2026-12-03T07:35-05:00,d3a7232e9d207b1417c35aa3c1b8cfcd,Championship,2026-12-05T12:30:00Z,Bristol City,Swansea City,fanatics,2.6,3.4,2.65
+2026-12-03T07:35-05:00,d3a7232e9d207b1417c35aa3c1b8cfcd,Championship,2026-12-05T12:30:00Z,Bristol City,Swansea City,draftkings,2.6,3.5,2.65
+2026-12-03T07:35-05:00,d3a7232e9d207b1417c35aa3c1b8cfcd,Championship,2026-12-05T12:30:00Z,Bristol City,Swansea City,fanduel,2.55,3.4,2.65
+2026-12-03T07:35-05:00,1cebdfac10276220d4f277893d8399dd,Championship,2026-12-05T12:30:00Z,Middlesbrough,Derby County,betmgm,1.27,6.5,10.0
+2026-12-03T07:35-05:00,1cebdfac10276220d4f277893d8399dd,Championship,2026-12-05T12:30:00Z,Middlesbrough,Derby County,fanatics,1.25,6.5,10.0
+2026-12-03T07:35-05:00,1cebdfac10276220d4f277893d8399dd,Championship,2026-12-05T12:30:00Z,Middlesbrough,Derby County,draftkings,1.25,6.5,10.5
+2026-12-03T07:35-05:00,1cebdfac10276220d4f277893d8399dd,Championship,2026-12-05T12:30:00Z,Middlesbrough,Derby County,fanduel,1.24,6.5,9.0
+2026-12-03T07:35-05:00,e49121e6a96f140ee8b4381766962f61,Championship,2026-12-05T12:30:00Z,Watford,Millwall,fanatics,2.9,3.4,2.3
+2026-12-03T07:35-05:00,e49121e6a96f140ee8b4381766962f61,Championship,2026-12-05T12:30:00Z,Watford,Millwall,draftkings,3.0,3.45,2.35
+2026-12-03T07:35-05:00,e49121e6a96f140ee8b4381766962f61,Championship,2026-12-05T12:30:00Z,Watford,Millwall,fanduel,2.95,3.4,2.3
+2026-12-03T07:35-05:00,7a1cb61ea8f8e0a94c96605c8e4cd82e,Championship,2026-12-05T15:00:00Z,Charlton Athletic,Birmingham City,betmgm,3.75,3.5,1.98
+2026-12-03T07:35-05:00,7a1cb61ea8f8e0a94c96605c8e4cd82e,Championship,2026-12-05T15:00:00Z,Charlton Athletic,Birmingham City,fanatics,3.8,3.5,1.91
+2026-12-03T07:35-05:00,7a1cb61ea8f8e0a94c96605c8e4cd82e,Championship,2026-12-05T15:00:00Z,Charlton Athletic,Birmingham City,draftkings,4.0,3.65,1.91
+2026-12-03T07:35-05:00,7a1cb61ea8f8e0a94c96605c8e4cd82e,Championship,2026-12-05T15:00:00Z,Charlton Athletic,Birmingham City,fanduel,3.9,3.5,1.83
+2026-12-03T07:35-05:00,66e6aff88c4b9266f79311633a888b57,Championship,2026-12-05T15:00:00Z,Cardiff City,Lincoln City,betmgm,1.71,4.2,4.2
+2026-12-03T07:35-05:00,66e6aff88c4b9266f79311633a888b57,Championship,2026-12-05T15:00:00Z,Cardiff City,Lincoln City,fanatics,1.71,4.3,4.1
+2026-12-03T07:35-05:00,66e6aff88c4b9266f79311633a888b57,Championship,2026-12-05T15:00:00Z,Cardiff City,Lincoln City,draftkings,1.71,4.5,4.2
+2026-12-03T07:35-05:00,66e6aff88c4b9266f79311633a888b57,Championship,2026-12-05T15:00:00Z,Cardiff City,Lincoln City,fanduel,1.67,4.4,4.2
+2026-12-03T07:35-05:00,4fe42abedc03cbb553ba2ed8d9983b29,Championship,2026-12-05T15:00:00Z,Norwich City,Wrexham AFC,betmgm,1.8,3.75,4.2
+2026-12-03T07:35-05:00,4fe42abedc03cbb553ba2ed8d9983b29,Championship,2026-12-05T15:00:00Z,Norwich City,Wrexham AFC,fanatics,1.77,3.8,4.5
+2026-12-03T07:35-05:00,4fe42abedc03cbb553ba2ed8d9983b29,Championship,2026-12-05T15:00:00Z,Norwich City,Wrexham AFC,draftkings,1.77,3.9,4.5
+2026-12-03T07:35-05:00,4fe42abedc03cbb553ba2ed8d9983b29,Championship,2026-12-05T15:00:00Z,Norwich City,Wrexham AFC,fanduel,1.71,3.8,4.3
+2026-12-03T07:35-05:00,3b10815af0b27dcbff9406abab23e683,Championship,2026-12-05T15:00:00Z,Portsmouth,West Bromwich Albion,betmgm,3.2,3.4,2.2
+2026-12-03T07:35-05:00,3b10815af0b27dcbff9406abab23e683,Championship,2026-12-05T15:00:00Z,Portsmouth,West Bromwich Albion,fanatics,3.2,3.3,2.25
+2026-12-03T07:35-05:00,3b10815af0b27dcbff9406abab23e683,Championship,2026-12-05T15:00:00Z,Portsmouth,West Bromwich Albion,draftkings,3.25,3.3,2.3
+2026-12-03T07:35-05:00,3b10815af0b27dcbff9406abab23e683,Championship,2026-12-05T15:00:00Z,Portsmouth,West Bromwich Albion,fanduel,3.2,3.2,2.25
+2026-12-03T07:35-05:00,79bd0d859c55622d70299089ee2d8d78,Championship,2026-12-05T15:00:00Z,Stoke City,Queens Park Rangers,betmgm,2.45,3.4,2.8
+2026-12-03T07:35-05:00,79bd0d859c55622d70299089ee2d8d78,Championship,2026-12-05T15:00:00Z,Stoke City,Queens Park Rangers,fanatics,2.45,3.3,2.85
+2026-12-03T07:35-05:00,79bd0d859c55622d70299089ee2d8d78,Championship,2026-12-05T15:00:00Z,Stoke City,Queens Park Rangers,draftkings,2.5,3.2,3.0
+2026-12-03T07:35-05:00,79bd0d859c55622d70299089ee2d8d78,Championship,2026-12-05T15:00:00Z,Stoke City,Queens Park Rangers,fanduel,2.45,3.2,2.95
+2026-12-03T07:35-05:00,63464fd06ff621c032eee43679a0acc7,Championship,2026-12-05T15:00:00Z,Wolverhampton Wanderers,Southampton,betmgm,1.83,3.75,4.1
+2026-12-03T07:35-05:00,63464fd06ff621c032eee43679a0acc7,Championship,2026-12-05T15:00:00Z,Wolverhampton Wanderers,Southampton,fanatics,1.83,3.8,4.1
+2026-12-03T07:35-05:00,63464fd06ff621c032eee43679a0acc7,Championship,2026-12-05T15:00:00Z,Wolverhampton Wanderers,Southampton,draftkings,1.83,3.85,4.1
+2026-12-03T07:35-05:00,63464fd06ff621c032eee43679a0acc7,Championship,2026-12-05T15:00:00Z,Wolverhampton Wanderers,Southampton,fanduel,1.77,3.8,4.1
+2026-12-03T07:35-05:00,33b6058246741e04c3989a3481a15e80,Championship,2026-12-06T12:00:00Z,Burnley,Preston North End,fanatics,1.67,4.1,4.75
+2026-12-03T07:35-05:00,33b6058246741e04c3989a3481a15e80,Championship,2026-12-06T12:00:00Z,Burnley,Preston North End,betmgm,1.67,4.1,4.75
+2026-12-03T07:35-05:00,33b6058246741e04c3989a3481a15e80,Championship,2026-12-06T12:00:00Z,Burnley,Preston North End,draftkings,1.69,4.1,4.6
+2026-12-03T07:35-05:00,33b6058246741e04c3989a3481a15e80,Championship,2026-12-06T12:00:00Z,Burnley,Preston North End,fanduel,1.62,4.1,4.6
+2026-12-03T07:35-05:00,bb7e0cbeb7030e0c954aa0aeb5d1e8ee,Championship,2026-12-04T20:00:00Z,Sheffield United,West Ham United,kalshi,3.0811,3.3987,2.2872
+2026-12-03T07:35-05:00,9473461a334be2eeb784cd2bf45636ca,Championship,2026-12-05T12:30:00Z,Bolton Wanderers,Blackburn Rovers,kalshi,2.3432,3.5202,2.8943
+2026-12-03T07:35-05:00,d3a7232e9d207b1417c35aa3c1b8cfcd,Championship,2026-12-05T12:30:00Z,Bristol City,Swansea City,kalshi,2.586,3.3987,2.586
+2026-12-03T07:35-05:00,1cebdfac10276220d4f277893d8399dd,Championship,2026-12-05T12:30:00Z,Middlesbrough,Derby County,kalshi,1.2514,6.7346,10.4447
+2026-12-03T07:35-05:00,e49121e6a96f140ee8b4381766962f61,Championship,2026-12-05T12:30:00Z,Watford,Millwall,kalshi,2.8943,3.3987,2.2872
+2026-12-03T07:35-05:00,7a1cb61ea8f8e0a94c96605c8e4cd82e,Championship,2026-12-05T15:00:00Z,Charlton Athletic,Birmingham City,kalshi,3.9593,3.5202,1.895
+2026-12-03T07:35-05:00,66e6aff88c4b9266f79311633a888b57,Championship,2026-12-05T15:00:00Z,Cardiff City,Lincoln City,kalshi,1.699,4.1275,4.1275
+2026-12-03T07:35-05:00,4fe42abedc03cbb553ba2ed8d9983b29,Championship,2026-12-05T15:00:00Z,Norwich City,Wrexham AFC,kalshi,1.7924,3.8005,4.3144
+2026-12-03T07:35-05:00,3b10815af0b27dcbff9406abab23e683,Championship,2026-12-05T15:00:00Z,Portsmouth,West Bromwich Albion,kalshi,3.1745,3.1745,2.2872
+2026-12-03T07:35-05:00,79bd0d859c55622d70299089ee2d8d78,Championship,2026-12-05T15:00:00Z,Stoke City,Queens Park Rangers,kalshi,2.4553,3.1745,2.8102
+2026-12-03T07:35-05:00,63464fd06ff621c032eee43679a0acc7,Championship,2026-12-05T15:00:00Z,Wolverhampton Wanderers,Southampton,kalshi,1.8297,3.8005,4.1275
+2026-12-03T07:35-05:00,33b6058246741e04c3989a3481a15e80,Championship,2026-12-06T12:00:00Z,Burnley,Preston North End,kalshi,1.699,4.1275,4.5106
+2026-12-03T07:35-05:00,efdccc2a1cc95b14be2d59c1097e90e4,Championship,2026-12-08T19:45:00Z,Blackburn Rovers,Norwich City,kalshi,2.9783,3.2866,1.9697
+2026-12-03T07:35-05:00,eb5f38fa6074b27a098b8c534dba4347,Championship,2026-12-08T19:45:00Z,Swansea City,Bolton Wanderers,kalshi,1.5964,3.8005,4.3144
+2026-12-03T07:35-05:00,cfcc80c16b9b15c3e694cf8468b177b0,Championship,2026-12-08T19:45:00Z,West Bromwich Albion,Cardiff City,kalshi,1.7644,3.8005,3.5202
+2026-12-03T07:35-05:00,2015587e6e21c65fdda2bdf16ffe276b,Championship,2026-12-08T19:45:00Z,Wrexham AFC,Charlton Athletic,kalshi,1.643,3.5202,4.5106
+2026-12-03T07:35-05:00,3b759854643eef665dffbb113e1cd755,Championship,2026-12-08T19:45:00Z,Millwall,Sheffield United,kalshi,2.1378,3.2866,2.7355
+2026-12-03T07:35-05:00,e3164a93436757388aeb19b97fe7a967,Championship,2026-12-08T19:45:00Z,Queens Park Rangers,Wolverhampton Wanderers,kalshi,3.0811,3.2866,2.0071
+2026-12-03T07:35-05:00,3bda297b51104eabf24efdd5e7760345,Championship,2026-12-08T20:00:00Z,Birmingham City,Watford,kalshi,1.4378,4.1275,5.2581
+2026-12-03T07:35-05:00,2d1a4524f5a01ba0fc111de996203378,Championship,2026-12-08T20:00:00Z,West Ham United,Middlesbrough,kalshi,2.1845,3.5202,2.6607
+2026-12-03T07:35-05:00,bdd5511f130bf459ee4a74d191392b99,Championship,2026-12-09T19:45:00Z,Derby County,Bristol City,kalshi,2.6607,3.1745,2.3432
+2026-12-03T07:35-05:00,76c28d54d1a9c7270b272ca9de1889ac,Championship,2026-12-09T19:45:00Z,Lincoln City,Stoke City,kalshi,2.6607,3.1745,2.3992
+2026-12-03T07:35-05:00,de1026d5bb95fdd396613d0fd3d06826,Championship,2026-12-09T19:45:00Z,Preston North End,Portsmouth,kalshi,2.8943,3.2866,2.2872
+2026-12-03T07:35-05:00,2135c982bba3ab1c80689ae647fdd117,Championship,2026-12-09T20:00:00Z,Southampton,Burnley,kalshi,1.671,3.5202,4.1275
+2026-12-03T07:35-05:00,ae879dadcd548f1a496b6751b4d85bff,La Liga,2026-12-04T20:00:00Z,Alavés,Espanyol,fanatics,1.95,3.4,4.0
+2026-12-03T07:35-05:00,ae879dadcd548f1a496b6751b4d85bff,La Liga,2026-12-04T20:00:00Z,Alavés,Espanyol,fanduel,1.95,3.3,4.1
+2026-12-03T07:35-05:00,ae879dadcd548f1a496b6751b4d85bff,La Liga,2026-12-04T20:00:00Z,Alavés,Espanyol,draftkings,1.95,3.4,4.1
+2026-12-03T07:35-05:00,ae879dadcd548f1a496b6751b4d85bff,La Liga,2026-12-04T20:00:00Z,Alavés,Espanyol,betmgm,2.0,3.4,3.8
+2026-12-03T07:35-05:00,48c892928774ec33befa04f76c52cb4a,La Liga,2026-12-05T13:00:00Z,Real Racing Club de Santander,Deportivo La Coruña,fanatics,2.25,3.8,2.9
+2026-12-03T07:35-05:00,48c892928774ec33befa04f76c52cb4a,La Liga,2026-12-05T13:00:00Z,Real Racing Club de Santander,Deportivo La Coruña,fanduel,2.3,3.7,2.8
+2026-12-03T07:35-05:00,48c892928774ec33befa04f76c52cb4a,La Liga,2026-12-05T13:00:00Z,Real Racing Club de Santander,Deportivo La Coruña,draftkings,2.3,3.75,2.9
+2026-12-03T07:35-05:00,48c892928774ec33befa04f76c52cb4a,La Liga,2026-12-05T13:00:00Z,Real Racing Club de Santander,Deportivo La Coruña,betmgm,2.25,3.8,2.8
+2026-12-03T07:35-05:00,188e30796d25595e117480df1cfb19b8,La Liga,2026-12-05T15:15:00Z,Rayo Vallecano,Levante,fanatics,1.77,3.8,4.5
+2026-12-03T07:35-05:00,188e30796d25595e117480df1cfb19b8,La Liga,2026-12-05T15:15:00Z,Rayo Vallecano,Levante,fanduel,1.71,3.8,4.4
+2026-12-03T07:35-05:00,188e30796d25595e117480df1cfb19b8,La Liga,2026-12-05T15:15:00Z,Rayo Vallecano,Levante,draftkings,1.8,3.9,4.3
+2026-12-03T07:35-05:00,188e30796d25595e117480df1cfb19b8,La Liga,2026-12-05T15:15:00Z,Rayo Vallecano,Levante,betmgm,1.8,3.75,4.2
+2026-12-03T07:35-05:00,378d4432ce400c83859123281c1189de,La Liga,2026-12-05T17:30:00Z,Villarreal,Real Sociedad,fanatics,1.74,4.3,4.0
+2026-12-03T07:35-05:00,378d4432ce400c83859123281c1189de,La Liga,2026-12-05T17:30:00Z,Villarreal,Real Sociedad,fanduel,1.69,4.3,4.0
+2026-12-03T07:35-05:00,378d4432ce400c83859123281c1189de,La Liga,2026-12-05T17:30:00Z,Villarreal,Real Sociedad,draftkings,1.77,4.4,3.95
+2026-12-03T07:35-05:00,378d4432ce400c83859123281c1189de,La Liga,2026-12-05T17:30:00Z,Villarreal,Real Sociedad,betmgm,1.74,4.2,4.0
+2026-12-03T07:35-05:00,a6378d2226c38068085412dcfe6ed2c9,La Liga,2026-12-05T20:00:00Z,Barcelona,Celta Vigo,fanatics,1.14,9.0,14.0
+2026-12-03T07:35-05:00,a6378d2226c38068085412dcfe6ed2c9,La Liga,2026-12-05T20:00:00Z,Barcelona,Celta Vigo,fanduel,1.11,9.0,14.0
+2026-12-03T07:35-05:00,a6378d2226c38068085412dcfe6ed2c9,La Liga,2026-12-05T20:00:00Z,Barcelona,Celta Vigo,draftkings,1.14,10.0,14.0
+2026-12-03T07:35-05:00,a6378d2226c38068085412dcfe6ed2c9,La Liga,2026-12-05T20:00:00Z,Barcelona,Celta Vigo,betmgm,1.16,9.25,13.0
+2026-12-03T07:35-05:00,b3ecf4f05571a5c613459857c9b3f7b0,La Liga,2026-12-06T13:00:00Z,CA Osasuna,Elche CF,fanduel,2.05,3.4,3.5
+2026-12-03T07:35-05:00,b3ecf4f05571a5c613459857c9b3f7b0,La Liga,2026-12-06T13:00:00Z,CA Osasuna,Elche CF,betmgm,2.1,3.3,3.6
+2026-12-03T07:35-05:00,b3ecf4f05571a5c613459857c9b3f7b0,La Liga,2026-12-06T13:00:00Z,CA Osasuna,Elche CF,fanatics,2.1,3.4,3.5
+2026-12-03T07:35-05:00,b3ecf4f05571a5c613459857c9b3f7b0,La Liga,2026-12-06T13:00:00Z,CA Osasuna,Elche CF,draftkings,2.05,3.5,3.5
+2026-12-03T07:35-05:00,59e9722830fbf906910c1526eddf110c,La Liga,2026-12-06T15:15:00Z,Athletic Bilbao,Real Madrid,fanatics,5.0,4.3,1.59
+2026-12-03T07:35-05:00,59e9722830fbf906910c1526eddf110c,La Liga,2026-12-06T15:15:00Z,Athletic Bilbao,Real Madrid,fanduel,5.3,4.5,1.53
+2026-12-03T07:35-05:00,59e9722830fbf906910c1526eddf110c,La Liga,2026-12-06T15:15:00Z,Athletic Bilbao,Real Madrid,betmgm,5.0,4.6,1.57
+2026-12-03T07:35-05:00,59e9722830fbf906910c1526eddf110c,La Liga,2026-12-06T15:15:00Z,Athletic Bilbao,Real Madrid,draftkings,5.0,4.4,1.59
+2026-12-03T07:35-05:00,93deed2cc6f80d75270abbb13437c51c,La Liga,2026-12-06T17:30:00Z,Getafe,Valencia,fanatics,2.4,3.0,3.2
+2026-12-03T07:35-05:00,93deed2cc6f80d75270abbb13437c51c,La Liga,2026-12-06T17:30:00Z,Getafe,Valencia,fanduel,2.45,2.95,3.2
+2026-12-03T07:35-05:00,93deed2cc6f80d75270abbb13437c51c,La Liga,2026-12-06T17:30:00Z,Getafe,Valencia,betmgm,2.4,3.0,3.25
+2026-12-03T07:35-05:00,93deed2cc6f80d75270abbb13437c51c,La Liga,2026-12-06T17:30:00Z,Getafe,Valencia,draftkings,2.45,2.9,3.25
+2026-12-03T07:35-05:00,24d5861f7f820bd4e070deaaa063fac9,La Liga,2026-12-06T20:00:00Z,Atlético Madrid,Real Betis,fanatics,1.67,4.3,4.75
+2026-12-03T07:35-05:00,24d5861f7f820bd4e070deaaa063fac9,La Liga,2026-12-06T20:00:00Z,Atlético Madrid,Real Betis,fanduel,1.59,4.3,4.7
+2026-12-03T07:35-05:00,24d5861f7f820bd4e070deaaa063fac9,La Liga,2026-12-06T20:00:00Z,Atlético Madrid,Real Betis,draftkings,1.62,4.3,4.7
+2026-12-03T07:35-05:00,24d5861f7f820bd4e070deaaa063fac9,La Liga,2026-12-06T20:00:00Z,Atlético Madrid,Real Betis,betmgm,1.65,4.2,4.75
+2026-12-03T07:35-05:00,dce7c3c907eb304c1884dc9f87ecda2f,La Liga,2026-12-07T20:00:00Z,Sevilla,Málaga,fanduel,1.38,4.5,7.0
+2026-12-03T07:35-05:00,dce7c3c907eb304c1884dc9f87ecda2f,La Liga,2026-12-07T20:00:00Z,Sevilla,Málaga,fanatics,1.42,4.75,7.0
+2026-12-03T07:35-05:00,dce7c3c907eb304c1884dc9f87ecda2f,La Liga,2026-12-07T20:00:00Z,Sevilla,Málaga,draftkings,1.43,4.5,7.0
+2026-12-03T07:35-05:00,dce7c3c907eb304c1884dc9f87ecda2f,La Liga,2026-12-07T20:00:00Z,Sevilla,Málaga,betmgm,1.45,4.5,6.75
+2026-12-03T07:35-05:00,47bfe91f9fbf172b58a05ba2416f2f32,La Liga,2026-12-11T20:00:00Z,Elche CF,Sevilla,fanatics,3.2,3.4,2.25
+2026-12-03T07:35-05:00,47bfe91f9fbf172b58a05ba2416f2f32,La Liga,2026-12-11T20:00:00Z,Elche CF,Sevilla,draftkings,3.25,3.3,2.2
+2026-12-03T07:35-05:00,47bfe91f9fbf172b58a05ba2416f2f32,La Liga,2026-12-11T20:00:00Z,Elche CF,Sevilla,fanduel,3.2,3.3,2.2
+2026-12-03T07:35-05:00,1f5686124b17d6802d5f8ed5cbbfa1b1,La Liga,2026-12-12T13:00:00Z,Levante,Alavés,fanatics,2.65,3.4,2.5
+2026-12-03T07:35-05:00,1f5686124b17d6802d5f8ed5cbbfa1b1,La Liga,2026-12-12T13:00:00Z,Levante,Alavés,draftkings,2.6,3.3,2.6
+2026-12-03T07:35-05:00,1f5686124b17d6802d5f8ed5cbbfa1b1,La Liga,2026-12-12T13:00:00Z,Levante,Alavés,fanduel,2.6,3.3,2.65
+2026-12-03T07:35-05:00,b98705db1a69c7166527803c3fb333fb,La Liga,2026-12-12T15:15:00Z,Villarreal,Rayo Vallecano,fanatics,1.62,4.1,5.0
+2026-12-03T07:35-05:00,b98705db1a69c7166527803c3fb333fb,La Liga,2026-12-12T15:15:00Z,Villarreal,Rayo Vallecano,draftkings,1.61,4.2,4.8
+2026-12-03T07:35-05:00,b98705db1a69c7166527803c3fb333fb,La Liga,2026-12-12T15:15:00Z,Villarreal,Rayo Vallecano,fanduel,1.59,4.2,4.8
+2026-12-03T07:35-05:00,a0779dbc294bff027431b9ab20c1ef45,La Liga,2026-12-12T17:30:00Z,Málaga,Barcelona,fanatics,13.0,9.0,1.14
+2026-12-03T07:35-05:00,a0779dbc294bff027431b9ab20c1ef45,La Liga,2026-12-12T17:30:00Z,Málaga,Barcelona,draftkings,12.0,9.0,1.13
+2026-12-03T07:35-05:00,a0779dbc294bff027431b9ab20c1ef45,La Liga,2026-12-12T17:30:00Z,Málaga,Barcelona,fanduel,11.0,8.5,1.13
+2026-12-03T07:35-05:00,52a005e23716872fc40b6471bdfcc80f,La Liga,2026-12-12T20:00:00Z,Real Betis,Real Racing Club de Santander,fanatics,1.4,5.5,6.5
+2026-12-03T07:35-05:00,52a005e23716872fc40b6471bdfcc80f,La Liga,2026-12-12T20:00:00Z,Real Betis,Real Racing Club de Santander,draftkings,1.38,5.5,6.5
+2026-12-03T07:35-05:00,52a005e23716872fc40b6471bdfcc80f,La Liga,2026-12-12T20:00:00Z,Real Betis,Real Racing Club de Santander,fanduel,1.33,5.6,6.5
+2026-12-03T07:35-05:00,6bcb14fbbc5d27f1c5554eacb02fb46e,La Liga,2026-12-13T13:00:00Z,Atlético Madrid,Valencia,fanatics,1.31,5.25,9.5
+2026-12-03T07:35-05:00,6bcb14fbbc5d27f1c5554eacb02fb46e,La Liga,2026-12-13T13:00:00Z,Atlético Madrid,Valencia,draftkings,1.31,5.25,8.5
+2026-12-03T07:35-05:00,6bcb14fbbc5d27f1c5554eacb02fb46e,La Liga,2026-12-13T13:00:00Z,Atlético Madrid,Valencia,fanduel,1.29,5.6,8.0
+2026-12-03T07:35-05:00,fa2083aa036ed501e5e8290041f38046,La Liga,2026-12-13T15:15:00Z,Deportivo La Coruña,Athletic Bilbao,fanatics,3.1,3.4,2.3
+2026-12-03T07:35-05:00,fa2083aa036ed501e5e8290041f38046,La Liga,2026-12-13T15:15:00Z,Deportivo La Coruña,Athletic Bilbao,draftkings,3.05,3.3,2.25
+2026-12-03T07:35-05:00,fa2083aa036ed501e5e8290041f38046,La Liga,2026-12-13T15:15:00Z,Deportivo La Coruña,Athletic Bilbao,fanduel,3.0,3.3,2.3
+2026-12-03T07:35-05:00,b3903b03cf419718be3c7cdb35cc803d,La Liga,2026-12-13T17:30:00Z,Real Sociedad,Getafe,fanatics,1.59,4.1,5.5
+2026-12-03T07:35-05:00,b3903b03cf419718be3c7cdb35cc803d,La Liga,2026-12-13T17:30:00Z,Real Sociedad,Getafe,draftkings,1.57,4.0,5.25
+2026-12-03T07:35-05:00,b3903b03cf419718be3c7cdb35cc803d,La Liga,2026-12-13T17:30:00Z,Real Sociedad,Getafe,fanduel,1.57,4.1,5.4
+2026-12-03T07:35-05:00,b0e098cb07f4916a905fbc0863b15492,La Liga,2026-12-13T20:00:00Z,Real Madrid,CA Osasuna,fanatics,1.14,8.0,15.0
+2026-12-03T07:35-05:00,b0e098cb07f4916a905fbc0863b15492,La Liga,2026-12-13T20:00:00Z,Real Madrid,CA Osasuna,draftkings,1.15,8.0,13.0
+2026-12-03T07:35-05:00,b0e098cb07f4916a905fbc0863b15492,La Liga,2026-12-13T20:00:00Z,Real Madrid,CA Osasuna,fanduel,1.13,8.0,12.0
+2026-12-03T07:35-05:00,1d1a2c119065ac2e071edcbb245bed65,La Liga,2026-12-14T20:00:00Z,Espanyol,Celta Vigo,draftkings,2.55,3.15,2.75
+2026-12-03T07:35-05:00,1d1a2c119065ac2e071edcbb245bed65,La Liga,2026-12-14T20:00:00Z,Espanyol,Celta Vigo,fanduel,2.65,3.1,2.75
+2026-12-03T07:35-05:00,1d1a2c119065ac2e071edcbb245bed65,La Liga,2026-12-14T20:00:00Z,Espanyol,Celta Vigo,fanatics,2.65,3.2,2.75
+2026-12-03T07:35-05:00,ae879dadcd548f1a496b6751b4d85bff,La Liga,2026-12-04T20:00:00Z,Alavés,Espanyol,kalshi,1.9324,3.3987,4.1275
+2026-12-03T07:35-05:00,48c892928774ec33befa04f76c52cb4a,La Liga,2026-12-05T13:00:00Z,Real Racing Club de Santander,Deportivo La Coruña,kalshi,2.2872,3.8005,2.8102
+2026-12-03T07:35-05:00,188e30796d25595e117480df1cfb19b8,La Liga,2026-12-05T15:15:00Z,Rayo Vallecano,Levante,kalshi,1.7644,3.8005,4.3144
+2026-12-03T07:35-05:00,378d4432ce400c83859123281c1189de,La Liga,2026-12-05T17:30:00Z,Villarreal,Real Sociedad,kalshi,1.7364,4.1275,3.9593
+2026-12-03T07:35-05:00,a6378d2226c38068085412dcfe6ed2c9,La Liga,2026-12-05T20:00:00Z,Barcelona,Celta Vigo,kalshi,1.1396,10.4447,15.6408
+2026-12-03T07:35-05:00,b3ecf4f05571a5c613459857c9b3f7b0,La Liga,2026-12-06T13:00:00Z,CA Osasuna,Elche CF,kalshi,2.0537,3.3987,3.6603
+2026-12-03T07:35-05:00,59e9722830fbf906910c1526eddf110c,La Liga,2026-12-06T15:15:00Z,Athletic Bilbao,Real Madrid,kalshi,5.2581,4.5106,1.5497
+2026-12-03T07:35-05:00,93deed2cc6f80d75270abbb13437c51c,La Liga,2026-12-06T17:30:00Z,Getafe,Valencia,kalshi,2.4553,2.8943,3.2866
+2026-12-03T07:35-05:00,24d5861f7f820bd4e070deaaa063fac9,La Liga,2026-12-06T20:00:00Z,Atlético Madrid,Real Betis,kalshi,1.6244,4.3144,4.7348
+2026-12-03T07:35-05:00,dce7c3c907eb304c1884dc9f87ecda2f,La Liga,2026-12-07T20:00:00Z,Sevilla,Málaga,kalshi,1.4192,4.5106,7.8467
+2026-12-03T07:35-05:00,47bfe91f9fbf172b58a05ba2416f2f32,La Liga,2026-12-11T20:00:00Z,Elche CF,Sevilla,kalshi,3.1745,3.2866,2.1378
+2026-12-03T07:35-05:00,1f5686124b17d6802d5f8ed5cbbfa1b1,La Liga,2026-12-12T13:00:00Z,Levante,Alavés,kalshi,2.586,3.2866,2.586
+2026-12-03T07:35-05:00,b98705db1a69c7166527803c3fb333fb,La Liga,2026-12-12T15:15:00Z,Villarreal,Rayo Vallecano,kalshi,1.643,4.1275,4.7348
+2026-12-03T07:35-05:00,a0779dbc294bff027431b9ab20c1ef45,La Liga,2026-12-12T17:30:00Z,Málaga,Barcelona,kalshi,13.4166,10.4447,1.1675
+2026-12-03T07:35-05:00,52a005e23716872fc40b6471bdfcc80f,La Liga,2026-12-12T20:00:00Z,Real Betis,Real Racing Club de Santander,kalshi,1.4192,5.2581,6.2954
+2026-12-03T07:35-05:00,6bcb14fbbc5d27f1c5554eacb02fb46e,La Liga,2026-12-13T13:00:00Z,Atlético Madrid,Valencia,kalshi,1.3259,5.5572,9.4073
+2026-12-03T07:35-05:00,fa2083aa036ed501e5e8290041f38046,La Liga,2026-12-13T15:15:00Z,Deportivo La Coruña,Athletic Bilbao,kalshi,2.9783,3.2866,2.2405
+2026-12-03T07:35-05:00,b3903b03cf419718be3c7cdb35cc803d,La Liga,2026-12-13T17:30:00Z,Real Sociedad,Getafe,kalshi,1.5684,4.1275,4.9778
+2026-12-03T07:35-05:00,b0e098cb07f4916a905fbc0863b15492,La Liga,2026-12-13T20:00:00Z,Real Madrid,CA Osasuna,kalshi,1.1675,9.4073,15.6408
+2026-12-03T07:35-05:00,1d1a2c119065ac2e071edcbb245bed65,La Liga,2026-12-14T20:00:00Z,Espanyol,Celta Vigo,kalshi,2.586,3.1745,2.8102
+2026-12-03T07:35-05:00,4535d59d6670cc8342d5e6b40ce76fb4,Bundesliga,2026-12-04T19:30:00Z,Bayern Munich,SC Paderborn,betmgm,1.16,10.5,12.0
+2026-12-03T07:35-05:00,4535d59d6670cc8342d5e6b40ce76fb4,Bundesliga,2026-12-04T19:30:00Z,Bayern Munich,SC Paderborn,fanduel,1.14,8.5,10.5
+2026-12-03T07:35-05:00,4535d59d6670cc8342d5e6b40ce76fb4,Bundesliga,2026-12-04T19:30:00Z,Bayern Munich,SC Paderborn,fanatics,1.16,9.0,12.0
+2026-12-03T07:35-05:00,4535d59d6670cc8342d5e6b40ce76fb4,Bundesliga,2026-12-04T19:30:00Z,Bayern Munich,SC Paderborn,draftkings,1.15,8.0,10.5
+2026-12-03T07:35-05:00,4535d59d6670cc8342d5e6b40ce76fb4,Bundesliga,2026-12-04T19:30:00Z,Bayern Munich,SC Paderborn,williamhill_us,1.16,8.5,12.0
+2026-12-03T07:35-05:00,5089643216359c9456d425930e6c57d9,Bundesliga,2026-12-05T14:30:00Z,Augsburg,1. FC Köln,betmgm,2.05,3.9,3.2
+2026-12-03T07:35-05:00,5089643216359c9456d425930e6c57d9,Bundesliga,2026-12-05T14:30:00Z,Augsburg,1. FC Köln,fanatics,2.1,4.0,3.2
+2026-12-03T07:35-05:00,5089643216359c9456d425930e6c57d9,Bundesliga,2026-12-05T14:30:00Z,Augsburg,1. FC Köln,fanduel,1.95,3.9,3.3
+2026-12-03T07:35-05:00,5089643216359c9456d425930e6c57d9,Bundesliga,2026-12-05T14:30:00Z,Augsburg,1. FC Köln,draftkings,2.0,3.8,3.1
+2026-12-03T07:35-05:00,5089643216359c9456d425930e6c57d9,Bundesliga,2026-12-05T14:30:00Z,Augsburg,1. FC Köln,williamhill_us,2.01,3.85,3.15
+2026-12-03T07:35-05:00,a7ef7acc0225e0ff03816f515299f248,Bundesliga,2026-12-05T14:30:00Z,Bayer Leverkusen,Borussia Monchengladbach,betmgm,1.33,6.25,7.5
+2026-12-03T07:35-05:00,a7ef7acc0225e0ff03816f515299f248,Bundesliga,2026-12-05T14:30:00Z,Bayer Leverkusen,Borussia Monchengladbach,fanatics,1.29,6.0,8.0
+2026-12-03T07:35-05:00,a7ef7acc0225e0ff03816f515299f248,Bundesliga,2026-12-05T14:30:00Z,Bayer Leverkusen,Borussia Monchengladbach,fanduel,1.24,6.5,8.0
+2026-12-03T07:35-05:00,a7ef7acc0225e0ff03816f515299f248,Bundesliga,2026-12-05T14:30:00Z,Bayer Leverkusen,Borussia Monchengladbach,draftkings,1.26,6.0,8.0
+2026-12-03T07:35-05:00,a7ef7acc0225e0ff03816f515299f248,Bundesliga,2026-12-05T14:30:00Z,Bayer Leverkusen,Borussia Monchengladbach,williamhill_us,1.29,6.25,8.0
+2026-12-03T07:35-05:00,cd71180a378c01105112f52d2764b922,Bundesliga,2026-12-05T14:30:00Z,RB Leipzig,FSV Mainz 05,fanduel,1.48,4.8,5.2
+2026-12-03T07:35-05:00,cd71180a378c01105112f52d2764b922,Bundesliga,2026-12-05T14:30:00Z,RB Leipzig,FSV Mainz 05,fanatics,1.53,5.0,5.0
+2026-12-03T07:35-05:00,cd71180a378c01105112f52d2764b922,Bundesliga,2026-12-05T14:30:00Z,RB Leipzig,FSV Mainz 05,betmgm,1.54,4.8,4.8
+2026-12-03T07:35-05:00,cd71180a378c01105112f52d2764b922,Bundesliga,2026-12-05T14:30:00Z,RB Leipzig,FSV Mainz 05,draftkings,1.51,4.7,4.9
+2026-12-03T07:35-05:00,cd71180a378c01105112f52d2764b922,Bundesliga,2026-12-05T14:30:00Z,RB Leipzig,FSV Mainz 05,williamhill_us,1.52,4.8,5.0
+2026-12-03T07:35-05:00,08bc048e18105e5b3e41fae5d67a0500,Bundesliga,2026-12-05T14:30:00Z,Union Berlin,Hamburger SV,fanduel,2.45,3.4,2.8
+2026-12-03T07:35-05:00,08bc048e18105e5b3e41fae5d67a0500,Bundesliga,2026-12-05T14:30:00Z,Union Berlin,Hamburger SV,betmgm,2.4,3.5,2.8
+2026-12-03T07:35-05:00,08bc048e18105e5b3e41fae5d67a0500,Bundesliga,2026-12-05T14:30:00Z,Union Berlin,Hamburger SV,fanatics,2.4,3.4,2.85
+2026-12-03T07:35-05:00,08bc048e18105e5b3e41fae5d67a0500,Bundesliga,2026-12-05T14:30:00Z,Union Berlin,Hamburger SV,draftkings,2.4,3.3,2.8
+2026-12-03T07:35-05:00,08bc048e18105e5b3e41fae5d67a0500,Bundesliga,2026-12-05T14:30:00Z,Union Berlin,Hamburger SV,williamhill_us,2.34,3.4,2.82
+2026-12-03T07:35-05:00,2d1c66b6eb335336d2dd0739e090ed37,Bundesliga,2026-12-05T14:30:00Z,SC Freiburg,TSG Hoffenheim,fanduel,1.77,4.0,3.9
+2026-12-03T07:35-05:00,2d1c66b6eb335336d2dd0739e090ed37,Bundesliga,2026-12-05T14:30:00Z,SC Freiburg,TSG Hoffenheim,fanatics,1.74,4.1,4.0
+2026-12-03T07:35-05:00,2d1c66b6eb335336d2dd0739e090ed37,Bundesliga,2026-12-05T14:30:00Z,SC Freiburg,TSG Hoffenheim,betmgm,1.83,3.9,3.9
+2026-12-03T07:35-05:00,2d1c66b6eb335336d2dd0739e090ed37,Bundesliga,2026-12-05T14:30:00Z,SC Freiburg,TSG Hoffenheim,draftkings,1.83,3.95,3.6
+2026-12-03T07:35-05:00,2d1c66b6eb335336d2dd0739e090ed37,Bundesliga,2026-12-05T14:30:00Z,SC Freiburg,TSG Hoffenheim,williamhill_us,1.82,3.9,3.65
+2026-12-03T07:35-05:00,550c0c298df8a95f8c64eba817ec8f55,Bundesliga,2026-12-05T17:30:00Z,Eintracht Frankfurt,Werder Bremen,fanduel,2.0,3.9,3.2
+2026-12-03T07:35-05:00,550c0c298df8a95f8c64eba817ec8f55,Bundesliga,2026-12-05T17:30:00Z,Eintracht Frankfurt,Werder Bremen,fanatics,2.1,4.0,3.2
+2026-12-03T07:35-05:00,550c0c298df8a95f8c64eba817ec8f55,Bundesliga,2026-12-05T17:30:00Z,Eintracht Frankfurt,Werder Bremen,betmgm,2.05,3.9,3.1
+2026-12-03T07:35-05:00,550c0c298df8a95f8c64eba817ec8f55,Bundesliga,2026-12-05T17:30:00Z,Eintracht Frankfurt,Werder Bremen,draftkings,2.0,3.85,3.1
+2026-12-03T07:35-05:00,550c0c298df8a95f8c64eba817ec8f55,Bundesliga,2026-12-05T17:30:00Z,Eintracht Frankfurt,Werder Bremen,williamhill_us,2.05,3.9,3.05
+2026-12-03T07:35-05:00,cd4d6b19f7f06ffc538fbbb6984fb4c4,Bundesliga,2026-12-06T14:30:00Z,FC Schalke 04,Borussia Dortmund,fanduel,5.0,4.3,1.59
+2026-12-03T07:35-05:00,cd4d6b19f7f06ffc538fbbb6984fb4c4,Bundesliga,2026-12-06T14:30:00Z,FC Schalke 04,Borussia Dortmund,fanatics,4.75,4.3,1.62
+2026-12-03T07:35-05:00,cd4d6b19f7f06ffc538fbbb6984fb4c4,Bundesliga,2026-12-06T14:30:00Z,FC Schalke 04,Borussia Dortmund,betmgm,4.8,4.1,1.65
+2026-12-03T07:35-05:00,cd4d6b19f7f06ffc538fbbb6984fb4c4,Bundesliga,2026-12-06T14:30:00Z,FC Schalke 04,Borussia Dortmund,draftkings,4.6,4.1,1.59
+2026-12-03T07:35-05:00,cd4d6b19f7f06ffc538fbbb6984fb4c4,Bundesliga,2026-12-06T14:30:00Z,FC Schalke 04,Borussia Dortmund,williamhill_us,4.6,4.05,1.59
+2026-12-03T07:35-05:00,a1b1684ab8d51cc6692d6337106459ce,Bundesliga,2026-12-06T16:30:00Z,Elversberg,VfB Stuttgart,fanduel,3.5,4.3,1.77
+2026-12-03T07:35-05:00,a1b1684ab8d51cc6692d6337106459ce,Bundesliga,2026-12-06T16:30:00Z,Elversberg,VfB Stuttgart,fanatics,3.6,4.3,1.87
+2026-12-03T07:35-05:00,a1b1684ab8d51cc6692d6337106459ce,Bundesliga,2026-12-06T16:30:00Z,Elversberg,VfB Stuttgart,betmgm,3.6,4.2,1.85
+2026-12-03T07:35-05:00,a1b1684ab8d51cc6692d6337106459ce,Bundesliga,2026-12-06T16:30:00Z,Elversberg,VfB Stuttgart,draftkings,3.35,4.1,1.83
+2026-12-03T07:35-05:00,a1b1684ab8d51cc6692d6337106459ce,Bundesliga,2026-12-06T16:30:00Z,Elversberg,VfB Stuttgart,williamhill_us,3.5,4.05,1.8
+2026-12-03T07:35-05:00,dd58d91fd38ea068041fc37be366c5eb,Bundesliga,2026-12-11T19:30:00Z,Hamburger SV,FC Schalke 04,betmgm,2.25,3.6,3.0
+2026-12-03T07:35-05:00,dd58d91fd38ea068041fc37be366c5eb,Bundesliga,2026-12-11T19:30:00Z,Hamburger SV,FC Schalke 04,fanatics,2.2,3.5,3.1
+2026-12-03T07:35-05:00,dd58d91fd38ea068041fc37be366c5eb,Bundesliga,2026-12-11T19:30:00Z,Hamburger SV,FC Schalke 04,draftkings,2.15,3.4,2.9
+2026-12-03T07:35-05:00,dd58d91fd38ea068041fc37be366c5eb,Bundesliga,2026-12-11T19:30:00Z,Hamburger SV,FC Schalke 04,fanduel,2.2,3.5,3.0
+2026-12-03T07:35-05:00,3baadc83020fffc88db62884a1069b73,Bundesliga,2026-12-12T14:30:00Z,1. FC Köln,RB Leipzig,betmgm,3.6,4.1,1.85
+2026-12-03T07:35-05:00,3baadc83020fffc88db62884a1069b73,Bundesliga,2026-12-12T14:30:00Z,1. FC Köln,RB Leipzig,fanatics,3.6,4.1,1.83
+2026-12-03T07:35-05:00,3baadc83020fffc88db62884a1069b73,Bundesliga,2026-12-12T14:30:00Z,1. FC Köln,RB Leipzig,draftkings,3.4,3.95,1.8
+2026-12-03T07:35-05:00,3baadc83020fffc88db62884a1069b73,Bundesliga,2026-12-12T14:30:00Z,1. FC Köln,RB Leipzig,fanduel,3.6,4.2,1.77
+2026-12-03T07:35-05:00,d8cb57580af2597eaa8fff65dce6c22f,Bundesliga,2026-12-12T14:30:00Z,Borussia Dortmund,Augsburg,betmgm,1.45,5.0,5.75
+2026-12-03T07:35-05:00,d8cb57580af2597eaa8fff65dce6c22f,Bundesliga,2026-12-12T14:30:00Z,Borussia Dortmund,Augsburg,fanatics,1.4,5.25,6.0
+2026-12-03T07:35-05:00,d8cb57580af2597eaa8fff65dce6c22f,Bundesliga,2026-12-12T14:30:00Z,Borussia Dortmund,Augsburg,draftkings,1.42,4.7,5.5
+2026-12-03T07:35-05:00,d8cb57580af2597eaa8fff65dce6c22f,Bundesliga,2026-12-12T14:30:00Z,Borussia Dortmund,Augsburg,fanduel,1.42,5.2,6.0
+2026-12-03T07:35-05:00,d99f5a9ff1888d50bbdd89c9f4ea22b2,Bundesliga,2026-12-12T14:30:00Z,SC Paderborn,Elversberg,betmgm,2.15,3.8,2.95
+2026-12-03T07:35-05:00,d99f5a9ff1888d50bbdd89c9f4ea22b2,Bundesliga,2026-12-12T14:30:00Z,SC Paderborn,Elversberg,fanatics,2.15,3.8,3.0
+2026-12-03T07:35-05:00,d99f5a9ff1888d50bbdd89c9f4ea22b2,Bundesliga,2026-12-12T14:30:00Z,SC Paderborn,Elversberg,draftkings,2.1,3.6,2.85
+2026-12-03T07:35-05:00,d99f5a9ff1888d50bbdd89c9f4ea22b2,Bundesliga,2026-12-12T14:30:00Z,SC Paderborn,Elversberg,fanduel,2.1,3.8,3.0
+2026-12-03T07:35-05:00,86f732609723b7b8d7aceda97a57073f,Bundesliga,2026-12-12T14:30:00Z,VfB Stuttgart,Union Berlin,betmgm,1.35,6.0,7.0
+2026-12-03T07:35-05:00,86f732609723b7b8d7aceda97a57073f,Bundesliga,2026-12-12T14:30:00Z,VfB Stuttgart,Union Berlin,fanatics,1.33,5.75,7.5
+2026-12-03T07:35-05:00,86f732609723b7b8d7aceda97a57073f,Bundesliga,2026-12-12T14:30:00Z,VfB Stuttgart,Union Berlin,draftkings,1.29,5.5,6.5
+2026-12-03T07:35-05:00,86f732609723b7b8d7aceda97a57073f,Bundesliga,2026-12-12T14:30:00Z,VfB Stuttgart,Union Berlin,fanduel,1.3,6.0,7.5
+2026-12-03T07:35-05:00,0ee7d2de961840b4b4d87dbb1ba3655f,Bundesliga,2026-12-12T17:30:00Z,Borussia Monchengladbach,Eintracht Frankfurt,betmgm,2.6,3.8,2.4
+2026-12-03T07:35-05:00,0ee7d2de961840b4b4d87dbb1ba3655f,Bundesliga,2026-12-12T17:30:00Z,Borussia Monchengladbach,Eintracht Frankfurt,fanatics,2.6,3.8,2.4
+2026-12-03T07:35-05:00,0ee7d2de961840b4b4d87dbb1ba3655f,Bundesliga,2026-12-12T17:30:00Z,Borussia Monchengladbach,Eintracht Frankfurt,draftkings,2.6,3.55,2.3
+2026-12-03T07:35-05:00,0ee7d2de961840b4b4d87dbb1ba3655f,Bundesliga,2026-12-12T17:30:00Z,Borussia Monchengladbach,Eintracht Frankfurt,fanduel,2.7,3.7,2.35
+2026-12-03T07:35-05:00,dba24353ff38d17b5b91f4394c6fbec9,Bundesliga,2026-12-13T14:30:00Z,FSV Mainz 05,SC Freiburg,betmgm,2.5,3.6,2.6
+2026-12-03T07:35-05:00,dba24353ff38d17b5b91f4394c6fbec9,Bundesliga,2026-12-13T14:30:00Z,FSV Mainz 05,SC Freiburg,fanatics,2.5,3.6,2.6
+2026-12-03T07:35-05:00,dba24353ff38d17b5b91f4394c6fbec9,Bundesliga,2026-12-13T14:30:00Z,FSV Mainz 05,SC Freiburg,draftkings,2.4,3.5,2.5
+2026-12-03T07:35-05:00,dba24353ff38d17b5b91f4394c6fbec9,Bundesliga,2026-12-13T14:30:00Z,FSV Mainz 05,SC Freiburg,fanduel,2.5,3.6,2.55
+2026-12-03T07:35-05:00,5f1e91629baa58dae637cf7083427401,Bundesliga,2026-12-13T16:30:00Z,TSG Hoffenheim,Bayern Munich,betmgm,5.0,5.0,1.53
+2026-12-03T07:35-05:00,5f1e91629baa58dae637cf7083427401,Bundesliga,2026-12-13T16:30:00Z,TSG Hoffenheim,Bayern Munich,fanatics,5.0,5.25,1.5
+2026-12-03T07:35-05:00,5f1e91629baa58dae637cf7083427401,Bundesliga,2026-12-13T16:30:00Z,TSG Hoffenheim,Bayern Munich,draftkings,4.8,4.8,1.45
+2026-12-03T07:35-05:00,5f1e91629baa58dae637cf7083427401,Bundesliga,2026-12-13T16:30:00Z,TSG Hoffenheim,Bayern Munich,fanduel,5.1,5.1,1.48
+2026-12-03T07:35-05:00,142ab5c4e101ef1b5f5213d6d686ef2e,Bundesliga,2026-12-13T18:30:00Z,Werder Bremen,Bayer Leverkusen,betmgm,3.25,4.0,2.0
+2026-12-03T07:35-05:00,142ab5c4e101ef1b5f5213d6d686ef2e,Bundesliga,2026-12-13T18:30:00Z,Werder Bremen,Bayer Leverkusen,fanatics,3.3,4.0,2.0
+2026-12-03T07:35-05:00,142ab5c4e101ef1b5f5213d6d686ef2e,Bundesliga,2026-12-13T18:30:00Z,Werder Bremen,Bayer Leverkusen,draftkings,3.1,3.8,1.91
+2026-12-03T07:35-05:00,142ab5c4e101ef1b5f5213d6d686ef2e,Bundesliga,2026-12-13T18:30:00Z,Werder Bremen,Bayer Leverkusen,fanduel,3.3,4.0,1.95
+2026-12-03T07:35-05:00,4535d59d6670cc8342d5e6b40ce76fb4,Bundesliga,2026-12-04T19:30:00Z,Bayern Munich,SC Paderborn,kalshi,1.1768,9.4073,13.4166
+2026-12-03T07:35-05:00,5089643216359c9456d425930e6c57d9,Bundesliga,2026-12-05T14:30:00Z,Augsburg,1. FC Köln,kalshi,2.0071,3.8005,3.2866
+2026-12-03T07:35-05:00,a7ef7acc0225e0ff03816f515299f248,Bundesliga,2026-12-05T14:30:00Z,Bayer Leverkusen,Borussia Monchengladbach,kalshi,1.298,6.2954,9.4073
+2026-12-03T07:35-05:00,cd71180a378c01105112f52d2764b922,Bundesliga,2026-12-05T14:30:00Z,RB Leipzig,FSV Mainz 05,kalshi,1.5218,4.7348,5.2581
+2026-12-03T07:35-05:00,08bc048e18105e5b3e41fae5d67a0500,Bundesliga,2026-12-05T14:30:00Z,Union Berlin,Hamburger SV,kalshi,2.3992,3.3987,2.8943
+2026-12-03T07:35-05:00,2d1c66b6eb335336d2dd0739e090ed37,Bundesliga,2026-12-05T14:30:00Z,SC Freiburg,TSG Hoffenheim,kalshi,1.8297,3.9593,3.9593
+2026-12-03T07:35-05:00,550c0c298df8a95f8c64eba817ec8f55,Bundesliga,2026-12-05T17:30:00Z,Eintracht Frankfurt,Werder Bremen,kalshi,2.0071,3.8005,3.2866
+2026-12-03T07:35-05:00,cd4d6b19f7f06ffc538fbbb6984fb4c4,Bundesliga,2026-12-06T14:30:00Z,FC Schalke 04,Borussia Dortmund,kalshi,4.9778,4.3144,1.6244
+2026-12-03T07:35-05:00,a1b1684ab8d51cc6692d6337106459ce,Bundesliga,2026-12-06T16:30:00Z,Elversberg,VfB Stuttgart,kalshi,3.3987,4.3144,1.8577
+2026-12-03T07:35-05:00,dd58d91fd38ea068041fc37be366c5eb,Bundesliga,2026-12-11T19:30:00Z,Hamburger SV,FC Schalke 04,kalshi,2.1845,3.3987,3.0811
+2026-12-03T07:35-05:00,3baadc83020fffc88db62884a1069b73,Bundesliga,2026-12-12T14:30:00Z,1. FC Köln,RB Leipzig,kalshi,3.6603,4.3144,1.7924
+2026-12-03T07:35-05:00,d8cb57580af2597eaa8fff65dce6c22f,Bundesliga,2026-12-12T14:30:00Z,Borussia Dortmund,Augsburg,kalshi,1.4378,5.2581,6.2954
+2026-12-03T07:35-05:00,d99f5a9ff1888d50bbdd89c9f4ea22b2,Bundesliga,2026-12-12T14:30:00Z,SC Paderborn,Elversberg,kalshi,2.1845,3.8005,2.8943
+2026-12-03T07:35-05:00,86f732609723b7b8d7aceda97a57073f,Bundesliga,2026-12-12T14:30:00Z,VfB Stuttgart,Union Berlin,kalshi,1.3446,6.2954,7.2486
+2026-12-03T07:35-05:00,0ee7d2de961840b4b4d87dbb1ba3655f,Bundesliga,2026-12-12T17:30:00Z,Borussia Monchengladbach,Eintracht Frankfurt,kalshi,2.7355,3.6603,2.3432
+2026-12-03T07:35-05:00,dba24353ff38d17b5b91f4394c6fbec9,Bundesliga,2026-12-13T14:30:00Z,FSV Mainz 05,SC Freiburg,kalshi,2.5206,3.5202,2.5206
+2026-12-03T07:35-05:00,5f1e91629baa58dae637cf7083427401,Bundesliga,2026-12-13T16:30:00Z,TSG Hoffenheim,Bayern Munich,kalshi,5.2581,4.9778,1.5031
+2026-12-03T07:35-05:00,142ab5c4e101ef1b5f5213d6d686ef2e,Bundesliga,2026-12-13T18:30:00Z,Werder Bremen,Bayer Leverkusen,kalshi,3.2866,3.9593,1.9324
+2026-12-03T07:35-05:00,7a3763ed676aa657abff78f841bb851c,Serie A,2026-12-04T19:45:00Z,Bologna,AS Roma,fanatics,4.75,4.1,1.69
+2026-12-03T07:35-05:00,7a3763ed676aa657abff78f841bb851c,Serie A,2026-12-04T19:45:00Z,Bologna,AS Roma,fanduel,4.9,4.0,1.61
+2026-12-03T07:35-05:00,7a3763ed676aa657abff78f841bb851c,Serie A,2026-12-04T19:45:00Z,Bologna,AS Roma,draftkings,4.5,3.95,1.67
+2026-12-03T07:35-05:00,7a3763ed676aa657abff78f841bb851c,Serie A,2026-12-04T19:45:00Z,Bologna,AS Roma,betmgm,4.75,4.1,1.67
+2026-12-03T07:35-05:00,7a3763ed676aa657abff78f841bb851c,Serie A,2026-12-04T19:45:00Z,Bologna,AS Roma,williamhill_us,4.5,3.95,1.67
+2026-12-03T07:35-05:00,a57d8cacc423d2a63545b240790dcdba,Serie A,2026-12-05T14:00:00Z,Monza,Como,fanatics,7.5,5.0,1.4
+2026-12-03T07:35-05:00,a57d8cacc423d2a63545b240790dcdba,Serie A,2026-12-05T14:00:00Z,Monza,Como,fanduel,7.5,4.8,1.37
+2026-12-03T07:35-05:00,a57d8cacc423d2a63545b240790dcdba,Serie A,2026-12-05T14:00:00Z,Monza,Como,draftkings,7.0,4.5,1.39
+2026-12-03T07:35-05:00,a57d8cacc423d2a63545b240790dcdba,Serie A,2026-12-05T14:00:00Z,Monza,Como,betmgm,7.0,4.8,1.43
+2026-12-03T07:35-05:00,a57d8cacc423d2a63545b240790dcdba,Serie A,2026-12-05T14:00:00Z,Monza,Como,williamhill_us,7.0,4.8,1.4
+2026-12-03T07:35-05:00,11e1b8546651036ec5c70eb8e91bb622,Serie A,2026-12-05T17:00:00Z,Frosinone,Inter Milan,fanatics,5.25,5.25,1.5
+2026-12-03T07:35-05:00,11e1b8546651036ec5c70eb8e91bb622,Serie A,2026-12-05T17:00:00Z,Frosinone,Inter Milan,draftkings,5.0,5.0,1.47
+2026-12-03T07:35-05:00,11e1b8546651036ec5c70eb8e91bb622,Serie A,2026-12-05T17:00:00Z,Frosinone,Inter Milan,fanduel,5.6,5.4,1.42
+2026-12-03T07:35-05:00,11e1b8546651036ec5c70eb8e91bb622,Serie A,2026-12-05T17:00:00Z,Frosinone,Inter Milan,betmgm,5.0,5.0,1.53
+2026-12-03T07:35-05:00,11e1b8546651036ec5c70eb8e91bb622,Serie A,2026-12-05T17:00:00Z,Frosinone,Inter Milan,williamhill_us,5.0,5.0,1.49
+2026-12-03T07:35-05:00,7d32e6e9bbd769e7d505467971c4d7ca,Serie A,2026-12-05T19:45:00Z,Napoli,Lecce,fanatics,1.31,5.5,8.0
+2026-12-03T07:35-05:00,7d32e6e9bbd769e7d505467971c4d7ca,Serie A,2026-12-05T19:45:00Z,Napoli,Lecce,fanduel,1.29,5.5,8.0
+2026-12-03T07:35-05:00,7d32e6e9bbd769e7d505467971c4d7ca,Serie A,2026-12-05T19:45:00Z,Napoli,Lecce,draftkings,1.31,5.0,8.0
+2026-12-03T07:35-05:00,7d32e6e9bbd769e7d505467971c4d7ca,Serie A,2026-12-05T19:45:00Z,Napoli,Lecce,betmgm,1.36,5.25,8.25
+2026-12-03T07:35-05:00,7d32e6e9bbd769e7d505467971c4d7ca,Serie A,2026-12-05T19:45:00Z,Napoli,Lecce,williamhill_us,1.34,5.0,8.0
+2026-12-03T07:35-05:00,388c70bbc3bc49af4a2245b4caebd730,Serie A,2026-12-06T11:30:00Z,Genoa,Torino,fanatics,2.25,3.2,3.4
+2026-12-03T07:35-05:00,388c70bbc3bc49af4a2245b4caebd730,Serie A,2026-12-06T11:30:00Z,Genoa,Torino,betmgm,2.25,3.2,3.4
+2026-12-03T07:35-05:00,388c70bbc3bc49af4a2245b4caebd730,Serie A,2026-12-06T11:30:00Z,Genoa,Torino,fanduel,2.2,3.1,3.5
+2026-12-03T07:35-05:00,388c70bbc3bc49af4a2245b4caebd730,Serie A,2026-12-06T11:30:00Z,Genoa,Torino,draftkings,2.2,3.1,3.35
+2026-12-03T07:35-05:00,388c70bbc3bc49af4a2245b4caebd730,Serie A,2026-12-06T11:30:00Z,Genoa,Torino,williamhill_us,2.2,3.15,3.35
+2026-12-03T07:35-05:00,7b643abf36a551631acaae1f1a8e01f6,Serie A,2026-12-06T14:00:00Z,Lazio,Atalanta BC,fanatics,2.0,3.8,3.3
+2026-12-03T07:35-05:00,7b643abf36a551631acaae1f1a8e01f6,Serie A,2026-12-06T14:00:00Z,Lazio,Atalanta BC,fanduel,1.95,3.8,3.5
+2026-12-03T07:35-05:00,7b643abf36a551631acaae1f1a8e01f6,Serie A,2026-12-06T14:00:00Z,Lazio,Atalanta BC,betmgm,2.05,3.75,3.3
+2026-12-03T07:35-05:00,7b643abf36a551631acaae1f1a8e01f6,Serie A,2026-12-06T14:00:00Z,Lazio,Atalanta BC,draftkings,1.95,3.75,3.15
+2026-12-03T07:35-05:00,7b643abf36a551631acaae1f1a8e01f6,Serie A,2026-12-06T14:00:00Z,Lazio,Atalanta BC,williamhill_us,1.95,3.8,3.25
+2026-12-03T07:35-05:00,7c5bfc26c8bcf7406d9ef8aa7dda19f1,Serie A,2026-12-06T17:00:00Z,Juventus,Udinese,betmgm,1.48,4.33,7.25
+2026-12-03T07:35-05:00,7c5bfc26c8bcf7406d9ef8aa7dda19f1,Serie A,2026-12-06T17:00:00Z,Juventus,Udinese,fanatics,1.42,4.75,7.0
+2026-12-03T07:35-05:00,7c5bfc26c8bcf7406d9ef8aa7dda19f1,Serie A,2026-12-06T17:00:00Z,Juventus,Udinese,fanduel,1.36,4.6,7.0
+2026-12-03T07:35-05:00,7c5bfc26c8bcf7406d9ef8aa7dda19f1,Serie A,2026-12-06T17:00:00Z,Juventus,Udinese,draftkings,1.41,4.3,6.5
+2026-12-03T07:35-05:00,7c5bfc26c8bcf7406d9ef8aa7dda19f1,Serie A,2026-12-06T17:00:00Z,Juventus,Udinese,williamhill_us,1.43,4.4,7.25
+2026-12-03T07:35-05:00,c392b1fa1b32963c5daf3a415a0dfc2a,Serie A,2026-12-06T19:45:00Z,AC Milan,Parma,fanduel,1.18,6.5,12.0
+2026-12-03T07:35-05:00,c392b1fa1b32963c5daf3a415a0dfc2a,Serie A,2026-12-06T19:45:00Z,AC Milan,Parma,fanatics,1.2,6.5,13.0
+2026-12-03T07:35-05:00,c392b1fa1b32963c5daf3a415a0dfc2a,Serie A,2026-12-06T19:45:00Z,AC Milan,Parma,draftkings,1.19,6.0,11.0
+2026-12-03T07:35-05:00,c392b1fa1b32963c5daf3a415a0dfc2a,Serie A,2026-12-06T19:45:00Z,AC Milan,Parma,betmgm,1.22,6.75,12.0
+2026-12-03T07:35-05:00,c392b1fa1b32963c5daf3a415a0dfc2a,Serie A,2026-12-06T19:45:00Z,AC Milan,Parma,williamhill_us,1.21,6.25,12.0
+2026-12-03T07:35-05:00,b179b898dfd55412a2e75dfe42752adc,Serie A,2026-12-07T17:30:00Z,Venezia,Sassuolo,fanduel,2.25,3.4,3.0
+2026-12-03T07:35-05:00,b179b898dfd55412a2e75dfe42752adc,Serie A,2026-12-07T17:30:00Z,Venezia,Sassuolo,fanatics,2.25,3.5,3.1
+2026-12-03T07:35-05:00,b179b898dfd55412a2e75dfe42752adc,Serie A,2026-12-07T17:30:00Z,Venezia,Sassuolo,draftkings,2.2,3.3,2.95
+2026-12-03T07:35-05:00,b179b898dfd55412a2e75dfe42752adc,Serie A,2026-12-07T17:30:00Z,Venezia,Sassuolo,betmgm,2.25,3.5,3.1
+2026-12-03T07:35-05:00,b179b898dfd55412a2e75dfe42752adc,Serie A,2026-12-07T17:30:00Z,Venezia,Sassuolo,williamhill_us,2.18,3.45,3.05
+2026-12-03T07:35-05:00,e14f8c52d44db0f33abb0c108145fb09,Serie A,2026-12-07T19:45:00Z,Fiorentina,Cagliari,fanduel,1.61,4.0,5.0
+2026-12-03T07:35-05:00,e14f8c52d44db0f33abb0c108145fb09,Serie A,2026-12-07T19:45:00Z,Fiorentina,Cagliari,fanatics,1.67,4.0,5.0
+2026-12-03T07:35-05:00,e14f8c52d44db0f33abb0c108145fb09,Serie A,2026-12-07T19:45:00Z,Fiorentina,Cagliari,draftkings,1.62,3.8,4.7
+2026-12-03T07:35-05:00,e14f8c52d44db0f33abb0c108145fb09,Serie A,2026-12-07T19:45:00Z,Fiorentina,Cagliari,betmgm,1.67,3.9,5.0
+2026-12-03T07:35-05:00,e14f8c52d44db0f33abb0c108145fb09,Serie A,2026-12-07T19:45:00Z,Fiorentina,Cagliari,williamhill_us,1.63,3.95,4.9
+2026-12-03T07:35-05:00,1b63a3566be0565c98f62582f98a34e3,Serie A,2026-12-11T19:45:00Z,Udinese,Frosinone,fanatics,2.85,3.8,2.3
+2026-12-03T07:35-05:00,1b63a3566be0565c98f62582f98a34e3,Serie A,2026-12-11T19:45:00Z,Udinese,Frosinone,draftkings,2.7,3.6,2.2
+2026-12-03T07:35-05:00,1b63a3566be0565c98f62582f98a34e3,Serie A,2026-12-11T19:45:00Z,Udinese,Frosinone,fanduel,2.85,3.8,2.25
+2026-12-03T07:35-05:00,e7d99229906cb5415e41b96f3e1319bc,Serie A,2026-12-12T14:00:00Z,Cagliari,Venezia,fanatics,2.5,3.3,2.75
+2026-12-03T07:35-05:00,e7d99229906cb5415e41b96f3e1319bc,Serie A,2026-12-12T14:00:00Z,Cagliari,Venezia,draftkings,2.45,3.1,2.65
+2026-12-03T07:35-05:00,e7d99229906cb5415e41b96f3e1319bc,Serie A,2026-12-12T14:00:00Z,Cagliari,Venezia,fanduel,2.55,3.2,2.75
+2026-12-03T07:35-05:00,56d607f7a2c1f59158ac8ebddcad0d49,Serie A,2026-12-12T17:00:00Z,Lecce,Sassuolo,fanatics,2.75,3.5,2.45
+2026-12-03T07:35-05:00,56d607f7a2c1f59158ac8ebddcad0d49,Serie A,2026-12-12T17:00:00Z,Lecce,Sassuolo,draftkings,2.55,3.35,2.4
+2026-12-03T07:35-05:00,56d607f7a2c1f59158ac8ebddcad0d49,Serie A,2026-12-12T17:00:00Z,Lecce,Sassuolo,fanduel,2.7,3.5,2.45
+2026-12-03T07:35-05:00,2b8890e5bd604e0c0a81a306d2e26db5,Serie A,2026-12-12T19:45:00Z,Como,Bologna,fanatics,1.56,4.1,5.75
+2026-12-03T07:35-05:00,2b8890e5bd604e0c0a81a306d2e26db5,Serie A,2026-12-12T19:45:00Z,Como,Bologna,draftkings,1.5,4.0,5.25
+2026-12-03T07:35-05:00,2b8890e5bd604e0c0a81a306d2e26db5,Serie A,2026-12-12T19:45:00Z,Como,Bologna,fanduel,1.51,4.2,5.8
+2026-12-03T07:35-05:00,e13b3fcbc90c658c72551d15ac24dbff,Serie A,2026-12-13T11:30:00Z,Lazio,AS Roma,fanatics,3.5,3.5,2.05
+2026-12-03T07:35-05:00,e13b3fcbc90c658c72551d15ac24dbff,Serie A,2026-12-13T11:30:00Z,Lazio,AS Roma,draftkings,3.35,3.3,2.0
+2026-12-03T07:35-05:00,e13b3fcbc90c658c72551d15ac24dbff,Serie A,2026-12-13T11:30:00Z,Lazio,AS Roma,fanduel,3.5,3.5,2.0
+2026-12-03T07:35-05:00,a58eaac8980a07528ed33f8cca1c581b,Serie A,2026-12-13T14:00:00Z,Inter Milan,Torino,fanatics,1.24,6.5,11.0
+2026-12-03T07:35-05:00,a58eaac8980a07528ed33f8cca1c581b,Serie A,2026-12-13T14:00:00Z,Inter Milan,Torino,draftkings,1.22,6.0,8.5
+2026-12-03T07:35-05:00,a58eaac8980a07528ed33f8cca1c581b,Serie A,2026-12-13T14:00:00Z,Inter Milan,Torino,fanduel,1.21,6.5,9.0
+2026-12-03T07:35-05:00,f6f4ca507cfce97686f1805091e6e4d2,Serie A,2026-12-13T17:00:00Z,Parma,Fiorentina,fanatics,4.75,4.1,1.69
+2026-12-03T07:35-05:00,f6f4ca507cfce97686f1805091e6e4d2,Serie A,2026-12-13T17:00:00Z,Parma,Fiorentina,draftkings,4.5,3.95,1.59
+2026-12-03T07:35-05:00,f6f4ca507cfce97686f1805091e6e4d2,Serie A,2026-12-13T17:00:00Z,Parma,Fiorentina,fanduel,4.7,4.1,1.62
+2026-12-03T07:35-05:00,39dfae8b536841370e74bd5579c9808b,Serie A,2026-12-13T19:45:00Z,Napoli,AC Milan,fanatics,2.35,3.4,3.0
+2026-12-03T07:35-05:00,39dfae8b536841370e74bd5579c9808b,Serie A,2026-12-13T19:45:00Z,Napoli,AC Milan,draftkings,2.2,3.3,2.9
+2026-12-03T07:35-05:00,39dfae8b536841370e74bd5579c9808b,Serie A,2026-12-13T19:45:00Z,Napoli,AC Milan,fanduel,2.3,3.4,2.95
+2026-12-03T07:35-05:00,782e788027c3b83404872cc28710d661,Serie A,2026-12-14T17:30:00Z,Atalanta BC,Genoa,draftkings,1.74,3.6,4.0
+2026-12-03T07:35-05:00,782e788027c3b83404872cc28710d661,Serie A,2026-12-14T17:30:00Z,Atalanta BC,Genoa,fanatics,1.8,3.8,4.3
+2026-12-03T07:35-05:00,782e788027c3b83404872cc28710d661,Serie A,2026-12-14T17:30:00Z,Atalanta BC,Genoa,fanduel,1.74,3.8,4.3
+2026-12-03T07:35-05:00,69e8360e54f526b39c6a48eb5082592d,Serie A,2026-12-14T19:45:00Z,Juventus,Monza,draftkings,1.3,4.9,7.5
+2026-12-03T07:35-05:00,69e8360e54f526b39c6a48eb5082592d,Serie A,2026-12-14T19:45:00Z,Juventus,Monza,fanatics,1.33,5.25,8.0
+2026-12-03T07:35-05:00,69e8360e54f526b39c6a48eb5082592d,Serie A,2026-12-14T19:45:00Z,Juventus,Monza,fanduel,1.31,5.4,8.0
+2026-12-03T07:35-05:00,7a3763ed676aa657abff78f841bb851c,Serie A,2026-12-04T19:45:00Z,Bologna,AS Roma,kalshi,4.9778,4.1275,1.6244
+2026-12-03T07:35-05:00,a57d8cacc423d2a63545b240790dcdba,Serie A,2026-12-05T14:00:00Z,Monza,Como,kalshi,7.8467,4.7348,1.4005
+2026-12-03T07:35-05:00,11e1b8546651036ec5c70eb8e91bb622,Serie A,2026-12-05T17:00:00Z,Frosinone,Inter Milan,kalshi,5.5572,5.2581,1.4845
+2026-12-03T07:35-05:00,7d32e6e9bbd769e7d505467971c4d7ca,Serie A,2026-12-05T19:45:00Z,Napoli,Lecce,kalshi,1.3259,5.5572,9.4073
+2026-12-03T07:35-05:00,388c70bbc3bc49af4a2245b4caebd730,Serie A,2026-12-06T11:30:00Z,Genoa,Torino,kalshi,2.2405,3.0811,3.3987
+2026-12-03T07:35-05:00,7b643abf36a551631acaae1f1a8e01f6,Serie A,2026-12-06T14:00:00Z,Lazio,Atalanta BC,kalshi,1.9697,3.8005,3.3987
+2026-12-03T07:35-05:00,7c5bfc26c8bcf7406d9ef8aa7dda19f1,Serie A,2026-12-06T17:00:00Z,Juventus,Udinese,kalshi,1.4378,4.5106,7.8467
+2026-12-03T07:35-05:00,c392b1fa1b32963c5daf3a415a0dfc2a,Serie A,2026-12-06T19:45:00Z,AC Milan,Parma,kalshi,1.2141,6.7346,13.4166
+2026-12-03T07:35-05:00,b179b898dfd55412a2e75dfe42752adc,Serie A,2026-12-07T17:30:00Z,Venezia,Sassuolo,kalshi,2.2405,3.3987,3.0811
+2026-12-03T07:35-05:00,e14f8c52d44db0f33abb0c108145fb09,Serie A,2026-12-07T19:45:00Z,Fiorentina,Cagliari,kalshi,1.671,3.8005,5.2581
+2026-12-03T07:35-05:00,1b63a3566be0565c98f62582f98a34e3,Serie A,2026-12-11T19:45:00Z,Udinese,Frosinone,kalshi,2.8102,3.8005,2.2405
+2026-12-03T07:35-05:00,e7d99229906cb5415e41b96f3e1319bc,Serie A,2026-12-12T14:00:00Z,Cagliari,Venezia,kalshi,2.5206,3.2866,2.6607
+2026-12-03T07:35-05:00,56d607f7a2c1f59158ac8ebddcad0d49,Serie A,2026-12-12T17:00:00Z,Lecce,Sassuolo,kalshi,2.586,3.5202,2.4553
+2026-12-03T07:35-05:00,2b8890e5bd604e0c0a81a306d2e26db5,Serie A,2026-12-12T19:45:00Z,Como,Bologna,kalshi,1.5497,4.1275,5.9029
+2026-12-03T07:35-05:00,e13b3fcbc90c658c72551d15ac24dbff,Serie A,2026-12-13T11:30:00Z,Lazio,AS Roma,kalshi,3.5202,3.5202,2.0911
+2026-12-03T07:35-05:00,a58eaac8980a07528ed33f8cca1c581b,Serie A,2026-12-13T14:00:00Z,Inter Milan,Torino,kalshi,1.2141,6.2954,9.4073
+2026-12-03T07:35-05:00,f6f4ca507cfce97686f1805091e6e4d2,Serie A,2026-12-13T17:00:00Z,Parma,Fiorentina,kalshi,4.5106,3.9593,1.699
+2026-12-03T07:35-05:00,39dfae8b536841370e74bd5579c9808b,Serie A,2026-12-13T19:45:00Z,Napoli,AC Milan,kalshi,2.2405,3.3987,2.9783
+2026-12-03T07:35-05:00,782e788027c3b83404872cc28710d661,Serie A,2026-12-14T17:30:00Z,Atalanta BC,Genoa,kalshi,1.7644,3.6603,4.1275
+2026-12-03T07:35-05:00,69e8360e54f526b39c6a48eb5082592d,Serie A,2026-12-14T19:45:00Z,Juventus,Monza,kalshi,1.3073,4.9778,7.8467
+2026-12-03T07:35-05:00,2d7a5b011f0c4376e6b5ecf66eb23c38,Ligue 1,2026-12-04T19:45:00Z,Toulouse,Paris Saint Germain,fanatics,5.75,5.0,1.48
+2026-12-03T07:35-05:00,2d7a5b011f0c4376e6b5ecf66eb23c38,Ligue 1,2026-12-04T19:45:00Z,Toulouse,Paris Saint Germain,fanduel,6.0,4.9,1.42
+2026-12-03T07:35-05:00,2d7a5b011f0c4376e6b5ecf66eb23c38,Ligue 1,2026-12-04T19:45:00Z,Toulouse,Paris Saint Germain,draftkings,5.75,4.9,1.49
+2026-12-03T07:35-05:00,2d7a5b011f0c4376e6b5ecf66eb23c38,Ligue 1,2026-12-04T19:45:00Z,Toulouse,Paris Saint Germain,betmgm,5.5,4.8,1.5
+2026-12-03T07:35-05:00,2d7a5b011f0c4376e6b5ecf66eb23c38,Ligue 1,2026-12-04T19:45:00Z,Toulouse,Paris Saint Germain,williamhill_us,5.5,4.8,1.49
+2026-12-03T07:35-05:00,0664eb46841c1e73a465bfca504b9b54,Ligue 1,2026-12-05T16:15:00Z,Lille,Auxerre,fanatics,1.56,4.3,5.75
+2026-12-03T07:35-05:00,0664eb46841c1e73a465bfca504b9b54,Ligue 1,2026-12-05T16:15:00Z,Lille,Auxerre,fanduel,1.5,4.2,6.0
+2026-12-03T07:35-05:00,0664eb46841c1e73a465bfca504b9b54,Ligue 1,2026-12-05T16:15:00Z,Lille,Auxerre,draftkings,1.54,4.3,6.0
+2026-12-03T07:35-05:00,0664eb46841c1e73a465bfca504b9b54,Ligue 1,2026-12-05T16:15:00Z,Lille,Auxerre,betmgm,1.54,4.2,5.75
+2026-12-03T07:35-05:00,0664eb46841c1e73a465bfca504b9b54,Ligue 1,2026-12-05T16:15:00Z,Lille,Auxerre,williamhill_us,1.53,4.05,5.75
+2026-12-03T07:35-05:00,2d7cee4a6e6a6632dd46f252c9e379f2,Ligue 1,2026-12-05T19:45:00Z,AS Monaco,Angers,fanatics,1.27,5.75,10.0
+2026-12-03T07:35-05:00,2d7cee4a6e6a6632dd46f252c9e379f2,Ligue 1,2026-12-05T19:45:00Z,AS Monaco,Angers,fanduel,1.24,6.0,9.0
+2026-12-03T07:35-05:00,2d7cee4a6e6a6632dd46f252c9e379f2,Ligue 1,2026-12-05T19:45:00Z,AS Monaco,Angers,draftkings,1.27,6.0,10.0
+2026-12-03T07:35-05:00,2d7cee4a6e6a6632dd46f252c9e379f2,Ligue 1,2026-12-05T19:45:00Z,AS Monaco,Angers,betmgm,1.27,6.0,10.0
+2026-12-03T07:35-05:00,2d7cee4a6e6a6632dd46f252c9e379f2,Ligue 1,2026-12-05T19:45:00Z,AS Monaco,Angers,williamhill_us,1.26,6.0,10.0
+2026-12-03T07:35-05:00,162927041eba2297840966c6f7955053,Ligue 1,2026-12-05T19:45:00Z,RC Lens,Le Havre,fanatics,1.33,5.75,7.5
+2026-12-03T07:35-05:00,162927041eba2297840966c6f7955053,Ligue 1,2026-12-05T19:45:00Z,RC Lens,Le Havre,fanduel,1.3,5.6,8.0
+2026-12-03T07:35-05:00,162927041eba2297840966c6f7955053,Ligue 1,2026-12-05T19:45:00Z,RC Lens,Le Havre,draftkings,1.34,5.75,8.0
+2026-12-03T07:35-05:00,162927041eba2297840966c6f7955053,Ligue 1,2026-12-05T19:45:00Z,RC Lens,Le Havre,betmgm,1.34,5.75,7.75
+2026-12-03T07:35-05:00,162927041eba2297840966c6f7955053,Ligue 1,2026-12-05T19:45:00Z,RC Lens,Le Havre,williamhill_us,1.34,5.25,7.5
+2026-12-03T07:35-05:00,ebe354c9e9e99226e30939d97baeca99,Ligue 1,2026-12-05T19:45:00Z,Paris FC,Le Mans FC,fanatics,1.44,4.75,6.0
+2026-12-03T07:35-05:00,ebe354c9e9e99226e30939d97baeca99,Ligue 1,2026-12-05T19:45:00Z,Paris FC,Le Mans FC,fanduel,1.43,4.6,6.0
+2026-12-03T07:35-05:00,ebe354c9e9e99226e30939d97baeca99,Ligue 1,2026-12-05T19:45:00Z,Paris FC,Le Mans FC,draftkings,1.48,4.7,6.5
+2026-12-03T07:35-05:00,ebe354c9e9e99226e30939d97baeca99,Ligue 1,2026-12-05T19:45:00Z,Paris FC,Le Mans FC,betmgm,1.44,4.75,6.5
+2026-12-03T07:35-05:00,ebe354c9e9e99226e30939d97baeca99,Ligue 1,2026-12-05T19:45:00Z,Paris FC,Le Mans FC,williamhill_us,1.44,4.6,6.25
+2026-12-03T07:35-05:00,219b1f7a6a968c14cb9777d7b994cdb9,Ligue 1,2026-12-05T19:45:00Z,Strasbourg,Lorient,fanatics,2.1,3.4,3.5
+2026-12-03T07:35-05:00,219b1f7a6a968c14cb9777d7b994cdb9,Ligue 1,2026-12-05T19:45:00Z,Strasbourg,Lorient,fanduel,2.0,3.4,3.6
+2026-12-03T07:35-05:00,219b1f7a6a968c14cb9777d7b994cdb9,Ligue 1,2026-12-05T19:45:00Z,Strasbourg,Lorient,draftkings,2.1,3.4,3.65
+2026-12-03T07:35-05:00,219b1f7a6a968c14cb9777d7b994cdb9,Ligue 1,2026-12-05T19:45:00Z,Strasbourg,Lorient,betmgm,2.05,3.4,3.6
+2026-12-03T07:35-05:00,219b1f7a6a968c14cb9777d7b994cdb9,Ligue 1,2026-12-05T19:45:00Z,Strasbourg,Lorient,williamhill_us,2.04,3.35,3.5
+2026-12-03T07:35-05:00,f518a80f5839eb0ed1dbb7a3a786b5ce,Ligue 1,2026-12-06T14:00:00Z,Troyes,Lyon,fanduel,3.8,3.5,1.91
+2026-12-03T07:35-05:00,f518a80f5839eb0ed1dbb7a3a786b5ce,Ligue 1,2026-12-06T14:00:00Z,Troyes,Lyon,betmgm,3.9,3.6,1.91
+2026-12-03T07:35-05:00,f518a80f5839eb0ed1dbb7a3a786b5ce,Ligue 1,2026-12-06T14:00:00Z,Troyes,Lyon,fanatics,4.0,3.6,1.87
+2026-12-03T07:35-05:00,f518a80f5839eb0ed1dbb7a3a786b5ce,Ligue 1,2026-12-06T14:00:00Z,Troyes,Lyon,draftkings,3.85,3.65,1.91
+2026-12-03T07:35-05:00,f518a80f5839eb0ed1dbb7a3a786b5ce,Ligue 1,2026-12-06T14:00:00Z,Troyes,Lyon,williamhill_us,3.85,3.6,1.85
+2026-12-03T07:35-05:00,3160c4ebce077755037d4ff63025fca5,Ligue 1,2026-12-06T16:15:00Z,Rennes,Brest,fanatics,2.0,3.6,3.4
+2026-12-03T07:35-05:00,3160c4ebce077755037d4ff63025fca5,Ligue 1,2026-12-06T16:15:00Z,Rennes,Brest,betmgm,2.05,3.7,3.4
+2026-12-03T07:35-05:00,3160c4ebce077755037d4ff63025fca5,Ligue 1,2026-12-06T16:15:00Z,Rennes,Brest,fanduel,2.0,3.6,3.4
+2026-12-03T07:35-05:00,3160c4ebce077755037d4ff63025fca5,Ligue 1,2026-12-06T16:15:00Z,Rennes,Brest,draftkings,2.05,3.65,3.4
+2026-12-03T07:35-05:00,3160c4ebce077755037d4ff63025fca5,Ligue 1,2026-12-06T16:15:00Z,Rennes,Brest,williamhill_us,2.0,3.65,3.35
+2026-12-03T07:35-05:00,2c07c0c3ca22cd045e140f4054b91323,Ligue 1,2026-12-06T19:45:00Z,Marseille,Nice,fanatics,1.95,4.0,3.4
+2026-12-03T07:35-05:00,2c07c0c3ca22cd045e140f4054b91323,Ligue 1,2026-12-06T19:45:00Z,Marseille,Nice,fanduel,1.95,3.8,3.4
+2026-12-03T07:35-05:00,2c07c0c3ca22cd045e140f4054b91323,Ligue 1,2026-12-06T19:45:00Z,Marseille,Nice,draftkings,1.95,3.85,3.5
+2026-12-03T07:35-05:00,2c07c0c3ca22cd045e140f4054b91323,Ligue 1,2026-12-06T19:45:00Z,Marseille,Nice,betmgm,1.95,3.9,3.4
+2026-12-03T07:35-05:00,2c07c0c3ca22cd045e140f4054b91323,Ligue 1,2026-12-06T19:45:00Z,Marseille,Nice,williamhill_us,1.88,3.85,3.4
+2026-12-03T07:35-05:00,04006bf5491b1c28063fcc8f2dfeda90,Ligue 1,2026-12-11T19:45:00Z,Auxerre,Toulouse,fanatics,3.5,3.5,2.0
+2026-12-03T07:35-05:00,04006bf5491b1c28063fcc8f2dfeda90,Ligue 1,2026-12-11T19:45:00Z,Auxerre,Toulouse,draftkings,3.5,3.55,2.0
+2026-12-03T07:35-05:00,04006bf5491b1c28063fcc8f2dfeda90,Ligue 1,2026-12-11T19:45:00Z,Auxerre,Toulouse,fanduel,3.5,3.6,2.0
+2026-12-03T07:35-05:00,8355d2b362515c39c6512b7ae68a9ee1,Ligue 1,2026-12-12T16:15:00Z,Paris Saint Germain,Paris FC,fanatics,1.44,5.0,6.0
+2026-12-03T07:35-05:00,8355d2b362515c39c6512b7ae68a9ee1,Ligue 1,2026-12-12T16:15:00Z,Paris Saint Germain,Paris FC,draftkings,1.43,5.0,6.0
+2026-12-03T07:35-05:00,8355d2b362515c39c6512b7ae68a9ee1,Ligue 1,2026-12-12T16:15:00Z,Paris Saint Germain,Paris FC,fanduel,1.42,5.0,5.9
+2026-12-03T07:35-05:00,937d5d2a271843f9e36240ad5adde19d,Ligue 1,2026-12-12T19:45:00Z,Angers,Strasbourg,fanatics,4.0,3.8,1.83
+2026-12-03T07:35-05:00,937d5d2a271843f9e36240ad5adde19d,Ligue 1,2026-12-12T19:45:00Z,Angers,Strasbourg,draftkings,4.0,3.8,1.8
+2026-12-03T07:35-05:00,937d5d2a271843f9e36240ad5adde19d,Ligue 1,2026-12-12T19:45:00Z,Angers,Strasbourg,fanduel,4.1,3.8,1.77
+2026-12-03T07:35-05:00,a8e014bd2e0d084e5f8aacd32f7e046f,Ligue 1,2026-12-12T19:45:00Z,Brest,Troyes,fanatics,1.87,3.6,4.0
+2026-12-03T07:35-05:00,a8e014bd2e0d084e5f8aacd32f7e046f,Ligue 1,2026-12-12T19:45:00Z,Brest,Troyes,draftkings,1.8,3.7,4.0
+2026-12-03T07:35-05:00,a8e014bd2e0d084e5f8aacd32f7e046f,Ligue 1,2026-12-12T19:45:00Z,Brest,Troyes,fanduel,1.83,3.7,4.0
+2026-12-03T07:35-05:00,3a0779ac46ba3e73bb7dda80861e555d,Ligue 1,2026-12-12T19:45:00Z,Le Havre,Le Mans FC,fanatics,2.6,3.5,2.6
+2026-12-03T07:35-05:00,3a0779ac46ba3e73bb7dda80861e555d,Ligue 1,2026-12-12T19:45:00Z,Le Havre,Le Mans FC,draftkings,2.55,3.5,2.55
+2026-12-03T07:35-05:00,3a0779ac46ba3e73bb7dda80861e555d,Ligue 1,2026-12-12T19:45:00Z,Le Havre,Le Mans FC,fanduel,2.55,3.5,2.6
+2026-12-03T07:35-05:00,bec1ad503aced23244a12656112a1292,Ligue 1,2026-12-12T19:45:00Z,Nice,RC Lens,fanatics,2.4,3.5,2.75
+2026-12-03T07:35-05:00,bec1ad503aced23244a12656112a1292,Ligue 1,2026-12-12T19:45:00Z,Nice,RC Lens,draftkings,2.35,3.45,2.8
+2026-12-03T07:35-05:00,bec1ad503aced23244a12656112a1292,Ligue 1,2026-12-12T19:45:00Z,Nice,RC Lens,fanduel,2.4,3.5,2.8
+2026-12-03T07:35-05:00,3403ebd7d24ba00a0205b0cca08611cf,Ligue 1,2026-12-13T14:00:00Z,Lorient,Lille,fanatics,3.2,3.2,2.3
+2026-12-03T07:35-05:00,3403ebd7d24ba00a0205b0cca08611cf,Ligue 1,2026-12-13T14:00:00Z,Lorient,Lille,draftkings,3.25,3.05,2.3
+2026-12-03T07:35-05:00,3403ebd7d24ba00a0205b0cca08611cf,Ligue 1,2026-12-13T14:00:00Z,Lorient,Lille,fanduel,3.2,3.1,2.3
+2026-12-03T07:35-05:00,1500f530acbfb0418a5b192d23c0fb31,Ligue 1,2026-12-13T16:15:00Z,Rennes,AS Monaco,fanatics,2.3,3.6,2.85
+2026-12-03T07:35-05:00,1500f530acbfb0418a5b192d23c0fb31,Ligue 1,2026-12-13T16:15:00Z,Rennes,AS Monaco,draftkings,2.3,3.55,2.8
+2026-12-03T07:35-05:00,1500f530acbfb0418a5b192d23c0fb31,Ligue 1,2026-12-13T16:15:00Z,Rennes,AS Monaco,fanduel,2.35,3.6,2.8
+2026-12-03T07:35-05:00,db66ca98c55cc867b1bec7b9522dd070,Ligue 1,2026-12-13T19:45:00Z,Lyon,Marseille,fanatics,2.05,3.6,3.3
+2026-12-03T07:35-05:00,db66ca98c55cc867b1bec7b9522dd070,Ligue 1,2026-12-13T19:45:00Z,Lyon,Marseille,draftkings,2.05,3.6,3.25
+2026-12-03T07:35-05:00,db66ca98c55cc867b1bec7b9522dd070,Ligue 1,2026-12-13T19:45:00Z,Lyon,Marseille,fanduel,2.05,3.6,3.3
+2026-12-03T07:35-05:00,2d7a5b011f0c4376e6b5ecf66eb23c38,Ligue 1,2026-12-04T19:45:00Z,Toulouse,Paris Saint Germain,kalshi,6.2954,4.9778,1.4565
+2026-12-03T07:35-05:00,0664eb46841c1e73a465bfca504b9b54,Ligue 1,2026-12-05T16:15:00Z,Lille,Auxerre,kalshi,1.5218,4.3144,6.2954
+2026-12-03T07:35-05:00,2d7cee4a6e6a6632dd46f252c9e379f2,Ligue 1,2026-12-05T19:45:00Z,AS Monaco,Angers,kalshi,1.2607,6.2954,11.7437
+2026-12-03T07:35-05:00,162927041eba2297840966c6f7955053,Ligue 1,2026-12-05T19:45:00Z,RC Lens,Le Havre,kalshi,1.3446,5.5572,8.5569
+2026-12-03T07:35-05:00,ebe354c9e9e99226e30939d97baeca99,Ligue 1,2026-12-05T19:45:00Z,Paris FC,Le Mans FC,kalshi,1.4565,4.7348,6.2954
+2026-12-03T07:35-05:00,219b1f7a6a968c14cb9777d7b994cdb9,Ligue 1,2026-12-05T19:45:00Z,Strasbourg,Lorient,kalshi,2.0071,3.3987,3.6603
+2026-12-03T07:35-05:00,f518a80f5839eb0ed1dbb7a3a786b5ce,Ligue 1,2026-12-06T14:00:00Z,Troyes,Lyon,kalshi,3.8005,3.5202,1.9324
+2026-12-03T07:35-05:00,3160c4ebce077755037d4ff63025fca5,Ligue 1,2026-12-06T16:15:00Z,Rennes,Brest,kalshi,1.9697,3.6603,3.3987
+2026-12-03T07:35-05:00,2c07c0c3ca22cd045e140f4054b91323,Ligue 1,2026-12-06T19:45:00Z,Marseille,Nice,kalshi,1.9697,3.8005,3.3987
+2026-12-03T07:35-05:00,04006bf5491b1c28063fcc8f2dfeda90,Ligue 1,2026-12-11T19:45:00Z,Auxerre,Toulouse,kalshi,3.5202,3.5202,2.0071
+2026-12-03T07:35-05:00,937d5d2a271843f9e36240ad5adde19d,Ligue 1,2026-12-12T19:45:00Z,Angers,Strasbourg,kalshi,3.8005,3.6603,1.7924
+2026-12-03T07:35-05:00,a8e014bd2e0d084e5f8aacd32f7e046f,Ligue 1,2026-12-12T19:45:00Z,Brest,Troyes,kalshi,1.8297,3.6603,4.1275
+2026-12-03T07:35-05:00,3a0779ac46ba3e73bb7dda80861e555d,Ligue 1,2026-12-12T19:45:00Z,Le Havre,Le Mans FC,kalshi,2.5206,3.3987,2.5206
+2026-12-03T07:35-05:00,bec1ad503aced23244a12656112a1292,Ligue 1,2026-12-12T19:45:00Z,Nice,RC Lens,kalshi,2.3432,3.3987,2.7355
+2026-12-03T07:35-05:00,3403ebd7d24ba00a0205b0cca08611cf,Ligue 1,2026-12-13T14:00:00Z,Lorient,Lille,kalshi,3.1745,3.0811,2.2872
+2026-12-03T07:35-05:00,1500f530acbfb0418a5b192d23c0fb31,Ligue 1,2026-12-13T16:15:00Z,Rennes,AS Monaco,kalshi,2.2872,3.5202,2.7355
+2026-12-03T07:35-05:00,db66ca98c55cc867b1bec7b9522dd070,Ligue 1,2026-12-13T19:45:00Z,Lyon,Marseille,kalshi,2.0537,3.5202,3.1745
+2026-12-03T07:35-05:00,85c1782488b30523109ebc391efbd6b0,Champions League,2026-12-08T17:45:00Z,Viking FK,Feyenoord,fanatics,2.65,3.8,2.35
+2026-12-03T07:35-05:00,85c1782488b30523109ebc391efbd6b0,Champions League,2026-12-08T17:45:00Z,Viking FK,Feyenoord,fanduel,2.65,3.8,2.4
+2026-12-03T07:35-05:00,85c1782488b30523109ebc391efbd6b0,Champions League,2026-12-08T17:45:00Z,Viking FK,Feyenoord,draftkings,2.6,3.85,2.45
+2026-12-03T07:35-05:00,85c1782488b30523109ebc391efbd6b0,Champions League,2026-12-08T17:45:00Z,Viking FK,Feyenoord,williamhill_us,2.55,3.7,2.4
+2026-12-03T07:35-05:00,0e4ac9baa85b97d437b08b2f6a66e633,Champions League,2026-12-08T17:45:00Z,Villarreal,Sabah FK,fanatics,1.17,8.0,12.0
+2026-12-03T07:35-05:00,0e4ac9baa85b97d437b08b2f6a66e633,Champions League,2026-12-08T17:45:00Z,Villarreal,Sabah FK,fanduel,1.17,8.0,10.5
+2026-12-03T07:35-05:00,0e4ac9baa85b97d437b08b2f6a66e633,Champions League,2026-12-08T17:45:00Z,Villarreal,Sabah FK,draftkings,1.19,7.5,11.0
+2026-12-03T07:35-05:00,0e4ac9baa85b97d437b08b2f6a66e633,Champions League,2026-12-08T17:45:00Z,Villarreal,Sabah FK,williamhill_us,1.17,7.0,13.0
+2026-12-03T07:35-05:00,9aeb221243f84003c1857479e76c7c09,Champions League,2026-12-08T20:00:00Z,AEK Athens,Galatasaray,fanduel,2.5,3.6,2.6
+2026-12-03T07:35-05:00,9aeb221243f84003c1857479e76c7c09,Champions League,2026-12-08T20:00:00Z,AEK Athens,Galatasaray,fanatics,2.5,3.6,2.6
+2026-12-03T07:35-05:00,9aeb221243f84003c1857479e76c7c09,Champions League,2026-12-08T20:00:00Z,AEK Athens,Galatasaray,draftkings,2.55,3.6,2.6
+2026-12-03T07:35-05:00,c9c3058395e023c35505d79c505f7c23,Champions League,2026-12-08T20:00:00Z,AS Roma,Sporting Lisbon,fanduel,1.56,4.4,4.9
+2026-12-03T07:35-05:00,c9c3058395e023c35505d79c505f7c23,Champions League,2026-12-08T20:00:00Z,AS Roma,Sporting Lisbon,fanatics,1.59,4.3,5.0
+2026-12-03T07:35-05:00,c9c3058395e023c35505d79c505f7c23,Champions League,2026-12-08T20:00:00Z,AS Roma,Sporting Lisbon,draftkings,1.59,4.5,5.0
+2026-12-03T07:35-05:00,c9c3058395e023c35505d79c505f7c23,Champions League,2026-12-08T20:00:00Z,AS Roma,Sporting Lisbon,williamhill_us,1.59,4.0,5.0
+2026-12-03T07:35-05:00,c37eddcccf96c6e365db48d92361243e,Champions League,2026-12-08T20:00:00Z,Aston Villa,Paris Saint Germain,fanduel,3.7,4.0,1.83
+2026-12-03T07:35-05:00,c37eddcccf96c6e365db48d92361243e,Champions League,2026-12-08T20:00:00Z,Aston Villa,Paris Saint Germain,fanatics,3.6,4.0,1.87
+2026-12-03T07:35-05:00,c37eddcccf96c6e365db48d92361243e,Champions League,2026-12-08T20:00:00Z,Aston Villa,Paris Saint Germain,draftkings,3.6,4.0,1.87
+2026-12-03T07:35-05:00,c37eddcccf96c6e365db48d92361243e,Champions League,2026-12-08T20:00:00Z,Aston Villa,Paris Saint Germain,williamhill_us,3.7,3.8,1.83
+2026-12-03T07:35-05:00,2f13c5da1a2d2a94e4ceb59feca66992,Champions League,2026-12-08T20:00:00Z,Barcelona,Manchester City,fanatics,1.77,4.5,3.8
+2026-12-03T07:35-05:00,2f13c5da1a2d2a94e4ceb59feca66992,Champions League,2026-12-08T20:00:00Z,Barcelona,Manchester City,fanduel,1.69,4.7,3.7
+2026-12-03T07:35-05:00,2f13c5da1a2d2a94e4ceb59feca66992,Champions League,2026-12-08T20:00:00Z,Barcelona,Manchester City,draftkings,1.74,4.6,3.75
+2026-12-03T07:35-05:00,2f13c5da1a2d2a94e4ceb59feca66992,Champions League,2026-12-08T20:00:00Z,Barcelona,Manchester City,williamhill_us,1.77,4.2,3.7
+2026-12-03T07:35-05:00,87632464088d5ba058a6778feb2dc1a7,Champions League,2026-12-08T20:00:00Z,Bayern Munich,Slavia Praha,fanduel,1.13,8.0,14.0
+2026-12-03T07:35-05:00,87632464088d5ba058a6778feb2dc1a7,Champions League,2026-12-08T20:00:00Z,Bayern Munich,Slavia Praha,fanatics,1.16,8.0,14.0
+2026-12-03T07:35-05:00,87632464088d5ba058a6778feb2dc1a7,Champions League,2026-12-08T20:00:00Z,Bayern Munich,Slavia Praha,draftkings,1.17,8.5,12.0
+2026-12-03T07:35-05:00,87632464088d5ba058a6778feb2dc1a7,Champions League,2026-12-08T20:00:00Z,Bayern Munich,Slavia Praha,williamhill_us,1.14,7.5,15.0
+2026-12-03T07:35-05:00,be2b45def43d95fa2344420b4290e22c,Champions League,2026-12-08T20:00:00Z,Napoli,Club Brugge,fanatics,1.77,4.3,4.0
+2026-12-03T07:35-05:00,be2b45def43d95fa2344420b4290e22c,Champions League,2026-12-08T20:00:00Z,Napoli,Club Brugge,fanduel,1.71,4.2,3.9
+2026-12-03T07:35-05:00,be2b45def43d95fa2344420b4290e22c,Champions League,2026-12-08T20:00:00Z,Napoli,Club Brugge,draftkings,1.77,4.3,3.9
+2026-12-03T07:35-05:00,be2b45def43d95fa2344420b4290e22c,Champions League,2026-12-08T20:00:00Z,Napoli,Club Brugge,williamhill_us,1.77,3.8,4.0
+2026-12-03T07:35-05:00,afc6d69dfe736e86d3cab235f91c2c27,Champions League,2026-12-08T20:00:00Z,Manchester United,RB Leipzig,fanatics,1.95,4.25,3.3
+2026-12-03T07:35-05:00,afc6d69dfe736e86d3cab235f91c2c27,Champions League,2026-12-08T20:00:00Z,Manchester United,RB Leipzig,fanduel,1.91,4.2,3.3
+2026-12-03T07:35-05:00,afc6d69dfe736e86d3cab235f91c2c27,Champions League,2026-12-08T20:00:00Z,Manchester United,RB Leipzig,draftkings,1.95,4.1,3.25
+2026-12-03T07:35-05:00,afc6d69dfe736e86d3cab235f91c2c27,Champions League,2026-12-08T20:00:00Z,Manchester United,RB Leipzig,williamhill_us,1.91,4.0,3.3
+2026-12-03T07:35-05:00,8742d72bd33f03a724809542a766f7d4,Champions League,2026-12-09T17:45:00Z,Real Betis,Como,fanduel,2.6,3.7,2.45
+2026-12-03T07:35-05:00,8742d72bd33f03a724809542a766f7d4,Champions League,2026-12-09T17:45:00Z,Real Betis,Como,fanatics,2.65,3.8,2.4
+2026-12-03T07:35-05:00,8742d72bd33f03a724809542a766f7d4,Champions League,2026-12-09T17:45:00Z,Real Betis,Como,draftkings,2.65,3.75,2.4
+2026-12-03T07:35-05:00,8742d72bd33f03a724809542a766f7d4,Champions League,2026-12-09T17:45:00Z,Real Betis,Como,williamhill_us,2.6,3.6,2.4
+2026-12-03T07:35-05:00,02ef18ded1d7ed2c53c83802f1b260a4,Champions League,2026-12-09T17:45:00Z,ŠK Slovan Bratislava,Shakhtar Donetsk,fanatics,4.5,4.1,1.69
+2026-12-03T07:35-05:00,02ef18ded1d7ed2c53c83802f1b260a4,Champions League,2026-12-09T17:45:00Z,ŠK Slovan Bratislava,Shakhtar Donetsk,fanduel,4.7,4.1,1.62
+2026-12-03T07:35-05:00,02ef18ded1d7ed2c53c83802f1b260a4,Champions League,2026-12-09T17:45:00Z,ŠK Slovan Bratislava,Shakhtar Donetsk,draftkings,4.7,4.1,1.67
+2026-12-03T07:35-05:00,02ef18ded1d7ed2c53c83802f1b260a4,Champions League,2026-12-09T17:45:00Z,ŠK Slovan Bratislava,Shakhtar Donetsk,williamhill_us,4.6,4.0,1.65
+2026-12-03T07:35-05:00,90941f0ac4b961cf3e119d5dce65ccfa,Champions League,2026-12-09T20:00:00Z,Arsenal,Real Madrid,fanatics,2.15,4.0,3.0
+2026-12-03T07:35-05:00,90941f0ac4b961cf3e119d5dce65ccfa,Champions League,2026-12-09T20:00:00Z,Arsenal,Real Madrid,fanduel,2.15,3.9,2.85
+2026-12-03T07:35-05:00,90941f0ac4b961cf3e119d5dce65ccfa,Champions League,2026-12-09T20:00:00Z,Arsenal,Real Madrid,draftkings,2.2,3.9,2.85
+2026-12-03T07:35-05:00,90941f0ac4b961cf3e119d5dce65ccfa,Champions League,2026-12-09T20:00:00Z,Arsenal,Real Madrid,williamhill_us,2.15,3.7,3.0
+2026-12-03T07:35-05:00,30e99708798a975dc6d3c7ae8f72062f,Champions League,2026-12-09T20:00:00Z,PSV Eindhoven,Atlético Madrid,fanatics,3.3,4.1,1.95
+2026-12-03T07:35-05:00,30e99708798a975dc6d3c7ae8f72062f,Champions League,2026-12-09T20:00:00Z,PSV Eindhoven,Atlético Madrid,fanduel,3.3,4.1,1.95
+2026-12-03T07:35-05:00,30e99708798a975dc6d3c7ae8f72062f,Champions League,2026-12-09T20:00:00Z,PSV Eindhoven,Atlético Madrid,draftkings,3.3,4.1,1.95
+2026-12-03T07:35-05:00,30e99708798a975dc6d3c7ae8f72062f,Champions League,2026-12-09T20:00:00Z,PSV Eindhoven,Atlético Madrid,williamhill_us,3.4,3.8,1.95
+2026-12-03T07:35-05:00,a0b196dc9126e2ff5b24e07f0b7cbad1,Champions League,2026-12-09T20:00:00Z,RC Lens,Bodø/Glimt,fanatics,2.25,3.8,2.9
+2026-12-03T07:35-05:00,a0b196dc9126e2ff5b24e07f0b7cbad1,Champions League,2026-12-09T20:00:00Z,RC Lens,Bodø/Glimt,fanduel,2.15,3.8,2.95
+2026-12-03T07:35-05:00,a0b196dc9126e2ff5b24e07f0b7cbad1,Champions League,2026-12-09T20:00:00Z,RC Lens,Bodø/Glimt,draftkings,2.15,3.9,2.95
+2026-12-03T07:35-05:00,a0b196dc9126e2ff5b24e07f0b7cbad1,Champions League,2026-12-09T20:00:00Z,RC Lens,Bodø/Glimt,williamhill_us,2.2,3.7,2.85
+2026-12-03T07:35-05:00,035ff956c73ea2a9700fef5aaa880268,Champions League,2026-12-09T20:00:00Z,Borussia Dortmund,Inter Milan,fanduel,2.5,3.7,2.5
+2026-12-03T07:35-05:00,035ff956c73ea2a9700fef5aaa880268,Champions League,2026-12-09T20:00:00Z,Borussia Dortmund,Inter Milan,fanatics,2.5,3.6,2.5
+2026-12-03T07:35-05:00,035ff956c73ea2a9700fef5aaa880268,Champions League,2026-12-09T20:00:00Z,Borussia Dortmund,Inter Milan,draftkings,2.5,3.8,2.5
+2026-12-03T07:35-05:00,035ff956c73ea2a9700fef5aaa880268,Champions League,2026-12-09T20:00:00Z,Borussia Dortmund,Inter Milan,williamhill_us,2.5,3.5,2.55
+2026-12-03T07:35-05:00,1acb765b628f5ee04071df556d5fe842,Champions League,2026-12-09T20:00:00Z,LASK,Fenerbahce,fanduel,2.8,3.6,2.35
+2026-12-03T07:35-05:00,1acb765b628f5ee04071df556d5fe842,Champions League,2026-12-09T20:00:00Z,LASK,Fenerbahce,fanatics,2.85,3.6,2.35
+2026-12-03T07:35-05:00,1acb765b628f5ee04071df556d5fe842,Champions League,2026-12-09T20:00:00Z,LASK,Fenerbahce,draftkings,2.75,3.75,2.35
+2026-12-03T07:35-05:00,2de9daab886f1298c62e23c7439b5a81,Champions League,2026-12-09T20:00:00Z,VfB Stuttgart,Lille,fanduel,1.67,4.2,4.3
+2026-12-03T07:35-05:00,2de9daab886f1298c62e23c7439b5a81,Champions League,2026-12-09T20:00:00Z,VfB Stuttgart,Lille,fanatics,1.71,4.3,4.3
+2026-12-03T07:35-05:00,2de9daab886f1298c62e23c7439b5a81,Champions League,2026-12-09T20:00:00Z,VfB Stuttgart,Lille,draftkings,1.71,4.3,4.2
+2026-12-03T07:35-05:00,2de9daab886f1298c62e23c7439b5a81,Champions League,2026-12-09T20:00:00Z,VfB Stuttgart,Lille,williamhill_us,1.69,4.0,4.4
+2026-12-03T07:35-05:00,d4ac366d8f949adc772695474ea5487e,Champions League,2026-12-09T20:00:00Z,Liverpool,Porto,fanduel,1.43,4.7,5.8
+2026-12-03T07:35-05:00,d4ac366d8f949adc772695474ea5487e,Champions League,2026-12-09T20:00:00Z,Liverpool,Porto,fanatics,1.5,4.75,5.75
+2026-12-03T07:35-05:00,d4ac366d8f949adc772695474ea5487e,Champions League,2026-12-09T20:00:00Z,Liverpool,Porto,draftkings,1.5,4.7,5.75
+2026-12-03T07:35-05:00,d4ac366d8f949adc772695474ea5487e,Champions League,2026-12-09T20:00:00Z,Liverpool,Porto,williamhill_us,1.48,4.4,5.75
+2026-12-03T07:35-05:00,29b7977e60b22e9a6f53559a55d5c4e9,Europa League,2026-12-10T17:45:00Z,AZ Alkmaar,SK Sturm Graz,fanatics,1.44,4.75,6.0
+2026-12-03T07:35-05:00,29b7977e60b22e9a6f53559a55d5c4e9,Europa League,2026-12-10T17:45:00Z,AZ Alkmaar,SK Sturm Graz,fanduel,1.42,4.8,6.0
+2026-12-03T07:35-05:00,29b7977e60b22e9a6f53559a55d5c4e9,Europa League,2026-12-10T17:45:00Z,AZ Alkmaar,SK Sturm Graz,betmgm,1.48,4.75,6.0
+2026-12-03T07:35-05:00,29b7977e60b22e9a6f53559a55d5c4e9,Europa League,2026-12-10T17:45:00Z,AZ Alkmaar,SK Sturm Graz,draftkings,1.47,4.8,6.0
+2026-12-03T07:35-05:00,62756acb4634f1b47e135cca1ca7f96e,Europa League,2026-12-10T17:45:00Z,Anderlecht,TSG Hoffenheim,betmgm,2.55,3.7,2.5
+2026-12-03T07:35-05:00,62756acb4634f1b47e135cca1ca7f96e,Europa League,2026-12-10T17:45:00Z,Anderlecht,TSG Hoffenheim,fanatics,2.5,3.6,2.5
+2026-12-03T07:35-05:00,62756acb4634f1b47e135cca1ca7f96e,Europa League,2026-12-10T17:45:00Z,Anderlecht,TSG Hoffenheim,fanduel,2.55,3.6,2.5
+2026-12-03T07:35-05:00,62756acb4634f1b47e135cca1ca7f96e,Europa League,2026-12-10T17:45:00Z,Anderlecht,TSG Hoffenheim,draftkings,2.55,3.7,2.55
+2026-12-03T07:35-05:00,2e5ea90c709ce99730ba75eede871274,Europa League,2026-12-10T17:45:00Z,Marseille,Celta Vigo,fanatics,2.3,3.4,2.9
+2026-12-03T07:35-05:00,2e5ea90c709ce99730ba75eede871274,Europa League,2026-12-10T17:45:00Z,Marseille,Celta Vigo,fanduel,2.4,3.3,2.85
+2026-12-03T07:35-05:00,2e5ea90c709ce99730ba75eede871274,Europa League,2026-12-10T17:45:00Z,Marseille,Celta Vigo,betmgm,2.38,3.4,2.95
+2026-12-03T07:35-05:00,2e5ea90c709ce99730ba75eede871274,Europa League,2026-12-10T17:45:00Z,Marseille,Celta Vigo,draftkings,2.45,3.35,2.85
+2026-12-03T07:35-05:00,b6223a8630a2bb549b8b0b92db3a673d,Europa League,2026-12-10T17:45:00Z,Omonoia FC,Celtic,fanatics,3.2,3.6,2.1
+2026-12-03T07:35-05:00,b6223a8630a2bb549b8b0b92db3a673d,Europa League,2026-12-10T17:45:00Z,Omonoia FC,Celtic,fanduel,3.1,3.7,2.15
+2026-12-03T07:35-05:00,b6223a8630a2bb549b8b0b92db3a673d,Europa League,2026-12-10T17:45:00Z,Omonoia FC,Celtic,betmgm,3.2,3.7,2.1
+2026-12-03T07:35-05:00,b6223a8630a2bb549b8b0b92db3a673d,Europa League,2026-12-10T17:45:00Z,Omonoia FC,Celtic,draftkings,3.05,3.7,2.15
+2026-12-03T07:35-05:00,7a3ee787c3b9e721e3198a75f1c73f6c,Europa League,2026-12-10T17:45:00Z,Jagiellonia Białystok,Crystal Palace,fanatics,4.75,4.3,1.62
+2026-12-03T07:35-05:00,7a3ee787c3b9e721e3198a75f1c73f6c,Europa League,2026-12-10T17:45:00Z,Jagiellonia Białystok,Crystal Palace,fanduel,4.5,4.3,1.62
+2026-12-03T07:35-05:00,7a3ee787c3b9e721e3198a75f1c73f6c,Europa League,2026-12-10T17:45:00Z,Jagiellonia Białystok,Crystal Palace,betmgm,4.75,4.1,1.67
+2026-12-03T07:35-05:00,7a3ee787c3b9e721e3198a75f1c73f6c,Europa League,2026-12-10T17:45:00Z,Jagiellonia Białystok,Crystal Palace,draftkings,4.5,4.3,1.67
+2026-12-03T07:35-05:00,8db8757f07e81f9737b3023f4f23a6c7,Europa League,2026-12-10T17:45:00Z,Rennes,Dinamo Zagreb,fanatics,1.83,4.0,4.1
+2026-12-03T07:35-05:00,8db8757f07e81f9737b3023f4f23a6c7,Europa League,2026-12-10T17:45:00Z,Rennes,Dinamo Zagreb,fanduel,1.71,3.9,4.2
+2026-12-03T07:35-05:00,8db8757f07e81f9737b3023f4f23a6c7,Europa League,2026-12-10T17:45:00Z,Rennes,Dinamo Zagreb,betmgm,1.8,3.9,4.1
+2026-12-03T07:35-05:00,8db8757f07e81f9737b3023f4f23a6c7,Europa League,2026-12-10T17:45:00Z,Rennes,Dinamo Zagreb,draftkings,1.74,4.0,4.3
+2026-12-03T07:35-05:00,edbdd61fe8779811320eb3fccbaa7c04,Europa League,2026-12-10T17:45:00Z,FC Ararat-Armenia,NEC Nijmegen,betmgm,6.75,5.25,1.43
+2026-12-03T07:35-05:00,edbdd61fe8779811320eb3fccbaa7c04,Europa League,2026-12-10T17:45:00Z,FC Ararat-Armenia,NEC Nijmegen,fanatics,6.5,5.5,1.38
+2026-12-03T07:35-05:00,edbdd61fe8779811320eb3fccbaa7c04,Europa League,2026-12-10T17:45:00Z,FC Ararat-Armenia,NEC Nijmegen,fanduel,6.0,5.7,1.32
+2026-12-03T07:35-05:00,edbdd61fe8779811320eb3fccbaa7c04,Europa League,2026-12-10T17:45:00Z,FC Ararat-Armenia,NEC Nijmegen,draftkings,6.0,5.25,1.4
+2026-12-03T07:35-05:00,0a39ca511dc2a00eddcfdbdef9235655,Europa League,2026-12-10T17:45:00Z,Hapoel Be'er Sheva,Juventus,fanatics,8.0,5.75,1.29
+2026-12-03T07:35-05:00,0a39ca511dc2a00eddcfdbdef9235655,Europa League,2026-12-10T17:45:00Z,Hapoel Be'er Sheva,Juventus,fanduel,7.5,6.0,1.29
+2026-12-03T07:35-05:00,0a39ca511dc2a00eddcfdbdef9235655,Europa League,2026-12-10T17:45:00Z,Hapoel Be'er Sheva,Juventus,betmgm,8.75,5.75,1.31
+2026-12-03T07:35-05:00,0a39ca511dc2a00eddcfdbdef9235655,Europa League,2026-12-10T17:45:00Z,Hapoel Be'er Sheva,Juventus,draftkings,7.5,5.75,1.32
+2026-12-03T07:35-05:00,d53edd76832cb10e01dc73412241d3f4,Europa League,2026-12-10T17:45:00Z,NK Celje,Olympiakos Piraeus,fanatics,5.25,4.3,1.59
+2026-12-03T07:35-05:00,d53edd76832cb10e01dc73412241d3f4,Europa League,2026-12-10T17:45:00Z,NK Celje,Olympiakos Piraeus,fanduel,5.4,4.2,1.54
+2026-12-03T07:35-05:00,d53edd76832cb10e01dc73412241d3f4,Europa League,2026-12-10T17:45:00Z,NK Celje,Olympiakos Piraeus,betmgm,5.0,4.2,1.61
+2026-12-03T07:35-05:00,d53edd76832cb10e01dc73412241d3f4,Europa League,2026-12-10T17:45:00Z,NK Celje,Olympiakos Piraeus,draftkings,5.5,4.2,1.56
+2026-12-03T07:35-05:00,53e8fe5cddc0274fa5b093aa1c31b239,Europa League,2026-12-10T20:00:00Z,AC Milan,Sunderland,fanatics,1.87,3.6,4.1
+2026-12-03T07:35-05:00,53e8fe5cddc0274fa5b093aa1c31b239,Europa League,2026-12-10T20:00:00Z,AC Milan,Sunderland,betmgm,1.85,3.7,4.1
+2026-12-03T07:35-05:00,53e8fe5cddc0274fa5b093aa1c31b239,Europa League,2026-12-10T20:00:00Z,AC Milan,Sunderland,fanduel,1.77,3.7,4.2
+2026-12-03T07:35-05:00,53e8fe5cddc0274fa5b093aa1c31b239,Europa League,2026-12-10T20:00:00Z,AC Milan,Sunderland,draftkings,1.83,3.7,4.2
+2026-12-03T07:35-05:00,125a811d4892638eccd0ef01051664c9,Europa League,2026-12-10T20:00:00Z,Bayer Leverkusen,Besiktas JK,fanatics,1.56,4.5,5.0
+2026-12-03T07:35-05:00,125a811d4892638eccd0ef01051664c9,Europa League,2026-12-10T20:00:00Z,Bayer Leverkusen,Besiktas JK,betmgm,1.57,4.6,5.0
+2026-12-03T07:35-05:00,125a811d4892638eccd0ef01051664c9,Europa League,2026-12-10T20:00:00Z,Bayer Leverkusen,Besiktas JK,fanduel,1.54,4.6,5.0
+2026-12-03T07:35-05:00,125a811d4892638eccd0ef01051664c9,Europa League,2026-12-10T20:00:00Z,Bayer Leverkusen,Besiktas JK,draftkings,1.56,4.6,5.0
+2026-12-03T07:35-05:00,1d860010d70f018a5ea87b50f00d44de,Europa League,2026-12-10T20:00:00Z,Benfica,OFI Crete,fanatics,1.12,9.5,16.0
+2026-12-03T07:35-05:00,1d860010d70f018a5ea87b50f00d44de,Europa League,2026-12-10T20:00:00Z,Benfica,OFI Crete,betmgm,1.14,10.0,14.5
+2026-12-03T07:35-05:00,1d860010d70f018a5ea87b50f00d44de,Europa League,2026-12-10T20:00:00Z,Benfica,OFI Crete,fanduel,1.1,9.0,14.0
+2026-12-03T07:35-05:00,1d860010d70f018a5ea87b50f00d44de,Europa League,2026-12-10T20:00:00Z,Benfica,OFI Crete,draftkings,1.12,9.5,16.0
+2026-12-03T07:35-05:00,d62405187df08a62c8248b1e99618f92,Europa League,2026-12-10T20:00:00Z,Bournemouth,Viktoria Plzeň,fanatics,1.18,7.5,12.0
+2026-12-03T07:35-05:00,d62405187df08a62c8248b1e99618f92,Europa League,2026-12-10T20:00:00Z,Bournemouth,Viktoria Plzeň,betmgm,1.22,7.25,11.5
+2026-12-03T07:35-05:00,d62405187df08a62c8248b1e99618f92,Europa League,2026-12-10T20:00:00Z,Bournemouth,Viktoria Plzeň,fanduel,1.17,8.0,10.5
+2026-12-03T07:35-05:00,d62405187df08a62c8248b1e99618f92,Europa League,2026-12-10T20:00:00Z,Bournemouth,Viktoria Plzeň,draftkings,1.19,7.5,11.0
+2026-12-03T07:35-05:00,6c9201a6b009c1ef18018ccbaf9c8e58,Europa League,2026-12-10T20:00:00Z,Lech Poznań,Ferencváros TC,fanatics,2.65,3.5,2.5
+2026-12-03T07:35-05:00,6c9201a6b009c1ef18018ccbaf9c8e58,Europa League,2026-12-10T20:00:00Z,Lech Poznań,Ferencváros TC,betmgm,2.65,3.6,2.5
+2026-12-03T07:35-05:00,6c9201a6b009c1ef18018ccbaf9c8e58,Europa League,2026-12-10T20:00:00Z,Lech Poznań,Ferencváros TC,fanduel,2.65,3.5,2.5
+2026-12-03T07:35-05:00,6c9201a6b009c1ef18018ccbaf9c8e58,Europa League,2026-12-10T20:00:00Z,Lech Poznań,Ferencváros TC,draftkings,2.7,3.55,2.45
+2026-12-03T07:35-05:00,6e75fd0183488ce2a880e4f6d750f38a,Europa League,2026-12-10T20:00:00Z,PFC Levski Sofia,Lillestrom,fanatics,1.71,3.8,4.75
+2026-12-03T07:35-05:00,6e75fd0183488ce2a880e4f6d750f38a,Europa League,2026-12-10T20:00:00Z,PFC Levski Sofia,Lillestrom,betmgm,1.71,3.8,4.6
+2026-12-03T07:35-05:00,6e75fd0183488ce2a880e4f6d750f38a,Europa League,2026-12-10T20:00:00Z,PFC Levski Sofia,Lillestrom,fanduel,1.69,3.8,4.7
+2026-12-03T07:35-05:00,6e75fd0183488ce2a880e4f6d750f38a,Europa League,2026-12-10T20:00:00Z,PFC Levski Sofia,Lillestrom,draftkings,1.69,3.9,4.7
+2026-12-03T07:35-05:00,41c7087b2fc732932a7f4fb1fbe9c949,Europa League,2026-12-10T20:00:00Z,Lyon,Union Saint-Gilloise,fanatics,2.15,3.5,3.2
+2026-12-03T07:35-05:00,41c7087b2fc732932a7f4fb1fbe9c949,Europa League,2026-12-10T20:00:00Z,Lyon,Union Saint-Gilloise,betmgm,2.1,3.6,3.3
+2026-12-03T07:35-05:00,41c7087b2fc732932a7f4fb1fbe9c949,Europa League,2026-12-10T20:00:00Z,Lyon,Union Saint-Gilloise,fanduel,2.15,3.5,3.2
+2026-12-03T07:35-05:00,41c7087b2fc732932a7f4fb1fbe9c949,Europa League,2026-12-10T20:00:00Z,Lyon,Union Saint-Gilloise,draftkings,2.15,3.5,3.2
+2026-12-03T07:35-05:00,e0e928315b7daa85f25d40219a120598,Europa League,2026-12-10T20:00:00Z,Real Sociedad,Torreense,fanatics,1.24,6.0,12.0
+2026-12-03T07:35-05:00,e0e928315b7daa85f25d40219a120598,Europa League,2026-12-10T20:00:00Z,Real Sociedad,Torreense,betmgm,1.25,6.5,10.0
+2026-12-03T07:35-05:00,e0e928315b7daa85f25d40219a120598,Europa League,2026-12-10T20:00:00Z,Real Sociedad,Torreense,fanduel,1.17,7.0,12.0
+2026-12-03T07:35-05:00,e0e928315b7daa85f25d40219a120598,Europa League,2026-12-10T20:00:00Z,Real Sociedad,Torreense,draftkings,1.22,6.0,13.0
+2026-12-03T07:35-05:00,ab3c975c1f43f7ba6b479dc06b2d2394,Europa League,2026-12-10T20:00:00Z,Salzburg,Sparta Prague,fanatics,1.91,4.0,3.5
+2026-12-03T07:35-05:00,ab3c975c1f43f7ba6b479dc06b2d2394,Europa League,2026-12-10T20:00:00Z,Salzburg,Sparta Prague,betmgm,1.95,3.9,3.5
+2026-12-03T07:35-05:00,ab3c975c1f43f7ba6b479dc06b2d2394,Europa League,2026-12-10T20:00:00Z,Salzburg,Sparta Prague,fanduel,1.95,3.9,3.4
+2026-12-03T07:35-05:00,ab3c975c1f43f7ba6b479dc06b2d2394,Europa League,2026-12-10T20:00:00Z,Salzburg,Sparta Prague,draftkings,2.0,3.85,3.3
+2026-12-03T07:35-05:00,29b7977e60b22e9a6f53559a55d5c4e9,Europa League,2026-12-10T17:45:00Z,AZ Alkmaar,SK Sturm Graz,kalshi,1.4192,4.7348,5.9029
+2026-12-03T07:35-05:00,62756acb4634f1b47e135cca1ca7f96e,Europa League,2026-12-10T17:45:00Z,Anderlecht,TSG Hoffenheim,kalshi,2.4553,3.5202,2.3992
+2026-12-03T07:35-05:00,2e5ea90c709ce99730ba75eede871274,Europa League,2026-12-10T17:45:00Z,Marseille,Celta Vigo,kalshi,2.3432,3.1745,2.8102
+2026-12-03T07:35-05:00,b6223a8630a2bb549b8b0b92db3a673d,Europa League,2026-12-10T17:45:00Z,Omonoia FC,Celtic,kalshi,2.9783,3.6603,2.0911
+2026-12-03T07:35-05:00,7a3ee787c3b9e721e3198a75f1c73f6c,Europa League,2026-12-10T17:45:00Z,Jagiellonia Białystok,Crystal Palace,kalshi,4.5106,4.1275,1.5964
+2026-12-03T07:35-05:00,8db8757f07e81f9737b3023f4f23a6c7,Europa League,2026-12-10T17:45:00Z,Rennes,Dinamo Zagreb,kalshi,1.699,3.8005,4.3144
+2026-12-03T07:35-05:00,edbdd61fe8779811320eb3fccbaa7c04,Europa League,2026-12-10T17:45:00Z,FC Ararat-Armenia,NEC Nijmegen,kalshi,5.9029,5.2581,1.3632
+2026-12-03T07:35-05:00,0a39ca511dc2a00eddcfdbdef9235655,Europa League,2026-12-10T17:45:00Z,Hapoel Be'er Sheva,Juventus,kalshi,7.8467,5.5572,1.298
+2026-12-03T07:35-05:00,d53edd76832cb10e01dc73412241d3f4,Europa League,2026-12-10T17:45:00Z,NK Celje,Olympiakos Piraeus,kalshi,5.5572,4.1275,1.5497
+2026-12-03T07:35-05:00,53e8fe5cddc0274fa5b093aa1c31b239,Europa League,2026-12-10T20:00:00Z,AC Milan,Sunderland,kalshi,1.8297,3.5202,4.1275
+2026-12-03T07:35-05:00,125a811d4892638eccd0ef01051664c9,Europa League,2026-12-10T20:00:00Z,Bayer Leverkusen,Besiktas JK,kalshi,1.5684,4.5106,4.7348
+2026-12-03T07:35-05:00,1d860010d70f018a5ea87b50f00d44de,Europa League,2026-12-10T20:00:00Z,Benfica,OFI Crete,kalshi,1.1396,9.4073,15.6408
+2026-12-03T07:35-05:00,d62405187df08a62c8248b1e99618f92,Europa League,2026-12-10T20:00:00Z,Bournemouth,Viktoria Plzeň,kalshi,1.1862,7.2486,11.7437
+2026-12-03T07:35-05:00,6c9201a6b009c1ef18018ccbaf9c8e58,Europa League,2026-12-10T20:00:00Z,Lech Poznań,Ferencváros TC,kalshi,2.6607,3.2866,2.3992
+2026-12-03T07:35-05:00,6e75fd0183488ce2a880e4f6d750f38a,Europa League,2026-12-10T20:00:00Z,PFC Levski Sofia,Lillestrom,kalshi,1.643,3.5202,4.5106
+2026-12-03T07:35-05:00,41c7087b2fc732932a7f4fb1fbe9c949,Europa League,2026-12-10T20:00:00Z,Lyon,Union Saint-Gilloise,kalshi,2.1378,3.3987,3.1745
+2026-12-03T07:35-05:00,e0e928315b7daa85f25d40219a120598,Europa League,2026-12-10T20:00:00Z,Real Sociedad,Torreense,kalshi,1.2048,6.2954,13.4166
+2026-12-03T07:35-05:00,ab3c975c1f43f7ba6b479dc06b2d2394,Europa League,2026-12-10T20:00:00Z,Salzburg,Sparta Prague,kalshi,1.895,3.6603,3.0811
+2026-12-03T07:35-05:00,718e58b174c7879c387377c058c4e327,FA Cup,2026-12-04T19:30:00Z,Wimborne Town FC,Bradford City,fanduel,10.5,6.5,1.18
+2026-12-03T07:35-05:00,718e58b174c7879c387377c058c4e327,FA Cup,2026-12-04T19:30:00Z,Wimborne Town FC,Bradford City,draftkings,10.5,6.5,1.26
+2026-12-03T07:35-05:00,718e58b174c7879c387377c058c4e327,FA Cup,2026-12-04T19:30:00Z,Wimborne Town FC,Bradford City,betmgm,9.0,5.75,1.27
+2026-12-03T07:35-05:00,f7232202281c37772778e62550f1061e,FA Cup,2026-12-04T19:45:00Z,Wycombe Wanderers,Milton Keynes Dons,fanduel,2.2,3.4,2.85
+2026-12-03T07:35-05:00,f7232202281c37772778e62550f1061e,FA Cup,2026-12-04T19:45:00Z,Wycombe Wanderers,Milton Keynes Dons,draftkings,2.3,3.65,2.95
+2026-12-03T07:35-05:00,f7232202281c37772778e62550f1061e,FA Cup,2026-12-04T19:45:00Z,Wycombe Wanderers,Milton Keynes Dons,betmgm,2.2,3.5,2.88
+2026-12-03T07:35-05:00,e7325acc7ac44d61344459f9eabd24d4,FA Cup,2026-12-05T15:00:00Z,Wigan Athletic,Barnsley,draftkings,2.35,3.7,2.85
+2026-12-03T07:35-05:00,e7325acc7ac44d61344459f9eabd24d4,FA Cup,2026-12-05T15:00:00Z,Wigan Athletic,Barnsley,fanduel,2.2,3.5,2.8
+2026-12-03T07:35-05:00,9ae17786f4f0f1e6e74dd9898fb1d692,FA Cup,2026-12-05T15:00:00Z,Rotherham United,Bristol Rovers,fanduel,2.9,3.4,2.2
+2026-12-03T07:35-05:00,9ae17786f4f0f1e6e74dd9898fb1d692,FA Cup,2026-12-05T15:00:00Z,Rotherham United,Bristol Rovers,draftkings,3.0,3.55,2.3
+2026-12-03T07:35-05:00,9ae17786f4f0f1e6e74dd9898fb1d692,FA Cup,2026-12-05T15:00:00Z,Rotherham United,Bristol Rovers,betmgm,2.95,3.4,2.2
+2026-12-03T07:35-05:00,f71003c97567d6f4bac88e093018288f,FA Cup,2026-12-05T15:00:00Z,Shrewsbury Town,Burton Albion,fanduel,2.25,3.1,3.0
+2026-12-03T07:35-05:00,f71003c97567d6f4bac88e093018288f,FA Cup,2026-12-05T15:00:00Z,Shrewsbury Town,Burton Albion,draftkings,2.35,3.3,3.15
+2026-12-03T07:35-05:00,f71003c97567d6f4bac88e093018288f,FA Cup,2026-12-05T15:00:00Z,Shrewsbury Town,Burton Albion,betmgm,2.25,3.2,3.0
+2026-12-03T07:35-05:00,fc0ac02348ce0cdf9b9252e545be89a7,FA Cup,2026-12-05T15:00:00Z,York City FC,Carlisle United,fanduel,1.83,3.9,3.4
+2026-12-03T07:35-05:00,fc0ac02348ce0cdf9b9252e545be89a7,FA Cup,2026-12-05T15:00:00Z,York City FC,Carlisle United,draftkings,1.91,4.1,3.5
+2026-12-03T07:35-05:00,fc0ac02348ce0cdf9b9252e545be89a7,FA Cup,2026-12-05T15:00:00Z,York City FC,Carlisle United,betmgm,1.91,3.75,3.4
+2026-12-03T07:35-05:00,95ef4a26017716ef6af049b43c5d3952,FA Cup,2026-12-05T15:00:00Z,Chesterfield FC,Cheltenham Town,fanduel,1.43,4.5,5.9
+2026-12-03T07:35-05:00,95ef4a26017716ef6af049b43c5d3952,FA Cup,2026-12-05T15:00:00Z,Chesterfield FC,Cheltenham Town,draftkings,1.49,4.7,6.0
+2026-12-03T07:35-05:00,95ef4a26017716ef6af049b43c5d3952,FA Cup,2026-12-05T15:00:00Z,Chesterfield FC,Cheltenham Town,betmgm,1.45,4.33,6.0
+2026-12-03T07:35-05:00,0c4b1bbbe97a58640387ffc2edf9dc89,FA Cup,2026-12-05T15:00:00Z,Colchester United,Mansfield Town,fanduel,3.3,3.5,1.95
+2026-12-03T07:35-05:00,0c4b1bbbe97a58640387ffc2edf9dc89,FA Cup,2026-12-05T15:00:00Z,Colchester United,Mansfield Town,draftkings,3.45,3.75,2.05
+2026-12-03T07:35-05:00,0c4b1bbbe97a58640387ffc2edf9dc89,FA Cup,2026-12-05T15:00:00Z,Colchester United,Mansfield Town,betmgm,3.25,3.6,2.0
+2026-12-03T07:35-05:00,725fd1617c5bc52e67c24e4266ab0154,FA Cup,2026-12-05T15:00:00Z,Exeter City,Stevenage,fanduel,3.1,3.2,2.15
+2026-12-03T07:35-05:00,725fd1617c5bc52e67c24e4266ab0154,FA Cup,2026-12-05T15:00:00Z,Exeter City,Stevenage,draftkings,3.3,3.4,2.25
+2026-12-03T07:35-05:00,725fd1617c5bc52e67c24e4266ab0154,FA Cup,2026-12-05T15:00:00Z,Exeter City,Stevenage,betmgm,3.1,3.3,2.15
+2026-12-03T07:35-05:00,e407cffa8a050c8e341503e1dc309a45,FA Cup,2026-12-05T15:00:00Z,Grimsby Town,Oldham Athletic,fanduel,1.8,3.7,3.7
+2026-12-03T07:35-05:00,e407cffa8a050c8e341503e1dc309a45,FA Cup,2026-12-05T15:00:00Z,Grimsby Town,Oldham Athletic,draftkings,1.87,3.9,3.85
+2026-12-03T07:35-05:00,e407cffa8a050c8e341503e1dc309a45,FA Cup,2026-12-05T15:00:00Z,Grimsby Town,Oldham Athletic,betmgm,1.83,3.7,3.7
+2026-12-03T07:35-05:00,9fa1dc13a8e781cca9caa75ad5e94b4a,FA Cup,2026-12-05T15:00:00Z,Port Vale,Leyton Orient,fanduel,2.4,3.5,2.6
+2026-12-03T07:35-05:00,9fa1dc13a8e781cca9caa75ad5e94b4a,FA Cup,2026-12-05T15:00:00Z,Port Vale,Leyton Orient,draftkings,2.5,3.65,2.7
+2026-12-03T07:35-05:00,9fa1dc13a8e781cca9caa75ad5e94b4a,FA Cup,2026-12-05T15:00:00Z,Port Vale,Leyton Orient,betmgm,2.4,3.6,2.55
+2026-12-03T07:35-05:00,4f6af5f7b5e321309f43198ba2383808,FA Cup,2026-12-05T15:00:00Z,Rochdale,Newport County,fanduel,2.25,3.3,2.9
+2026-12-03T07:35-05:00,4f6af5f7b5e321309f43198ba2383808,FA Cup,2026-12-05T15:00:00Z,Rochdale,Newport County,draftkings,2.35,3.5,2.95
+2026-12-03T07:35-05:00,4f6af5f7b5e321309f43198ba2383808,FA Cup,2026-12-05T15:00:00Z,Rochdale,Newport County,betmgm,2.2,3.4,2.88
+2026-12-03T07:35-05:00,651aaa3058acdb24ff449a9cb6fb7c01,FA Cup,2026-12-05T15:00:00Z,Reading,Stockport County FC,fanduel,2.6,3.5,2.35
+2026-12-03T07:35-05:00,651aaa3058acdb24ff449a9cb6fb7c01,FA Cup,2026-12-05T15:00:00Z,Reading,Stockport County FC,draftkings,2.75,3.7,2.45
+2026-12-03T07:35-05:00,651aaa3058acdb24ff449a9cb6fb7c01,FA Cup,2026-12-05T15:00:00Z,Reading,Stockport County FC,betmgm,2.6,3.6,2.35
+2026-12-03T07:35-05:00,7f35e6b5b60cdd53ff0767e8ec5c7d50,FA Cup,2026-12-05T17:15:00Z,Dover Athletic FC,Leicester City,fanduel,11.0,7.5,1.15
+2026-12-03T07:35-05:00,7f35e6b5b60cdd53ff0767e8ec5c7d50,FA Cup,2026-12-05T17:15:00Z,Dover Athletic FC,Leicester City,draftkings,12.0,8.0,1.19
+2026-12-03T07:35-05:00,7f35e6b5b60cdd53ff0767e8ec5c7d50,FA Cup,2026-12-05T17:15:00Z,Dover Athletic FC,Leicester City,betmgm,10.5,6.75,1.2
+2026-12-03T07:35-05:00,6bab2818e4b7fcf988919fd80b87177b,FA Cup,2026-12-05T20:00:00Z,Barrow AFC,Kidderminster Harriers FC,fanduel,1.77,3.7,3.9
+2026-12-03T07:35-05:00,6bab2818e4b7fcf988919fd80b87177b,FA Cup,2026-12-05T20:00:00Z,Barrow AFC,Kidderminster Harriers FC,draftkings,1.83,3.9,4.0
+2026-12-03T07:35-05:00,6bab2818e4b7fcf988919fd80b87177b,FA Cup,2026-12-05T20:00:00Z,Barrow AFC,Kidderminster Harriers FC,betmgm,1.8,3.6,3.9
+2026-12-03T07:35-05:00,2340b9cd6f5d4642539e1649205d9845,FA Cup,2026-12-06T12:15:00Z,Salisbury FC,Blackpool,fanduel,4.4,4.2,1.61
+2026-12-03T07:35-05:00,2340b9cd6f5d4642539e1649205d9845,FA Cup,2026-12-06T12:15:00Z,Salisbury FC,Blackpool,draftkings,4.6,4.6,1.65
+2026-12-03T07:35-05:00,2340b9cd6f5d4642539e1649205d9845,FA Cup,2026-12-06T12:15:00Z,Salisbury FC,Blackpool,betmgm,4.1,3.75,1.71
+2026-12-03T07:35-05:00,9101e7a827a89f6e1deed9c9c59615bd,FA Cup,2026-12-06T14:30:00Z,AFC Fylde,Luton Town,fanduel,4.8,4.5,1.51
+2026-12-03T07:35-05:00,9101e7a827a89f6e1deed9c9c59615bd,FA Cup,2026-12-06T14:30:00Z,AFC Fylde,Luton Town,draftkings,4.8,4.7,1.57
+2026-12-03T07:35-05:00,9101e7a827a89f6e1deed9c9c59615bd,FA Cup,2026-12-06T14:30:00Z,AFC Fylde,Luton Town,betmgm,4.8,4.33,1.54
+2026-12-03T07:35-05:00,ae7b345fdd4831586d7a2adb95bde2e7,FA Cup,2026-12-06T15:15:00Z,Crewe Alexandra,Plymouth Argyle,fanduel,3.6,3.8,1.83
+2026-12-03T07:35-05:00,ae7b345fdd4831586d7a2adb95bde2e7,FA Cup,2026-12-06T15:15:00Z,Crewe Alexandra,Plymouth Argyle,draftkings,3.75,3.9,1.87
+2026-12-03T07:35-05:00,ae7b345fdd4831586d7a2adb95bde2e7,FA Cup,2026-12-06T15:15:00Z,Crewe Alexandra,Plymouth Argyle,betmgm,3.5,3.7,1.89
+2026-12-03T07:35-05:00,33d9b7130a77cff449f37c5b9251d37c,FA Cup,2026-12-06T17:30:00Z,Plymouth Parkway FC,Barnet FC,fanduel,7.0,4.7,1.36
+2026-12-03T07:35-05:00,33d9b7130a77cff449f37c5b9251d37c,FA Cup,2026-12-06T17:30:00Z,Plymouth Parkway FC,Barnet FC,draftkings,7.5,4.8,1.4
+2026-12-03T07:35-05:00,33d9b7130a77cff449f37c5b9251d37c,FA Cup,2026-12-06T17:30:00Z,Plymouth Parkway FC,Barnet FC,betmgm,6.5,4.75,1.4
+2026-12-03T07:35-05:00,65dc4828cb292f311e5252ec86277cf3,FA Cup,2026-12-07T19:30:00Z,Guiseley AFC,Notts County FC,fanduel,6.0,4.8,1.4
+2026-12-03T07:35-05:00,65dc4828cb292f311e5252ec86277cf3,FA Cup,2026-12-07T19:30:00Z,Guiseley AFC,Notts County FC,draftkings,6.5,4.9,1.43
+2026-12-03T07:35-05:00,65dc4828cb292f311e5252ec86277cf3,FA Cup,2026-12-07T19:30:00Z,Guiseley AFC,Notts County FC,betmgm,6.0,4.5,1.44
+2026-12-03T07:35-05:00,dd1c0e594e8ef4e08ec6248f46a60c5b,Copa del Rey,2026-12-03T18:00:00Z,Atlético Paso,Sevilla,betmgm,8.25,6.5,1.29
+2026-12-03T07:35-05:00,ee2694d85c3e4d110f15ae68cb0a2c18,Copa del Rey,2026-12-03T18:00:00Z,Real Ávila,Getafe,betmgm,6.0,4.2,1.53
+2026-12-03T07:35-05:00,5403b4481ae6ed13304f38dddf4282d1,Copa del Rey,2026-12-03T20:00:00Z,Zaragoza,Burgos CF,betmgm,2.35,3.25,3.1
+2026-12-03T07:35-05:00,028b7319a04e5cdba2c60b3f2e89a1b2,Copa del Rey,2026-12-03T20:00:00Z,SD Amorebieta,CA Osasuna,betmgm,6.25,4.6,1.48
+2026-12-03T07:35-05:00,19a51543f8073891571f19009fe9b2aa,Copa del Rey,2026-12-03T20:00:00Z,CD Coria,Málaga,betmgm,3.7,3.6,1.95
+2026-12-03T07:35-05:00,84361a5e9ddcf2cf009bcbbb3b2dfe37,Copa del Rey,2026-12-03T20:00:00Z,Real Jaen,Valencia,betmgm,4.5,3.9,1.74
+2026-12-03T07:35-05:00,55c3ffdacebbb1e48ce4100e4251579a,Coppa Italia,2026-12-03T20:00:00Z,Juventus,Sassuolo,betmgm,1.35,5.0,7.0
+2026-12-03T07:35-05:00,29491d82c4bf601a7416206316ceb66e,Carabao Cup,2026-12-15T20:00:00Z,Manchester City,Bradford City,fanduel,1.07,11.0,17.0
+2026-12-03T07:35-05:00,29491d82c4bf601a7416206316ceb66e,Carabao Cup,2026-12-15T20:00:00Z,Manchester City,Bradford City,betmgm,1.13,10.0,17.5
+2026-12-03T07:35-05:00,e45828357c52d8ee17b9c1d1ddb82106,Carabao Cup,2026-12-16T19:30:00Z,Crystal Palace,Sunderland,fanduel,2.05,3.6,3.3
+2026-12-03T07:35-05:00,e45828357c52d8ee17b9c1d1ddb82106,Carabao Cup,2026-12-16T19:30:00Z,Crystal Palace,Sunderland,betmgm,1.98,3.6,3.6
+2026-12-03T07:35-05:00,74cf1b24b3733833e8559ceb41ad061f,Carabao Cup,2026-12-16T20:00:00Z,Liverpool,Bournemouth,fanduel,1.67,4.2,4.1
+2026-12-03T07:35-05:00,74cf1b24b3733833e8559ceb41ad061f,Carabao Cup,2026-12-16T20:00:00Z,Liverpool,Bournemouth,betmgm,1.69,4.1,4.4
+2026-12-03T07:35-05:00,55386e8f44342460292aa8ab6ad76735,Carabao Cup,2026-12-17T20:00:00Z,Fleetwood Town,Everton,fanduel,10.0,6.0,1.24
+2026-12-03T07:35-05:00,3c293caf5f59afaaa0c7c75137297798,Conference League,2026-12-10T15:30:00Z,FC Kairat,Universitatea Craiova,betmgm,2.7,3.1,2.45
+2026-12-03T07:35-05:00,3c293caf5f59afaaa0c7c75137297798,Conference League,2026-12-10T15:30:00Z,FC Kairat,Universitatea Craiova,fanduel,2.9,3.1,2.5
+2026-12-03T07:35-05:00,3c293caf5f59afaaa0c7c75137297798,Conference League,2026-12-10T15:30:00Z,FC Kairat,Universitatea Craiova,draftkings,2.95,3.15,2.45
+2026-12-03T07:35-05:00,23d7ab98be2847a627ca6657665ce228,Conference League,2026-12-10T17:45:00Z,Riga FC,Atalanta BC,betmgm,4.4,4.0,1.61
+2026-12-03T07:35-05:00,23d7ab98be2847a627ca6657665ce228,Conference League,2026-12-10T17:45:00Z,Riga FC,Atalanta BC,fanduel,4.7,4.2,1.62
+2026-12-03T07:35-05:00,23d7ab98be2847a627ca6657665ce228,Conference League,2026-12-10T17:45:00Z,Riga FC,Atalanta BC,draftkings,4.5,4.1,1.67
+2026-12-03T07:35-05:00,4458dae1c0484d55d68e30a7c4a3ab2e,Conference League,2026-12-10T17:45:00Z,FC Copenhagen,FC Lugano,betmgm,1.74,3.7,3.9
+2026-12-03T07:35-05:00,4458dae1c0484d55d68e30a7c4a3ab2e,Conference League,2026-12-10T17:45:00Z,FC Copenhagen,FC Lugano,fanduel,1.71,3.8,4.5
+2026-12-03T07:35-05:00,4458dae1c0484d55d68e30a7c4a3ab2e,Conference League,2026-12-10T17:45:00Z,FC Copenhagen,FC Lugano,draftkings,1.74,3.8,4.3
+2026-12-03T07:35-05:00,9ed3808ef7c272c73b32dd262d26ce22,Conference League,2026-12-10T17:45:00Z,FC Iberia 1999,Red Star Belgrade,betmgm,4.6,3.8,1.61
+2026-12-03T07:35-05:00,9ed3808ef7c272c73b32dd262d26ce22,Conference League,2026-12-10T17:45:00Z,FC Iberia 1999,Red Star Belgrade,fanduel,4.6,4.1,1.61
+2026-12-03T07:35-05:00,9ed3808ef7c272c73b32dd262d26ce22,Conference League,2026-12-10T17:45:00Z,FC Iberia 1999,Red Star Belgrade,draftkings,4.7,4.1,1.65
+2026-12-03T07:35-05:00,d7f2662c36686eba478012abd04ebb5d,Conference League,2026-12-10T17:45:00Z,Lincoln Red Imps FC,FC Midtjylland,betmgm,7.75,5.5,1.31
+2026-12-03T07:35-05:00,d7f2662c36686eba478012abd04ebb5d,Conference League,2026-12-10T17:45:00Z,Lincoln Red Imps FC,FC Midtjylland,fanduel,7.0,5.4,1.33
+2026-12-03T07:35-05:00,d7f2662c36686eba478012abd04ebb5d,Conference League,2026-12-10T17:45:00Z,Lincoln Red Imps FC,FC Midtjylland,draftkings,6.5,5.0,1.38
+2026-12-03T07:35-05:00,161d35ff6d6df7a6b38137769b10291a,Conference League,2026-12-10T17:45:00Z,Trabzonspor,FK Jablonec,betmgm,1.53,4.2,5.0
+2026-12-03T07:35-05:00,161d35ff6d6df7a6b38137769b10291a,Conference League,2026-12-10T17:45:00Z,Trabzonspor,FK Jablonec,fanduel,1.56,4.6,4.8
+2026-12-03T07:35-05:00,161d35ff6d6df7a6b38137769b10291a,Conference League,2026-12-10T17:45:00Z,Trabzonspor,FK Jablonec,draftkings,1.56,4.5,4.9
+2026-12-03T07:35-05:00,e318db33dadbd04eb494dc55eb3b9765,Conference League,2026-12-10T17:45:00Z,Getafe,Inter Club d'Escaldes,betmgm,1.2,6.75,10.5
+2026-12-03T07:35-05:00,e318db33dadbd04eb494dc55eb3b9765,Conference League,2026-12-10T17:45:00Z,Getafe,Inter Club d'Escaldes,fanduel,1.15,7.5,12.0
+2026-12-03T07:35-05:00,e318db33dadbd04eb494dc55eb3b9765,Conference League,2026-12-10T17:45:00Z,Getafe,Inter Club d'Escaldes,draftkings,1.18,7.0,13.0
+2026-12-03T07:35-05:00,5b40390c4ab04aac6ef0c8d56c7ea3e8,Conference League,2026-12-10T17:45:00Z,KuPS Kuopio,PFC CSKA Sofia,betmgm,3.8,3.5,1.8
+2026-12-03T07:35-05:00,5b40390c4ab04aac6ef0c8d56c7ea3e8,Conference League,2026-12-10T17:45:00Z,KuPS Kuopio,PFC CSKA Sofia,draftkings,4.0,3.7,1.8
+2026-12-03T07:35-05:00,5b40390c4ab04aac6ef0c8d56c7ea3e8,Conference League,2026-12-10T17:45:00Z,KuPS Kuopio,PFC CSKA Sofia,fanduel,4.1,3.7,1.8
+2026-12-03T07:35-05:00,ff290d105ac20027e8c132d11dda88b3,Conference League,2026-12-10T17:45:00Z,SC Freiburg,Panathinaikos FC,betmgm,1.77,3.6,3.9
+2026-12-03T07:35-05:00,ff290d105ac20027e8c132d11dda88b3,Conference League,2026-12-10T17:45:00Z,SC Freiburg,Panathinaikos FC,fanduel,1.71,3.8,4.3
+2026-12-03T07:35-05:00,ff290d105ac20027e8c132d11dda88b3,Conference League,2026-12-10T17:45:00Z,SC Freiburg,Panathinaikos FC,draftkings,1.77,3.8,4.2
+2026-12-03T07:35-05:00,b7d81ec1a9b52d428c59941a59e294de,Conference League,2026-12-10T17:45:00Z,SK Brann,SC Braga,betmgm,3.8,3.6,1.8
+2026-12-03T07:35-05:00,b7d81ec1a9b52d428c59941a59e294de,Conference League,2026-12-10T17:45:00Z,SK Brann,SC Braga,fanduel,3.8,3.7,1.83
+2026-12-03T07:35-05:00,b7d81ec1a9b52d428c59941a59e294de,Conference League,2026-12-10T17:45:00Z,SK Brann,SC Braga,draftkings,3.75,3.7,1.87
+2026-12-03T07:35-05:00,53c0f3973337086defe6726f48f1cd98,Conference League,2026-12-10T20:00:00Z,AGF Aarhus,FC Twente Enschede,betmgm,4.1,3.8,1.69
+2026-12-03T07:35-05:00,53c0f3973337086defe6726f48f1cd98,Conference League,2026-12-10T20:00:00Z,AGF Aarhus,FC Twente Enschede,fanduel,4.3,4.0,1.67
+2026-12-03T07:35-05:00,53c0f3973337086defe6726f48f1cd98,Conference League,2026-12-10T20:00:00Z,AGF Aarhus,FC Twente Enschede,draftkings,4.3,4.0,1.71
+2026-12-03T07:35-05:00,4251855bfa310239e70cc7bfd980448e,Conference League,2026-12-10T20:00:00Z,Brighton and Hove Albion,AS Monaco,betmgm,1.53,4.0,5.0
+2026-12-03T07:35-05:00,4251855bfa310239e70cc7bfd980448e,Conference League,2026-12-10T20:00:00Z,Brighton and Hove Albion,AS Monaco,fanduel,1.57,4.3,5.0
+2026-12-03T07:35-05:00,4251855bfa310239e70cc7bfd980448e,Conference League,2026-12-10T20:00:00Z,Brighton and Hove Albion,AS Monaco,draftkings,1.57,4.2,5.0
+2026-12-03T07:35-05:00,a2614561a38a29c8859dcae8f942833f,Conference League,2026-12-10T20:00:00Z,Sint Truiden,Ajax,fanduel,3.2,3.8,2.05
+2026-12-03T07:35-05:00,a2614561a38a29c8859dcae8f942833f,Conference League,2026-12-10T20:00:00Z,Sint Truiden,Ajax,betmgm,3.1,3.6,2.0
+2026-12-03T07:35-05:00,a2614561a38a29c8859dcae8f942833f,Conference League,2026-12-10T20:00:00Z,Sint Truiden,Ajax,draftkings,3.35,3.8,2.0
+2026-12-03T07:35-05:00,916533f9980236a56456f6d2c6fe7b83,Conference League,2026-12-10T20:00:00Z,Hajduk Split,FC Nordsjaelland,betmgm,2.15,3.4,2.9
+2026-12-03T07:35-05:00,916533f9980236a56456f6d2c6fe7b83,Conference League,2026-12-10T20:00:00Z,Hajduk Split,FC Nordsjaelland,fanduel,2.25,3.4,3.1
+2026-12-03T07:35-05:00,916533f9980236a56456f6d2c6fe7b83,Conference League,2026-12-10T20:00:00Z,Hajduk Split,FC Nordsjaelland,draftkings,2.25,3.4,3.05
+2026-12-03T07:35-05:00,e0d66b08ece6e41c8f1ee2690db3947f,Conference League,2026-12-10T20:00:00Z,FC Thun,Gent,betmgm,3.0,3.5,2.05
+2026-12-03T07:35-05:00,e0d66b08ece6e41c8f1ee2690db3947f,Conference League,2026-12-10T20:00:00Z,FC Thun,Gent,fanduel,3.3,3.7,2.05
+2026-12-03T07:35-05:00,e0d66b08ece6e41c8f1ee2690db3947f,Conference League,2026-12-10T20:00:00Z,FC Thun,Gent,draftkings,3.25,3.65,2.05
+2026-12-03T07:35-05:00,01a9f8664d7b121d0754ff42b160d224,Conference League,2026-12-10T20:00:00Z,Hearts,FK Borac Banja Luka,betmgm,1.69,3.8,4.1
+2026-12-03T07:35-05:00,01a9f8664d7b121d0754ff42b160d224,Conference League,2026-12-10T20:00:00Z,Hearts,FK Borac Banja Luka,fanduel,1.67,4.0,4.4
+2026-12-03T07:35-05:00,01a9f8664d7b121d0754ff42b160d224,Conference League,2026-12-10T20:00:00Z,Hearts,FK Borac Banja Luka,draftkings,1.67,4.0,4.5
+2026-12-03T07:35-05:00,c636bad74fdae8e9249d04dff17986f7,Conference League,2026-12-10T20:00:00Z,KF Egnatia,FK Kauno Žalgiris,betmgm,1.77,3.6,3.9
+2026-12-03T07:35-05:00,c636bad74fdae8e9249d04dff17986f7,Conference League,2026-12-10T20:00:00Z,KF Egnatia,FK Kauno Žalgiris,fanduel,1.77,3.6,4.4
+2026-12-03T07:35-05:00,c636bad74fdae8e9249d04dff17986f7,Conference League,2026-12-10T20:00:00Z,KF Egnatia,FK Kauno Žalgiris,draftkings,1.8,3.6,4.1
+2026-12-03T07:35-05:00,487f146cdc481d4c4c0c0673d4d419a1,Conference League,2026-12-10T20:00:00Z,Mjällby AIF,Pafos FC,betmgm,2.45,3.25,2.6
+2026-12-03T07:35-05:00,487f146cdc481d4c4c0c0673d4d419a1,Conference League,2026-12-10T20:00:00Z,Mjällby AIF,Pafos FC,fanduel,2.55,3.2,2.75
+2026-12-03T07:35-05:00,487f146cdc481d4c4c0c0673d4d419a1,Conference League,2026-12-10T20:00:00Z,Mjällby AIF,Pafos FC,draftkings,2.55,3.25,2.7
+2026-12-03T07:35-05:00,f7282ea5932abd0a1c41a5e3bc3d5072,Nations League,2027-03-25T19:45:00Z,Belgium,Germany,betmgm,2.65,3.6,2.45
+2026-12-03T07:35-05:00,f0e24d1771b16532dd3c71c370306264,Nations League,2027-03-25T19:45:00Z,Bosnia & Herzegovina,Denmark,betmgm,3.1,3.5,2.15
+2026-12-03T07:35-05:00,728a661f4b458bc738d816438d564525,Nations League,2027-03-25T19:45:00Z,Spain,France,betmgm,2.2,3.7,2.88
+2026-12-03T07:35-05:00,50da455dd7c3698e6ac485fbeee41d94,Nations League,2027-03-25T19:45:00Z,Hungary,Serbia,betmgm,2.6,3.4,2.6
+2026-12-03T07:35-05:00,a9d059deec41f2362872f49049287aea,Nations League,2027-03-27T17:00:00Z,Norway,England,betmgm,2.88,3.6,2.25
+2026-12-03T07:35-05:00,15e64ed6ae8d265124512edb7b2f415a,Nations League,2027-03-27T19:45:00Z,Republic of Ireland,Croatia,betmgm,4.2,3.5,1.85
+2026-12-03T07:35-05:00,12edfcb24921dde76db7adc9d66f5c1e,Nations League,2027-03-27T19:45:00Z,Netherlands,Portugal,betmgm,2.35,3.6,2.75
+2026-12-03T07:35-05:00,b7402b6f4b06efbd083d19129cb51714,Nations League,2027-03-27T19:45:00Z,Slovenia,Wales,betmgm,2.55,3.5,2.55
