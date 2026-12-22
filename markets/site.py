@@ -255,7 +255,7 @@ def why_html(b: dict) -> str:
     text = (f"{b['n_sites'] or len(ev)} sites price this bet. With each site's cut removed, together they give it {an(ch)} "
             f"<b>{ch}</b> chance (fair odds {fair.replace('-', '−')}). {e(' and '.join(b['sites']))} "
             f"pay{'s' if len(b['sites']) == 1 else ''} <b>{b['odds'].replace('-', '−')}</b>, as if it had only {an(pd_)} "
-            f"<b>{pd_}</b> chance. That gap is worth <b>+${100 * b['edge']:.2f}</b> per $100 on average.{nxt}")
+            f"<b>{pd_}</b> chance. At the fair price, that gap is worth an expected <b>+${100 * b['edge']:.2f}</b> per $100, before luck.{nxt}")
     grid = "".join(f"<span>{e(s)}</span><span class=n>{american(o).replace('-', '−')}</span><span class=n>as if {100 / o:.1f}%</span>"
                    for s, o in ev)
     return (f"<details class=why><summary>Why this bet</summary><p>{text}</p>"

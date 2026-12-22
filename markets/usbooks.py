@@ -9,7 +9,7 @@ credits for match results and 30 for goals over/under (two regions each): about
   markets Kalshi and Polymarket (largest first). Every other site is ignored.
 - Consensus: every site's odds turned into chances with its margin removed,
   then averaged with equal weight. No site counts more than another.
-- Flags: a site whose odds are more than 2% better than the consensus
+- Flags: a site whose odds are better than the consensus (by at least 0.1%)
   (and no more than 25%, which is almost always a stale or mistyped price).
 """
 from __future__ import annotations

@@ -39,7 +39,8 @@ closing price.
 
 Prices more than 2% better than the consensus were still better at kick-off
 {100 * r2['beat_close']:.0f}% of the time, by {p(r2['edge_vs_close'], 1, False)} on average (95% range {p(r2['lo'], 1, False)} to {p(r2['hi'], 1, False)}).
-Small gaps (under 1%) are mostly noise.
+Small gaps (under 1%) are mostly noise. Betting the 2%+ prices still returned {p(r2['return'], 1)} per bet
+(95% range {p(r2['ret_lo'], 1)} to {p(r2['ret_hi'], 1)}), so beating the closing price hasn't yet shown up as profit.
 """
     return f"""# Today's Soccer Bets
 
@@ -63,8 +64,8 @@ From {R['matches']:,} matches, 2000 to 2026 (full write-up on the [research page
   (+900 or longer), $27.
 - **When odds move before kick-off, they're usually right.** An early bet on a team whose chance then rose 5+
   points made +$16 per $100; one whose chance fell 5+ points lost $18.
-- **The site's method holds up.** Prices flagged as 2%+ better than the consensus were still better at
-  kick-off {100 * r2['beat_close']:.0f}% of the time{' (' + f"{cs['matches']:,}" + ' matches)' if cs else ''}.
+- **The flagged gaps are mostly real, but profit isn't proven.** Of the {r2['bets']:,} prices 2%+ better than the consensus{' (out of ' + f"{cs['matches']:,}" + ' matches)' if cs else ''},
+  {100 * r2['beat_close']:.0f}% were still better at kick-off. Betting them returned {p(r2['return'], 1)} per bet (95% range {p(r2['ret_lo'], 1)} to {p(r2['ret_hi'], 1)}): too few bets to show a profit either way.
 - **A model built from past scores can't beat the odds**, and teams behind at half-time score more in the
   second half than the odds expect.
 
@@ -78,7 +79,7 @@ Every bet the site lists is tracked on the [results page](https://todayssoccerbe
    Polymarket US), so their prices are converted to what a bettor actually gets after the fee.
 2. **Build the consensus.** Each site's odds are turned into chances with its cut removed, then averaged with
    equal weight. With the cuts removed, the consensus is the fair price.
-3. **Flag the gaps.** A price more than 2% better than the consensus is listed. Heavy favorites (−600 or
+3. **Flag the gaps.** A price better than the consensus is listed (the test below uses 2%+ gaps, where the evidence is clearest). Heavy favorites (−600 or
    shorter) need a bigger edge (+$3 per $100), and gaps over 25% are ignored as stale or mistyped prices.
 4. **Keep score.** Each listed bet is saved at the price shown, re-checked each morning until kick-off, and
    settled from the final score.

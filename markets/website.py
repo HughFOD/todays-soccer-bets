@@ -210,7 +210,7 @@ def engine_section(R: dict) -> tuple[str, dict]:
 <div class=cards>
 <div class=card><h3>1. Remove each bookmaker's cut</h3><p>Every bookmaker's odds are turned into fair chances, taking more of the margin off long shots, where bookmakers put most of it.</p></div>
 <div class=card><h3>2. Blend the bookmakers</h3><p>The chances are combined into one fair price. Each bookmaker's weight is learned from how well its prices predicted Pinnacle's closing price, the sharpest in the data, over the previous two seasons.</p></div>
-<div class=card><h3>3. Flag out-of-line prices</h3><p>Any regular bookmaker offering odds more than 2% better than the fair price is flagged, along with how big the gap is.</p></div>
+<div class=card><h3>3. Flag out-of-line prices</h3><p>Any regular bookmaker offering odds better than the fair price is flagged, along with how big the gap is. The test below uses gaps of 2% or more, where the evidence is clearest.</p></div>
 </div>
 <p style="color:var(--ink2)">Why learn from closing prices and not results? Results are mostly luck, so learning from them needs decades of data and still jumps around. The closing price, set just before kick-off, is the market's final and best-informed view, so it is a much cleaner target. Today the blend is {', '.join(f"{names.get(b, b)} {100 * v / tot:.0f}%" for b, v in top[:3])}, with small weights for the rest.</p>
 <p style="color:var(--ink2)">Betting exchanges such as Betfair are left out. In thin markets their prices swing a lot, and with them in, one exchange took most of the weight on its own. Leaving them out changed the results by less than a tenth of a point. The backtest runs to 2025/26, the last season the data includes Pinnacle's closing price.</p>
