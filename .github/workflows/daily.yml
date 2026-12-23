@@ -5,6 +5,7 @@ name: Daily best bets
 on:
   schedule:
     - cron: "17 10 * * *"     # 10:17 UTC = 6:17 AM New York time in summer, 5:17 AM in winter
+    - cron: "47 15 * * *"     # back-up run, in case GitHub skipped or delayed the first; does nothing if today's ran
   workflow_dispatch:           # also lets you run it by hand from the Actions tab
 
 permissions:
@@ -17,28 +18,54 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - name: Skip if today's update already ran
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && \
+             git log -20 --format=%s --grep="^Daily odds update $(date -u +%Y-%m-%d)$" | grep -q .; then
+            echo "Today's update is already published."; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != '1'
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+        if: steps.guard.outputs.skip != '1'
+      - name: Run the tests
+        if: steps.guard.outputs.skip != '1'
+        run: python -m pytest -q
       - name: Download odds and rebuild the pages
+        if: steps.guard.outputs.skip != '1'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python -m markets.weekly
       - name: Rebuild the research page
+        if: steps.guard.outputs.skip != '1'
         run: python -m markets.research
       - name: Publish
+        if: steps.guard.outputs.skip != '1'
         run: |
           git config user.name "daily-odds-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/index.html docs/this-week.html docs/best-prices.html docs/search.html docs/about.html docs/results.html docs/research.html docs/track-record.csv data/track_record.csv
-          if [ -f data/odds_history.csv ]; then git add data/odds_history.csv; fi
-          if [ -f data/credits.csv ]; then git add data/credits.csv; fi
-          git add docs/og.png docs/week-*.html 2>/dev/null || true
+          for f in data/odds_history.csv data/credits.csv docs/og.png docs/health.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          for f in docs/week-*.html; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Daily odds update $(date -u +%Y-%m-%d)"
-          git push
+          for i in 1 2 3; do
+            git push && exit 0
+            echo "Push refused; fetching the latest and trying again ($i)"
+            sleep 10
+            git pull --rebase -X theirs || { git rebase --abort; exit 1; }
+          done
+          exit 1
