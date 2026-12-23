@@ -86,7 +86,7 @@ def us_page(tab: pd.DataFrame, stamp: str, threshold: float, remaining) -> str:
 <main class=wrap>
 {f"<h2>Flagged prices</h2><ul>{flag_list}</ul>" if flag_list else ""}
 <div class=tablewrap><table>
-<tr><th>Kick-off</th><th>Match</th><th class=num>Home</th><th class=num>Draw</th><th class=num>Away</th></tr>
+<tr><th>Kickoff</th><th>Match</th><th class=num>Home</th><th class=num>Draw</th><th class=num>Away</th></tr>
 {''.join(rows)}
 </table></div>
 <p style="color:var(--muted);font-size:.9rem"><b>Note on the track record.</b> The engine was tested on European bookmakers from 2013 to 2026, because free historical odds from American sportsbooks do not exist. This page applies the same method to American sportsbooks; how well it does on them will only be known as their prices are tracked over time. Prices move, so check before acting. This is a study of pricing, not betting advice.</p>
@@ -98,7 +98,7 @@ def run(raw_dir: Path = ROOT / "data" / "raw", fixtures: Path | None = None, out
     from . import usbooks
     key = usbooks.api_key()
     from zoneinfo import ZoneInfo
-    stamp = datetime.now(ZoneInfo("America/New_York")).strftime("%a %-d %b %Y, %-I:%M %p ET")
+    stamp = datetime.now(ZoneInfo("America/New_York")).strftime("%a %b %-d, %Y, %-I:%M %p ET")
     if key or (ROOT / "data" / "us_odds.json").exists():
         from . import site
         path = ROOT / "data" / "us_odds.json"
@@ -152,8 +152,11 @@ def run(raw_dir: Path = ROOT / "data" / "raw", fixtures: Path | None = None, out
         page_html = site.build(M, quotes, board, R, stamp, saved.get("remaining"), totals=G, extras=X,
                                record_html=track.html_section(L), record_tile=track.headline(L),
                                listed=track.listed(L, now))
-        for name in ("index.html", "this-week.html"):
-            (docs / name).write_text(page_html)
+        (docs / "index.html").write_text(page_html)
+        (docs / "this-week.html").write_text(   # old address: send visitors to the homepage
+            '<!doctype html><meta charset=utf-8><title>Today\'s Soccer Bets</title>'
+            '<link rel=canonical href="https://todayssoccerbets.com/"><meta http-equiv=refresh content="0; url=./">'
+            '<p><a href="./">Today\'s Soccer Bets</a></p>')
         from . import prices
         (docs / "best-prices.html").write_text(prices.build(M, quotes, G, stamp, extras=X))
         (docs / "search.html").write_text(prices.build(M, quotes, G, stamp, extras=X, search=True))
@@ -171,6 +174,10 @@ def run(raw_dir: Path = ROOT / "data" / "raw", fixtures: Path | None = None, out
         except Exception as e:
             print(f"  link preview not updated: {e}")
         track.csv_export(L, docs / "track-record.csv")
+        (docs / "health.json").write_text(json.dumps({   # for anyone (or any monitor) checking the site is up to date
+            "updated_utc": datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"), "matches": len(M),
+            "sites": int(board.shape[0]), "bets_listed": sum(len(b) for _, b in days),
+            "credits_left": saved.get("remaining"), "bets_in_record": len(L)}, indent=1))
         print(f"{len(M)} matches across {board.shape[0]} sites, {int((M['flag'] != '').sum()) if len(M) else 0} flagged -> docs/index.html")
         return M
     print("No Odds API key (odds_api_key.txt), so pricing against European bookmakers from football-data.co.uk instead.")

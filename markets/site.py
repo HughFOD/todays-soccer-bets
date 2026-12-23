@@ -50,7 +50,7 @@ CSS = theme.CSS + """
 .empty{background:var(--bg2);border-radius:var(--r);padding:22px;color:var(--muted)}
 .daytabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 18px;scrollbar-width:none}.daytabs::-webkit-scrollbar{display:none}
 .daytab{flex:none;font:inherit;font-size:15px;border:0;border-radius:var(--r);padding:8px 16px;background:var(--bg2);color:var(--ink);cursor:pointer;letter-spacing:-.01em}
-.daytab span{margin-left:7px;color:var(--muted);font-size:13px}
+.daytab[hidden]{display:none}.daytab span{margin-left:7px;color:var(--muted);font-size:13px}
 .daytab[aria-selected=true]{background:var(--ink);color:var(--bg)}.daytab[aria-selected=true] span{color:inherit;opacity:.7}
 html:not(.js) .daytabs{display:none}html:not(.js) .daypane{display:block!important;margin-bottom:28px}
 .dayhead{display:none}html:not(.js) .dayhead{display:block}
@@ -216,7 +216,7 @@ def daily_picks(M: pd.DataFrame, quotes: pd.DataFrame, now: pd.Timestamp | None 
                          "paid": 1 / float(r["odds"]), "bet": r["label"],
                          "match": f"{info.loc[mid, 'home']} v {info.loc[mid, 'away']}", "league": info.loc[mid, "league"],
                          "sites": [SITES[s][0] for s in g["site"]], "chance": float(r["chance"]), "n_sites": n,
-                         "id": mid, "dec": float(r["odds"]), "kind": mk, "outcome": outc,
+                         "id": mid, "dec": float(r["odds"]), "kind": mk, "outcome": outc, "who": r.get("who", ""),
                          "point": float(r["point"]) if pd.notna(r["point"]) else np.nan,
                          "every": ev_ext.get((mid, mk, line, outc), [])})
     if everything:
@@ -252,7 +252,7 @@ def why_html(b: dict) -> str:
     # "a 79.7% chance" but "an 81.5% chance" / "an 11% chance" (said "eighty", "eleven", "eighteen")
     an = lambda s: "an" if s.startswith("8") or re.match(r"1[18](\D|$)", s) else "a"
     ch, pd_ = f"{100 * b['chance']:.1f}%", f"{100 * b['paid']:.1f}%"
-    text = (f"{b['n_sites'] or len(ev)} sites price this bet. With each site's cut removed, together they give it {an(ch)} "
+    text = (f"{b['n_sites'] or len(ev)} sites price this bet. With each site's margin removed, together they give it {an(ch)} "
             f"<b>{ch}</b> chance (fair odds {fair.replace('-', '−')}). {e(' and '.join(b['sites']))} "
             f"pay{'s' if len(b['sites']) == 1 else ''} <b>{b['odds'].replace('-', '−')}</b>, as if it had only {an(pd_)} "
             f"<b>{pd_}</b> chance. At the fair price, that gap is worth an expected <b>+${100 * b['edge']:.2f}</b> per $100, before luck.{nxt}")
@@ -282,10 +282,11 @@ def days_html(days: list[tuple[str, list[dict]]]) -> str:
     when = lambda lab: lab.lower() if lab in ("Today", "Tomorrow") else "on " + e(lab)
     if not days:
         return ("<div class=empty>No bet beats what's expected on any match coming up. "
-                "That happens on quiet days; check back after the next update.</div>")
+                "That happens on quiet days, often between rounds of league games. The odds are checked again every morning.</div>")
     first = next((i for i, (_, b) in enumerate(days) if b), 0)      # open on the first day that has bets
-    tabs = "".join(f'<button class=daytab data-day="{i}"{" aria-selected=true" if i == first else ""}>{e(lab)}'
-                   f'<span>{len(b)}</span></button>' for i, (lab, b) in enumerate(days))
+    tabs = "".join(f'<button class=daytab role=tab aria-label="{e(lab)}, {len(b)} bet{"" if len(b) == 1 else "s"}" data-day="{i}"'
+                   f'{" aria-selected=true" if i == first else ""}>{e(lab)}<span aria-hidden=true>{len(b)}</span></button>'
+                   for i, (lab, b) in enumerate(days))
     panes = []
     for i, (lab, bets) in enumerate(days):
         items = "".join(f"""<li class=bet-row data-ko="{b['ko'].tz_convert('UTC').isoformat()}"><span class=rank>{k}</span>
@@ -297,7 +298,7 @@ def days_html(days: list[tuple[str, list[dict]]]) -> str:
 {why_html(b)}</li>"""
                         for k, b in enumerate(bets, 1))
         note = (f"<div class=empty>No bet beats what's expected {when(lab)}. "
-                "Every site is charging its full cut, so every bet is expected to lose money.</div>" if not bets else
+                "Every site is charging its full margin, so every bet is expected to lose money.</div>" if not bets else
                 "" if len(bets) >= 5 else
                 f"<p class=few>Only {len(bets)} bet{'s' if len(bets) != 1 else ''} beat{'s' if len(bets) == 1 else ''} "
                 f"what's expected {when(lab)}. The rest are expected to lose money, so they're left out.</p>")
@@ -309,7 +310,7 @@ def days_html(days: list[tuple[str, list[dict]]]) -> str:
           "document.querySelectorAll('.daytab').forEach(x=>x.removeAttribute('aria-selected'));t.setAttribute('aria-selected','true');"
           "document.querySelectorAll('.daypane').forEach(p=>p.hidden=p.dataset.day!==t.dataset.day)}));"
           "document.documentElement.classList.add('js');"
-          # kick-off countdown for bets starting within the next 24 hours, refreshed every minute
+          # kickoff countdown for bets starting within the next 24 hours, refreshed every minute
           "(function(){function tick(){var now=Date.now();document.querySelectorAll('li.bet-row').forEach(function(li){"
           "var m=li.querySelector('.bet-match'),c=li.querySelector('.countdown'),ms=new Date(li.dataset.ko)-now;"
           "if(ms<=0||ms>864e5){if(c)c.remove();return}"
@@ -367,7 +368,7 @@ def build(M: pd.DataFrame, quotes: pd.DataFrame, board: pd.DataFrame, R: dict | 
                        f"</span></summary>{''.join(blocks)}</details>")
 
     return f"""<!doctype html><html lang=en><head>{theme.HEAD}
-{theme.meta("", "Today's Soccer Bets", "Every morning: the soccer bets at FanDuel, DraftKings, BetMGM, Kalshi and Polymarket that pay more than their chance of winning deserves.")}
+{theme.meta("", "Today's Soccer Bets", "Every morning: the soccer bets at FanDuel, DraftKings, Fanatics, BetMGM, Caesars, Kalshi and Polymarket that pay more than their chance of winning deserves.")}
 <style>{CSS}</style></head><body>
 {theme.nav("week")}
 <section class=hero><div class=wrap>
@@ -375,12 +376,12 @@ def build(M: pd.DataFrame, quotes: pd.DataFrame, board: pd.DataFrame, R: dict | 
 <h1>Bets that beat what's expected.</h1>
 <p class=lede>Today's best-value soccer bets, and where to place them.</p>
 <div class=ctas><a class=btn href="#best">See today's bets</a><a class="btn ghost" href="best-prices.html">Best price for every bet</a></div>
-<p class=updated>Last updated {stamp}</p>
+{theme.updated(stamp)}
 </div></section>
 
 <section class=section id=best style="padding-bottom:0"><div class=wrap>
 <h2>Ranked by expected return.</h2>
-<p class=sub>Odds are each site’s estimate of how likely a result is, plus its profit margin. Remove each site’s margin, average all {nw}, and you get the most accurate estimate of each result’s true chance. When one site pays more than that chance deserves, the bet is listed here, ranked by how much it overpays. The green number is the expected profit per $100 bet.</p>
+<p class=sub>Odds are each site’s estimate of how likely a result is, plus its profit margin. Remove each site’s margin, average every site that prices the bet, and you get a better guide to each result’s true chance than any one site’s odds. Kalshi and Polymarket count three times as much, because when they disagree with the sportsbooks, the sportsbooks usually move toward them by kickoff. When one site pays more than that chance deserves, the bet is listed here, ranked by how much it overpays. The green number is the expected profit per $100 bet.</p>
 <p class=note style="margin:-22px 0 22px">Kalshi and Polymarket odds are shown after their trading fee.</p>
 </div></section>
 

@@ -7,8 +7,9 @@ credits for match results and 30 for goals over/under (two regions each): about
 
 - Sites: FanDuel, DraftKings, Fanatics, BetMGM and Caesars, plus the prediction
   markets Kalshi and Polymarket (largest first). Every other site is ignored.
-- Consensus: every site's odds turned into chances with its margin removed,
-  then averaged with equal weight. No site counts more than another.
+- Consensus: every site's odds turned into chances with its margin removed (exchange
+  prices before their fee), a site far from the others dropped, then averaged with Kalshi
+  and Polymarket counting three times (see consensus()).
 - Flags: a site whose odds are better than the consensus (by at least 0.1%)
   (and no more than 25%, which is almost always a stale or mistyped price).
 """
@@ -77,6 +78,52 @@ TOTALS_DAYS = 1        # fetch goals over/under for leagues with a match today (
 ET = "America/New_York"
 
 
+# How much each site counts in the expected chance (fit to closing prices once a few months of history exist).
+# Prediction markets are the better-informed prices: when they
+# disagree with the sportsbooks, the sportsbooks move toward them by kick-off, not the other way round (review of
+# Dec 2026), so they count three times as much. Every other site counts once.
+SITE_WEIGHT = {"kalshi": 3.0, "polymarket": 3.0}
+OUTLIER = 0.15   # a site whose chance for any result is this far from the other sites' median is left out
+
+
+def before_fees(site: str, odds):
+    """Undo after_fees: the exchange's own price, used for the expected chance (the fee is the bettor's cost,
+    not the market's view). Works on a number or an array."""
+    rate = FEE_RATES.get(site)
+    a = np.asarray(odds, float)
+    if not rate:
+        return a
+    with np.errstate(invalid="ignore", divide="ignore"):
+        p = ((1 + rate) - np.sqrt((1 + rate) ** 2 - 4 * rate / a)) / (2 * rate)
+        return np.where((a > 1) & np.isfinite(p) & (p > 0), 1 / p, a)
+
+
+def consensus(sites, O, min_sites: int = 2):
+    """Expected chance of each outcome from several sites' odds (rows = sites, columns = outcomes, after fees).
+
+    Each site's odds become chances with its margin removed (exchange prices before their fee), a site far from
+    the others' median is dropped, and the rest are pooled with SITE_WEIGHT. Returns (chances, kept) where kept
+    is a boolean mask over the rows, or (None, mask) when fewer than min_sites usable sites remain."""
+    sites = list(sites)
+    O = np.asarray(O, float)
+    F = np.vstack([before_fees(s, O[i]) for i, s in enumerate(sites)]) if len(sites) else O
+    P = _probs(F)
+    ok = np.isfinite(P).all(1)
+    with np.errstate(divide="ignore"):
+        over = (1 / F).sum(1)
+    ok &= ~(np.array([s in FEE_RATES for s in sites]) & (over > 1.06))   # a thin, broken exchange order book
+    if ok.sum() >= 3:
+        for i in np.where(ok)[0]:
+            others = ok.copy(); others[i] = False
+            if np.abs(P[i] - np.median(P[others], axis=0)).max() > OUTLIER:
+                ok[i] = False
+    if ok.sum() < min_sites:
+        return None, ok
+    w = np.array([SITE_WEIGHT.get(s, 1.0) for s in sites])[ok]
+    C = pool(np.log(P[ok])[:, None, :], w / w.sum(), 1.0)[0]
+    return C, ok
+
+
 def api_key() -> str | None:
     if os.environ.get("ODDS_API_KEY"):
         return os.environ["ODDS_API_KEY"].strip()
@@ -103,8 +150,27 @@ def same_site(ev: dict) -> dict:
 def fetch(key: str, sport: str, region: str, markets: str = "h2h") -> tuple[list, str | None]:
     url = (f"https://api.the-odds-api.com/v4/sports/{sport}/odds?regions={region}&markets={markets}"
            f"&oddsFormat=decimal&apiKey={key}")
-    with urllib.request.urlopen(url, timeout=30) as r:
-        return [same_site(ev) for ev in json.loads(r.read())], r.headers.get("x-requests-remaining")
+    body, headers = get(url)
+    fetch.last_cost = headers.get("x-requests-last")
+    return [same_site(ev) for ev in json.loads(body)], headers.get("x-requests-remaining")
+
+
+def get(url: str, tries: int = 3, timeout: int = 20):
+    """Download a URL, trying again after a short wait if the connection fails or the server errors (not on 4xx,
+    which a retry won't fix). Returns (body bytes, headers)."""
+    import time
+    import urllib.error
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=timeout) as r:
+                return r.read(), r.headers
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if i == tries - 1:
+                raise
+        time.sleep(3 * (i + 1))
 
 
 def download(key: str, dest: Path) -> dict:
@@ -114,7 +180,8 @@ def download(key: str, dest: Path) -> dict:
         for region in REGIONS:
             try:
                 out[f"{sport}|{region}"], remaining = fetch(key, sport, region)
-                first = first if first is not None else remaining
+                if first is None:   # credits left before the first request = after it + what it cost
+                    first = float(remaining) + float(getattr(fetch, "last_cost", None) or 1)
             except Exception as e:  # league out of season, or a temporary error
                 print(f"  skipped {sport} {region}: {e}")
                 out[f"{sport}|{region}"] = []
@@ -129,7 +196,7 @@ def download(key: str, dest: Path) -> dict:
             print(f"  skipped {sport} totals: {e}")
     from . import extras
     try:
-        base_used = float(first) - float(remaining) + 2   # + the first request itself (one league, one region)
+        base_used = float(first) - float(remaining)
     except (TypeError, ValueError):
         base_used = 60.0
     after_base = remaining
@@ -204,7 +271,7 @@ def price_totals(t: pd.DataFrame, min_sites: int = 3) -> pd.DataFrame:
     """Goals over/under, priced the same way as match results.
 
     For each match and goals line quoted by at least `min_sites` sites: every site's over/under odds
-    become chances with its cut removed, the chances are pooled with equal weight into the expected
+    become chances with its cut removed, the chances are pooled (see consensus) into the expected
     chance, and each site's expected return is expected chance x decimal odds - 1.
     One row per match, line, side and site.
     """
@@ -213,12 +280,10 @@ def price_totals(t: pd.DataFrame, min_sites: int = 3) -> pd.DataFrame:
         return pd.DataFrame(out)
     for (mid, point), g in t.groupby(["id", "point"], sort=False):
         O = g[["over", "under"]].to_numpy(float)
-        P = _probs(O)
-        ok = np.isfinite(P).all(1)
-        g, O, P = g[ok], O[ok], P[ok]
-        if len(g) < min_sites:
+        C, ok = consensus(g["site"], O, min_sites)
+        if C is None:
             continue
-        C = pool(np.log(P)[:, None, :], np.ones(len(g)) / len(g), 1.0)[0]
+        g, O = g[ok], O[ok]
         r0 = g.iloc[0]
         for k, side in enumerate(("Over", "Under")):
             E = C[k] * O[:, k] - 1
@@ -269,12 +334,10 @@ def price(t: pd.DataFrame, threshold: float = THRESHOLD, min_sites: int = 3) -> 
     matches, quotes = [], []
     for mid, g in t.groupby("id", sort=False):
         O = g[["h", "d", "a"]].to_numpy(float)
-        P = _probs(O)
-        ok = np.isfinite(P).all(1)
-        g, O, P = g[ok], O[ok], P[ok]
-        if len(g) < min_sites:
+        C, ok = consensus(g["site"], O, min_sites)
+        if C is None:
             continue
-        C = pool(np.log(P)[:, None, :], np.ones(len(g)) / len(g), 1.0)[0]
+        g, O = g[ok], O[ok]
         r0 = g.iloc[0]
         row = {"id": mid, "league": r0["league"], "kickoff": r0["kickoff"], "home": r0["home"], "away": r0["away"],
                "n_sites": len(g), "sites": ",".join(g["site"])}

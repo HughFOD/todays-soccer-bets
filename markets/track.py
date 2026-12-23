@@ -5,7 +5,7 @@ Every morning (markets.weekly):
                and site first shown.
   2. update  - while the match is still to come, each saved bet is re-checked against the latest
                expected chance: would the price first shown still beat what's expected now? The last
-               check before kick-off is the fairest test of whether a bet was really good value,
+               check before kickoff is the fairest test of whether a bet was really good value,
                because by then more news is in.
   3. grade   - after the match, the final score from The Odds API decides results, goals totals,
                handicaps, both-teams-to-score and draw-no-bet bets. Corners, cards and player bets
@@ -30,7 +30,7 @@ LEDGER = ROOT / "data" / "track_record.csv"
 COLS = ["key", "flagged_at", "kickoff", "league", "id", "home", "away", "match", "bet", "kind", "outcome", "point",
         "sites", "n_sites", "odds", "chance", "edge", "last_checked", "last_chance", "last_value", "result", "profit"]
 GRADABLE = {"result", "totals", "alternate_totals", "alternate_spreads", "btts", "draw_no_bet", "alternate_team_totals"}
-SETTLE_HOURS = 2.5   # a match is treated as finished this long after kick-off
+SETTLE_HOURS = 2.5   # a match is treated as finished this long after kickoff
 MAX_ROWS = 500       # settled bets listed on the homepage (newest first)
 GIVE_UP_DAYS = 3     # the scores endpoint only looks back 3 days
 
@@ -63,9 +63,17 @@ def save(L: pd.DataFrame) -> None:
     L[COLS].to_csv(LEDGER, index=False)
 
 
+def _get(url):
+    from .usbooks import get
+    return get(url)
+
+
 def bet_key(b: dict) -> str:
     point = "" if b.get("point") is None or pd.isna(b.get("point")) else f"{float(b['point']):g}"
-    return f"{b['id']}|{b['kind']}|{b['outcome']}|{point}"
+    key = f"{b['id']}|{b['kind']}|{b['outcome']}|{point}"
+    if "team_totals" in str(b.get("kind")) and b.get("who"):   # both teams can have the same line
+        key += f"|{b['who']}"
+    return key
 
 
 def record(L: pd.DataFrame, days: list, now: pd.Timestamp) -> pd.DataFrame:
@@ -240,8 +248,7 @@ def fetch_stats(needed: set[tuple[str, str]]) -> dict:
     for lg, season in sorted(needed):
         url = f"https://www.football-data.co.uk/mmz4281/{season}/{lg}.csv"
         try:
-            with urllib.request.urlopen(url, timeout=30) as r:
-                out[(lg, season)] = pd.read_csv(io.BytesIO(r.read()), encoding="latin-1")
+            out[(lg, season)] = pd.read_csv(io.BytesIO(_get(url)[0]), encoding="latin-1")
         except Exception as e:
             print(f"  no stats file {lg} {season}: {e}")
     return out
@@ -322,8 +329,7 @@ def fetch_scores(api_key: str, sports: list[str]) -> dict:
     for sp in sports:
         url = f"https://api.the-odds-api.com/v4/sports/{sp}/scores/?daysFrom=3&apiKey={api_key}"
         try:
-            with urllib.request.urlopen(url, timeout=30) as r:
-                events = json.loads(r.read())
+            events = json.loads(_get(url)[0])
         except Exception as e:  # a failed league is retried tomorrow
             print(f"  scores for {sp} not available: {e}")
             continue
@@ -383,7 +389,7 @@ def html_section(L: pd.DataFrame, full: bool = False) -> str:
     if not len(g):
         return (f"<section class=section style=padding-top:0><div class=wrap><h2>How the picks have done.</h2><p class=sub>{intro}</p>"
                 f"<p class=sub><b>{len(L)} bets recorded so far.</b> Results appear here once their matches finish."
-                + (f" So far, <b>{still}</b> of the bets re-checked before kick-off were still good value." if len(checked) else "")
+                + (f" So far, <b>{still}</b> of the bets re-checked before kickoff were still good value." if len(checked) else "")
                 + "</p></div></section>")
     n, profit = len(g), g["profit"].sum()
     w, lo = g["result"].isin(["won", "half won"]).sum(), g["result"].isin(["lost", "half lost"]).sum()
@@ -469,6 +475,7 @@ def html_section(L: pd.DataFrame, full: bool = False) -> str:
             f"({other} bet{'' if other == 1 else 's'} so far)." if other else "")
     return (f"<section class=section style=padding-top:0><div class=wrap><h2>How the picks have done.</h2><p class=sub>{intro}</p>"
             f"{tiles_full if full else tiles}"
+            + (luck_line(g) if full else "")
             + ("<div class=chart-wrap style='margin:22px 0 6px'>" + profit_chart(g) + "</div>" if full else "")
             + (f"<p class=note>{note.strip()}</p>" if full and note else "" if full else
                f"<p class=note>Wins and losses swing a lot over a few dozen bets, so the profit figure means little until there are "
@@ -484,6 +491,44 @@ def html_section(L: pd.DataFrame, full: bool = False) -> str:
             + "</div></section>")
 
 
+def _var(g: pd.DataFrame) -> pd.Series:
+    """Variance of each bet's profit at $100 if its chance is right: p(1 - p)(100 x decimal odds)^2."""
+    p, o = g["chance"].astype(float), g["odds"].astype(float)
+    return p * (1 - p) * (100 * o) ** 2
+
+
+def luck(g: pd.DataFrame, cluster: bool = True) -> tuple[float, float]:
+    """(expected profit, standard deviation) for a group of settled bets, if every chance is right. With cluster,
+    bets on the same match are treated as moving together (a cautious upper bound on the spread)."""
+    exp = float(100 * g["edge"].astype(float).sum())
+    if not cluster:
+        return exp, float(np.sqrt(_var(g).sum()))
+    sd_each = np.sqrt(_var(g))
+    return exp, float(np.sqrt((sd_each.groupby(g["id"]).sum() ** 2).sum()))
+
+
+def luck_line(g: pd.DataFrame) -> str:
+    """All-time: how unusual is the gap between actual and expected profit, in plain words."""
+    from math import erf, sqrt
+    if len(g) < 30:
+        return ""
+    exp, sd = luck(g, cluster=False)
+    act = float(g["profit"].sum())
+    z = (act - exp) / sd if sd else 0.0
+    p = 0.5 * (1 + erf(-abs(z) / sqrt(2)))          # one side: this far behind (or ahead) or more
+    k = max(2, round(1 / p)) if p > 0 else 1000
+    gap = _usd(abs(act - exp)).lstrip("+").replace("\u2212", "")
+    if abs(z) < 1.96:
+        side = "behind" if act < exp else "ahead of"
+        way = "badly" if act < exp else "well"
+        return (f"<p class=note>That\u2019s {gap} {side} expectation. If every chance was right, about 1 record in {k} with "
+                f"these same bets would do this {way} or {'worse' if act < exp else 'better'}. That\u2019s within normal luck, so it "
+                f"doesn\u2019t show the picks are bad{', or that they\u2019re good' if act < exp else ''}. With an expected edge this small, profit alone "
+                f"can\u2019t show skill for many thousands of bets.</p>")
+    return (f"<p class=note>That\u2019s {gap} {'behind' if act < exp else 'ahead of'} expectation, outside the normal range of luck: "
+            f"fewer than 1 record in 40 would land this far {'behind' if act < exp else 'ahead'} if every chance was right.</p>")
+
+
 def profit_chart(g: pd.DataFrame) -> str:
     """Running profit from $100 on every settled bet, day by day, against the profit the odds said to expect."""
     from . import viz
@@ -491,16 +536,19 @@ def profit_chart(g: pd.DataFrame) -> str:
         return ""
     day = pd.to_datetime(g["kickoff"], utc=True).dt.tz_convert("America/New_York").dt.date
     by = pd.DataFrame({"day": pd.to_datetime(day.values), "a": g["profit"].astype(float).values,
-                       "e": 100 * g["edge"].astype(float).values}).groupby("day")[["a", "e"]].sum()
+                       "e": 100 * g["edge"].astype(float).values, "v": _var(g).values}).groupby("day")[["a", "e", "v"]].sum()
     days = pd.date_range(by.index.min() - pd.Timedelta(days=1), by.index.max())       # start from $0 the day before
     by = by.reindex(days, fill_value=0).cumsum()
     actual, expected = by["a"].round(2).tolist(), by["e"].round(2).tolist()
+    sd = np.sqrt(by["v"])                       # the normal range of luck: expected ± 1.96 standard deviations
+    band = {"lo": (by["e"] - 1.96 * sd).round(2).tolist(), "hi": (by["e"] + 1.96 * sd).round(2).tolist(), "color": "b"}
     labels = [f"{d:%b %-d}" for d in days]
     step = max(1, round(len(days) / 6))
     ticks = [lab if (len(days) - 1 - i) % step == 0 else "" for i, lab in enumerate(labels)]   # always label the last day
     return viz.chart("profit", "Actual profit against expected",
-                     "Blue: what $100 on every bet has made. Orange: what the odds said to expect. The gap between them is luck.",
-                     {"type": "line", "x": labels, "ticks": ticks, "fmt": "usd", "zero": True,
+                     "Blue: what $100 on every bet has made. Orange: what the odds said to expect. The shaded band is the normal "
+                     "range of luck: if the chances are right, 19 records in 20 would land inside it.",
+                     {"type": "line", "x": labels, "ticks": ticks, "fmt": "usd", "zero": True, "band": band,
                       "series": [{"name": f"actual {actual[-1]:+,.0f}".replace("+", "+$").replace("-", "−$"), "values": actual, "color": "a"},
                                  {"name": f"expected {expected[-1]:+,.0f}".replace("+", "+$").replace("-", "−$"), "values": expected, "color": "b"}]},
                      viz._table(["Day", "Actual profit", "Expected profit"],
@@ -534,7 +582,7 @@ BREAKDOWN_CSS = (".bt{width:100%;border-collapse:collapse;font-size:14px;margin:
                  ".bt th:nth-child(3),.bt td:nth-child(3){display:none}.bt td .muted{display:block;font-size:12px}.bt .num{white-space:normal}}"
                  ".rec2 .kind{display:block;font-size:12px;color:var(--muted)}.bt.rec2 td:first-child{white-space:nowrap;color:var(--muted)}"
                  "@media (max-width:600px){.bt.rec2,.bt.rec2 tbody{display:block}.bt.rec2 tr:first-child{display:none}"
-                 ".bt.rec2 tr{display:grid;grid-template-columns:auto auto auto 1fr auto;column-gap:5px;row-gap:2px;padding:10px 0;border-bottom:1px solid var(--hair)}"
+                 ".bt.rec2 tr{display:grid;grid-template-columns:auto auto auto 1fr auto;column-gap:5px;row-gap:2px;padding:10px 12px;border-bottom:1px solid var(--hair)}"
                  ".bt.rec2 td{display:block;padding:0;border:0;background:none!important;font-size:13px;color:var(--muted);white-space:nowrap;text-align:left}"
                  ".bt.rec2 td:nth-child(2){grid-column:1/5;grid-row:1;font-size:15px;color:var(--ink);white-space:normal}"
                  ".bt.rec2 td:nth-child(5){grid-column:5;grid-row:1;text-align:right;font-family:var(--mono)}"
@@ -548,7 +596,7 @@ DOTS_JS = ("<script>document.addEventListener('click',function(ev){var d=ev.targ
            "var tr=sec.querySelector('tr[data-i=\"'+d.dataset.i+'\"]');if(!tr)return;"
            "tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('hl');"
            "setTimeout(function(){tr.classList.remove('hl')},1800)})</script>")
-CHANCE_NOTE = ("<p class=cnote><b>Chance:</b> how likely each bet was to win, from all seven sites\u2019 odds with their margins removed. "
+CHANCE_NOTE = ("<p class=cnote><b>Chance:</b> how likely each bet was to win, from the odds of every site that priced it (2 to 7 sites), with their margins removed. "
                "An arrow shows how that changed by the morning of the match: <span class=pos>green</span> if it went up, "
                "<span class=neg>red</span> if it went down.</p>")
 SETTLED = ["won", "lost", "push", "half won", "half lost"]
@@ -571,18 +619,15 @@ def bet_type(kind: str) -> str:
 
 
 def _verdict(x: pd.DataFrame, min_n: int) -> str:
-    """Average profit per $100 with a plain-words verdict instead of a range: is the group ahead, behind, or is it
-    too early to tell (its 95% range, from resampling the bets, runs from a loss to a profit)?"""
-    from .efficiency import mean_ci
-    w = int(x["result"].isin(["won", "half won"]).sum())
-    lo = int(x["result"].isin(["lost", "half lost"]).sum())
+    """Average profit per $100 with a plain-words verdict: is the group's profit outside the range expected 99 times in
+    100 if its chances were right (bets on the same match counted as moving together)?"""
     if len(x) < min_n:
         return "<span class=vd>too few bets</span>"
-    if w == 0 or lo == 0:
-        return f"{_usd(x['profit'].mean())}<span class=vd>no {'losses' if lo == 0 else 'wins'} yet</span>"
-    est, a, b = mean_ci(x["profit"].to_numpy(float))
-    word = "ahead so far" if a > 0 else "behind so far" if b < 0 else "too early to tell"
-    return f"{_usd(est)}<span class=vd>{word}</span>"
+    exp, sd = luck(x)
+    act = float(x["profit"].sum())
+    z = (act - exp) / sd if sd else 0.0
+    word = "ahead of expected" if z > 2.576 else "behind expected" if z < -2.576 else "within normal luck"
+    return f"{_usd(act / len(x))}<span class=vd>{word}</span>"
 
 
 def breakdown_html(L: pd.DataFrame, min_n: int = 5) -> str:
@@ -608,8 +653,9 @@ def breakdown_html(L: pd.DataFrame, min_n: int = 5) -> str:
 
     return (f"<section class=section><div class=wrap><h2>By site, bet type and odds.</h2>"
             f"<p class=sub>Settled bets grouped by the site that paid the best price, by kind of bet, and by the odds. Per $100 is "
-            f"the average profit on each $100 bet. <b>Too early to tell</b> means the result could still be down to luck either way; "
-            f"a group only shows <b>ahead so far</b> or <b>behind so far</b> once it has enough bets for luck to be unlikely. "
+            f"the average profit on each $100 bet. <b>Within normal luck</b> means the group\u2019s profit is about what luck alone could produce if the chances "
+            f"were right; a group only shows <b>ahead of expected</b> or <b>behind expected</b> when luck alone would almost never "
+            f"explain it. "
             f"Groups with fewer than {min_n} bets aren't judged.</p>"
             f"<h4 class=bth>By site</h4>{table('site', 'Site')}<h4 class=bth>By bet type</h4>{table('type', 'Bet type')}"
             f"{odds_table(g, min_n)}</div></section>")
@@ -652,9 +698,25 @@ def odds_table(g: pd.DataFrame, min_n: int = 5) -> str:
             f"{''.join(rows)}</table></div>"
             f"<p class=note>Expected: what the odds and the consensus chance said each bet should return when it was listed. "
             f"The research found long shots are the most overpriced bets in general; this table shows over time whether that holds for these picks too. "
-            f"Most of these heavy favorites date from before {HEAVY_RULE:%B %-d}, when they only needed a small edge to be "
-            f"listed. Now they need at least $3 per $100.</p>"
-            f"<p class=note>With this many groups, one can look ahead or behind by luck alone. Trust a verdict more if it holds as bets are added.</p>")
+            f"{_heavy_note(g)}</p>"
+            f"<p class=note>\u201cWithin normal luck\u201d means the group\u2019s profit is inside the range you\u2019d expect 99 times "
+            f"in 100 if the chances were right. With this many groups, a looser rule would flag one by luck alone, so a stricter "
+            f"rule is used.</p>")
+
+
+def _heavy_note(g: pd.DataFrame) -> str:
+    """By odds: when the heavy favorites (shorter than -600) were listed, worded from the data, not assumed."""
+    from .site import HEAVY_FAV
+    h = g[g["odds"].astype(float) < HEAVY_FAV]
+    if not len(h):
+        return ""
+    after = int((pd.to_datetime(h["flagged_at"], utc=True) >= HEAVY_RULE).sum())
+    n = len(h)
+    if after == 0:
+        return (f"All {n} heavy favorites date from before {HEAVY_RULE:%B %-d}, when they only needed a small edge to be listed. "
+                f"Since then they need at least $3 per $100, and none has qualified.")
+    return (f"{n - after} of the {n} heavy favorites date from before {HEAVY_RULE:%B %-d}, when they only needed a small edge "
+            f"to be listed. Since then they need at least $3 per $100.")
 
 
 def _chance(r) -> str:
@@ -665,6 +727,26 @@ def _chance(r) -> str:
     if c1 == c0:
         return f"<td class=num>{c0}%</td>"
     return f"<td class=num>{c0}% <span class={'pos' if c1 > c0 else 'neg'}>\u2192 {c1}%</span></td>"
+
+
+def _held_line(good: int, n_chk: int, n: int) -> str:
+    """Last week: how many of the bets checked again on match morning were still a better price than expected.
+    Bets first listed on match morning have no second check, and are counted apart rather than as a pass."""
+    if not n_chk:
+        return "<p class=cnote style='margin:10px 0 0'>None of these bets was checked again before kickoff.</p>"
+    lead = f"All {good}" if good == n_chk and good > 1 else f"{good} of {n_chk}"
+    rest = "" if n_chk == n else f" The other {n - n_chk} {'was' if n - n_chk == 1 else 'were'} first listed that morning, so there was no second check."
+    return (f"<p class=cnote style='margin:10px 0 0'><b>{lead}</b> checked again on the morning of the match "
+            f"still beat what\u2019s expected.{rest}</p>")
+
+
+def sign_p(k: int, n: int) -> float:
+    """Two-sided sign test: how often a coin would split n tosses at least this unevenly."""
+    from math import comb
+    if n == 0:
+        return 1.0
+    lo = min(k, n - k)
+    return min(1.0, 2 * sum(comb(n, i) for i in range(lo + 1)) / 2 ** n)
 
 
 def last_week_html(L: pd.DataFrame, now: pd.Timestamp) -> str:
@@ -686,8 +768,9 @@ def last_week_html(L: pd.DataFrame, now: pd.Timestamp) -> str:
     profit = float(w["profit"].sum())
     exp_won = float(w["chance"].sum())                       # a 57% bet counts as 0.57 of a win
     exp_profit = float((100 * w["edge"]).sum())              # each bet's expected profit when listed
-    held = w["last_value"].where(w["last_value"].notna(), w["edge"])
-    good = int((held > 0).sum())
+    rechecked = pd.to_datetime(w["last_checked"], utc=True) > pd.to_datetime(w["flagged_at"], utc=True)
+    n_chk = int(rechecked.sum())
+    good = int((w.loc[rechecked, "last_value"].astype(float) > 0).sum())
     tone = "pos" if profit >= 0 else "neg"
     w = w.assign(_ko=ko[w.index]).sort_values("_ko")
     e = html.escape
@@ -711,9 +794,8 @@ def last_week_html(L: pd.DataFrame, now: pd.Timestamp) -> str:
             f"<div class='stats lw lw2'><div class=stat><div class=v>{won} of {len(w)}</div><div class=l>won<span class=x>{exp_won:.1f} expected</span></div></div>"
             f"<div class=stat><div class='v {tone}'>{_usd(profit)}</div>"
             f"<div class=l>profit, $100 a bet<span class=x>{_usd(exp_profit)} expected</span></div></div></div>"
-            f"<p class=cnote style='margin:10px 0 0'><b>{'All ' + str(good) if good == len(w) and good > 1 else f'{good} of {len(w)}'}</b> "
-            f"still beat what\u2019s expected on the morning of the match.</p>"
-            f"<div class=lwrow><div class=dots aria-label='Each bet in kick-off order with its odds: green won, red lost'>{dots}</div>"
+            f"{_held_line(good, n_chk, len(w))}"
+            f"<div class=lwrow><div class=dots aria-label='Each bet in kickoff order with its odds: green won, red lost'>{dots}</div>"
             f"<button type=button class=lwbtn data-show=\"Show {noun} \u203a\" data-hide=\"Hide {noun}\" onclick=\"{btn}\">Show {noun} \u203a</button></div>"
             f"<div class=lwall hidden>{CHANCE_NOTE}{table}</div>"
             f"<p class=cnote style='margin:12px 0 0'><a href=\"{week_file(start.tz_localize(None))}\">Every week \u203a</a></p>"
@@ -734,7 +816,7 @@ def csv_export(L: pd.DataFrame, path: Path) -> None:
 
 def held_up_html(L: pd.DataFrame, now: pd.Timestamp) -> str:
     """Results page: of the bets whose match has started and that were checked again after being listed, how many were
-    still a better price than the consensus at the last check before kick-off."""
+    still a better price than the consensus at the last check before kickoff."""
     ko = pd.to_datetime(L["kickoff"], utc=True)
     lc = pd.to_datetime(L["last_checked"], utc=True)
     fl = pd.to_datetime(L["flagged_at"], utc=True)
@@ -746,18 +828,28 @@ def held_up_html(L: pd.DataFrame, now: pd.Timestamp) -> str:
     pct = lambda x: f"{100 * x:+.1f}%".replace("-", "\u2212")
     before, after = float(d["edge"].astype(float).mean()), float(d["last_value"].astype(float).mean())
     c0, c1 = float(d["chance"].astype(float).mean()), float(d["last_chance"].astype(float).mean())
-    moved = "toward" if after > before else "against"
+    dchg = d["last_chance"].astype(float) - d["chance"].astype(float)
+    n_tow, n_away = int((dchg > 0.0005).sum()), int((dchg < -0.0005).sum())
+    p = sign_p(n_tow, n_tow + n_away)
+    if p > 0.05:
+        verdict = (f"{n_tow} moved toward the pick and {n_away} moved away. That split could easily happen by chance, "
+                   f"so it\u2019s too early to tell whether the picks beat the market.")
+    else:
+        way = "toward" if n_tow > n_away else "away from"
+        verdict = (f"{n_tow} moved toward the pick and {n_away} moved away (the rest didn\u2019t move). A split this uneven would happen by chance "
+                   f"less than {max(1, round(100 * p))}% of the time, so the market really did move {way} the picks.")
     return (f"<section class=section style='padding-top:26px;padding-bottom:0'><div class=wrap><h2>Did the picks beat the market?</h2>"
             f"<p class=sub>A few dozen wins and losses are mostly luck. A better test is whether the other sites had moved toward "
             f"each pick by the morning of the match.</p>"
-            f"<div class='stats lw hu'><div class=stat><div class=v>{n_held} of {len(d)}</div>"
-            f"<div class=l>still a good bet on match morning</div></div>"
+            f"<div class='stats lw hu'><div class=stat><div class=v>{n_tow} of {n_tow + n_away}</div>"
+            f"<div class=l>moved toward the pick by match morning<span class=x>{n_held} of {len(d)} still a good bet</span></div></div>"
             f"<div class=stat><div class=v>{100 * c0:.0f}% <span class=arr>\u2192</span> {100 * c1:.0f}%</div>"
             f"<div class=l>average chance when listed, then on match morning</div></div>"
             f"<div class=stat><div class='v {'pos' if after > 0 else 'neg'}'>{pct(before)} <span class=arr>\u2192</span> {pct(after)}</div>"
             f"<div class=l>average expected return, when listed then on match morning</div></div></div>"
-            f"<p class=note>The market moved {moved} the picks. Odds are checked once a day, early in the morning, usually about "
-            f"{hours:.0f} hours before kick-off. Picks first listed on match morning have no second check, so they're left out.</p></div></section>")
+            f"<p class=note>{verdict} Odds are checked once a day, early in the morning, usually about "
+            f"{hours:.0f} hours before kickoff. Picks first listed on match morning have no second check, so they\u2019re left out "
+            f"({int(((ko < now) & ~(lc > fl)).sum())} so far).</p></div></section>")
 
 
 def _weeks(L: pd.DataFrame) -> pd.DataFrame:
@@ -853,7 +945,7 @@ def results_page(L: pd.DataFrame, stamp: str) -> str:
 <p class=eyebrow>Track record</p>
 <h1>How every pick has done.</h1>
 <p class=lede>Every bet this site has listed, and whether it won.</p>
-<p class=updated>Last updated {stamp}</p>
+{theme.updated(stamp)}
 </div></section>
 {body}
 {theme.footer()}

@@ -68,7 +68,7 @@ def promoted_html(ea: dict | None) -> str:
     P = lambda x: p(x, 0, False)
     return (f"<p>Newly promoted teams are priced fairly too. In their first ten games back up, the odds gave them "
             f"{an(P(ne['priced']))} {P(ne['priced'])} chance of winning, and they won {P(ne['happened'])} of the time. "
-            f"Backing them lost more ({dollars(ne['ret']['est'])} per $100) only because they're usually long shots.</p>")
+            f"Betting on them lost more ({dollars(ne['ret']['est'])} per $100) only because they're usually long shots.</p>")
 
 def sites_html(board: pd.DataFrame | None) -> tuple[str, str] | None:
     """Which site pays the most: match-result odds at each site, best first. Sites pricing under a quarter of the
@@ -93,8 +93,8 @@ def sites_html(board: pd.DataFrame | None) -> tuple[str, str] | None:
             f"still had the best price on only {100 * lead['best_share']:.0f}% of results, so it pays to check every bet.")
     body = (f"<p>This updates every morning from the US sites' match-result odds. \"Best odds\" is how "
             f"often a site paid the most on a result it offered (ties count for every site, so the column adds up to more than "
-            f"100%). The cut is the site's typical built-in margin; smaller is better.</p><div class=tw><table><tr><th>Site</th>"
-            f"<th class=num>Best odds</th><th class=num>Site's cut</th><th class=num>Matches priced</th></tr>{ranked}{rest}</table></div>"
+            f"100%). Margin is the site's typical built-in profit; smaller is better.</p><div class=tw><table><tr><th>Site</th>"
+            f"<th class=num>Best odds</th><th class=num>Site's margin</th><th class=num>Matches priced</th></tr>{ranked}{rest}</table></div>"
             f"{vs_html(b)}")
     return take, body
 
@@ -123,7 +123,7 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
     P = lambda x: p(x, 0, False)   # 0.237 -> '24%'
 
     c = R["calibration"]["pooled"]
-    items.append(("accurate", "The odds are accurate",
+    items.append(("accurate", "The odds are close to accurate, with one known bias",
                   f"Strong favorites that the odds gave {an(f['top_priced'])} {f['top_priced']} chance of winning actually won "
                   f"{f['top_happened']} of the time. Long shots given {an(f['low_priced'])} {f['low_priced']} chance won "
                   f"{f['low_happened']} of the time. So the odds are close to the truth.",
@@ -136,7 +136,7 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
     items.append(("longshots", "Long shots are the worst bet",
                   f"Betting $100 on every heavy favorite ({fav_band}) lost {dollars(avg[0]['return'])} on average. "
                   f"Betting $100 on every long shot ({long_band}) lost {dollars(avg[-1]['return'])}.",
-                  (f"<p>At the best price across bookmakers, heavy favorites returned {dollars(best[0]['return'], True)} per $100 "
+                  (f"<p>At the best price across sportsbooks, heavy favorites returned {dollars(best[0]['return'], True)} per $100 "
                    f"and long shots {dollars(best[-1]['return'], True)}.</p>" if best else ""),
                   viz.longshot(avg)))
 
@@ -147,15 +147,17 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
         mv = {m["direction"]: m for m in cl["moves"] if abs(m["threshold"] - top) < 1e-9}
         moves = mv
         every = cl.get("bet_all_open")
-        items.append(("line-moves", "When odds change before kick-off, they're usually right to do so",
+        items.append(("line-moves", "When odds change before kickoff, they're usually right to do so",
                       f"Odds move as news comes in. The bigger the move, the more it mattered: when a team's chance rose by "
                       f"{100 * top:.0f} or more percentage points before the match (say, from 40% to {40 + 100 * top:.0f}%), "
                       f"an early $100 bet on it made {dollars(mv['shortened']['return'], True)}. When its chance fell by "
                       f"{100 * top:.0f} or more, the same bet lost {dollars(mv['drifted']['return'])}."
                       + (f" Betting every result at the first odds lost {dollars(every['return'])}." if every else "")
-                      + " That's why every pick on this site is checked again at kick-off.",
-                      f"<p>Late news, like injuries and team sheets, moves the odds in the right direction. "
-                      f"The odds at kick-off were also more accurate than the first odds offered "
+                      + " You can't know in advance which way the odds will move, so this isn't a strategy; it shows the "
+                      "later odds are better informed. That's why every pick on this site is checked again on the morning of the "
+                      "match (the closest check the daily update allows).",
+                      f"<p>Late news, like injuries and lineups, moves the odds in the right direction. "
+                      f"The odds at kickoff were also more accurate than the first odds offered "
                       f"(error score {f['ll_close']} against {f['ll_open']}; lower is better). "
                       f"Based on {f['cl_matches']} matches, {f['cl_years']}.</p>",
                       viz.line_moves(cl["moves"], every)))
@@ -163,16 +165,20 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
     cs = R.get("consensus")
     if cs and cs.get("rules"):
         r2 = next((x for x in cs["rules"] if abs(x["threshold"] - 0.02) < 1e-9), cs["rules"][0])
-        items.append(("flagged", "This site's flagged bets usually hold up at kick-off",
-                      f"A flagged bet is one where a site pays more than the bet's chance of winning deserves. Of bets flagged "
-                      f"with a gap of {100 * r2['threshold']:.0f}% or more, {100 * r2['beat_close']:.0f}% were still good bets at "
-                      f"kick-off, when the odds are at their most accurate, worth {100 * r2['edge_vs_close']:.1f}% per bet on average. "
-                      "The bigger the gap, the more often it held up.",
-                      f"<p>Gap of {100 * r2['threshold']:.0f}%+: worth {100 * r2['edge_vs_close']:.1f}% per bet at kick-off, "
-                      f"95% range {100 * r2['lo']:.1f}% to {100 * r2['hi']:.1f}%. Tested on {len(cs['books'])} European bookmakers, "
+        r0 = next((x for x in cs["rules"] if abs(x["threshold"]) < 1e-9), cs["rules"][0])
+        ret = lambda r: (f"{dollars(r['return'], True)} per $100 (95% range {dollars(r['ret_lo'], True)} to {dollars(r['ret_hi'], True)}, "
+                         f"{r['bets']:,} bets)")
+        items.append(("flagged", "Flagged bets mostly beat the later odds, but not the scoreboard",
+                      f"A flagged bet is one where a site pays more than the bet's chance of winning deserves. With this site's rule "
+                      f"(any gap at all), {100 * r0['beat_close']:.0f}% of flagged bets were still better than the odds at kickoff, "
+                      f"rising to {100 * r2['beat_close']:.0f}% for gaps of {100 * r2['threshold']:.0f}% or more. So the later odds "
+                      f"usually moved toward the flagged price. Actual wins and losses didn't follow: at any gap the bets returned "
+                      f"{ret(r0)}, and at {100 * r2['threshold']:.0f}%+ {ret(r2)}. That could be luck, but it's worth watching.",
+                      f"<p>Gap of {100 * r2['threshold']:.0f}%+: worth {100 * r2['edge_vs_close']:.1f}% per bet at kickoff, "
+                      f"95% range {100 * r2['lo']:.1f}% to {100 * r2['hi']:.1f}%. Tested on {len(cs['books'])} European sportsbooks, "
                       f"{cs['seasons'][0][:4]} to {cs['seasons'][-1][:4]} ({cs['matches']:,} matches), because old odds from "
                       "American sites aren't available for free. Actual wins and losses over a few hundred bets swing too much "
-                      "to prove anything, so the kick-off odds are the fairer test.</p>",
+                      "to prove anything, so the kickoff odds are the fairer test.</p>",
                       viz.flagged(cs["rules"])))
 
     lv = R.get("live")
@@ -188,12 +194,14 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
             n_ok = sum(r["ratio"] > 1 for r in rb)
             checks = ((f"<p>In the second half, the team that was behind was expected to score {p(allr['expected_share'], 1, False)} "
                        f"of the goals and scored {p(allr['actual_share'], 1, False)}. " if allr else "<p>")
-                      + f"This held in {n_ok} of {len(rb)} checks.</p>" + viz.score_checks(rb))
-        items.append(("half-time", "After half-time, the team that's behind scores more than expected",
-                      f"Teams losing by 2+ at half-time scored {P(se[-2]['ratio'] - 1)} more in the second half than the odds "
+                      + f"The pattern shows up in {n_ok} of the {len(rb)} groups checked. The groups overlap, so this is one "
+                        f"finding, not {len(rb)}. The \u201codds\u201d here are a simple model built from the pre-match odds; live "
+                        f"in-game odds already allow for this, so it isn't a betting edge.</p>" + viz.score_checks(rb))
+        items.append(("halftime", "After halftime, the team that's behind scores more than expected",
+                      f"Teams losing by 2+ at halftime scored {P(se[-2]['ratio'] - 1)} more in the second half than the odds "
                       f"predicted. Teams winning by 2+ scored {P(1 - se[2]['ratio'])} fewer.",
-                      f"<p>Slight favorites leading 1–0 at half-time were given {an(P(lead['model_win']))} {P(lead['model_win'])} chance to win and won {P(lead['actual_win'])} "
-                      f"of the time ({lead['matches']:,} matches). Games level at half-time were given {an(P(lvl['model_draw']))} {P(lvl['model_draw'])} chance of a draw "
+                      f"<p>Slight favorites leading 1–0 at halftime were given {an(P(lead['model_win']))} {P(lead['model_win'])} chance to win and won {P(lead['actual_win'])} "
+                      f"of the time ({lead['matches']:,} matches). Games level at halftime were given {an(P(lvl['model_draw']))} {P(lvl['model_draw'])} chance of a draw "
                       f"and ended level {P(lvl['actual_draw'])} of the time.</p>"
                       + checks,
                       viz.score_effects(lv["score_effects"])))
@@ -215,8 +223,10 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
                       f"Playing at home is a real edge: in the five seasons before COVID, home teams won {P(b['happened'])} of "
                       f"matches and scored {b['goal_diff']:+.2f} goals a game more than their opponents. When stadiums were empty "
                       f"(June 2020 to May 2021), that edge roughly halved: home teams won {P(em['happened'])} and the goal margin "
-                      f"fell to {em['goal_diff']:+.2f}. The odds were slow to notice, so for the first months home teams were overrated.",
-                      f"<p>The gap was widest in autumn 2020 and had closed by January 2021. Since fans returned, home teams have won "
+                      f"fell to {em['goal_diff']:+.2f}. The odds may have been a little slow: in fall 2020 home teams won a few points less than priced, but over "
+                      f"the whole empty-stadium season the gap ({abs(100 * (em['happened'] - em['priced'])):.0f} point"
+                      f"{'' if round(abs(100 * (em['happened'] - em['priced']))) == 1 else 's'}) is within normal luck.",
+                      f"<p>The gap was widest in fall 2020 and had closed by January 2021. Since fans returned, home teams have won "
                       f"{P(af['happened'])} of matches, with the odds expecting {P(af['priced'])}. Based on {b['matches']:,} matches "
                       f"before, {em['matches']:,} in empty stadiums and {af['matches']:,} after.</p>", pic))
     dr = S.get("draws")
@@ -254,7 +264,7 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
                       f"{dollars(pp['others']['est'])} for other teams. But big clubs are usually favorites (a "
                       f"{P(pp['pop_chance'])} chance on average), and favorites lose less (Finding 2). Compare other teams at the "
                       f"same odds and they lost {dollars(pp['others_matched'])} too. So big clubs are priced just like everyone else.",
-                      f"<p>Betting against the big clubs was the worst of all: backing their opponents lost "
+                      f"<p>Betting against the big clubs was the worst of all: betting on their opponents lost "
                       f"{dollars(pp['against']['est'])} per $100, mostly because those opponents are usually long shots. "
                       "Big clubs here: " + ", ".join(pp["teams"]) + ".</p>" + promoted_html(S.get("early")), pic))
 
@@ -294,8 +304,8 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
         items.append(("stakes", "Teams with nothing to play for aren't overpriced",
                       f"Late in the season, some teams can't reach Europe or promotion and can't be relegated. Against a team that "
                       f"still had something to play for, the team with something at stake was given {an(P(mv['priced']))} "
-                      f"{P(mv['priced'])} chance and won {P(mv['happened'])} of the time. That gap could easily be luck, so the odds "
-                      f"already account for motivation.",
+                      f"{P(mv['priced'])} chance and won {P(mv['happened'])} of the time. That gap is small enough to be luck, so "
+                      f"there's no sign the odds miss motivation, though a small effect can't be ruled out.",
                       f"<p>Based on the last eight games of every finished season ({sk['matches']:,} matches). Nothing to play for "
                       f"means already safe from relegation and unable to reach the top seven (top six in the Championship, "
                       f"top five in Ligue 1), worked out from the league table before each match.</p>", pic))
@@ -304,7 +314,7 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
     if st:
         items.append(("sites", "Which site pays the most today", st[0], st[1]))
 
-    order = ["accurate", "longshots", "totals", "line-moves", "flagged", "half-time", "crowds", "draws", "popular", "stakes",
+    order = ["accurate", "longshots", "totals", "line-moves", "flagged", "halftime", "crowds", "draws", "popular", "stakes",
              "sites"]
     items.sort(key=lambda it: order.index(it[0]) if it[0] in order else len(order))
     toc, body = [], []
@@ -324,14 +334,15 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
         short.append(f"<b>The same holds for total goals.</b> The unlikely side of over/under 2.5 lost "
                      f"{dollars(to['bands'][0]['ret']['est'])} per $100; the likely side {dollars(to['bands'][-1]['ret']['est'])}.{see('totals')}")
     if "line-moves" in num:
-        short.append(f"<b>When odds move before kick-off, they're usually right.</b> An early bet on a team whose chance then rose "
+        short.append(f"<b>When odds move before kickoff, they're usually right.</b> An early bet on a team whose chance then rose "
                      f"{100 * top:.0f}+ points made {dollars(moves['shortened']['return'], True)} per $100.{see('line-moves')}")
     if "flagged" in num:
-        short.append(f"<b>This site's method holds up.</b> {100 * r2['beat_close']:.0f}% of prices flagged as {100 * r2['threshold']:.0f}%+ "
-                     f"better than the consensus were still better at kick-off.{see('flagged')}")
-    if "half-time" in num:
-        short.append(f"<b>Teams behind at half-time score more than the odds expect:</b> {P(se[-2]['ratio'] - 1)} more for teams "
-                     f"losing by 2 or more.{see('half-time')}")
+        short.append(f"<b>This site's rule mostly holds up against later odds, not yet in results.</b> {100 * r0['beat_close']:.0f}% of "
+                     f"prices that beat the consensus were still better at kickoff ({100 * r2['beat_close']:.0f}% for gaps of "
+                     f"{100 * r2['threshold']:.0f}%+), but actual results were {dollars(r0['return'], True)} per $100.{see('flagged')}")
+    if "halftime" in num:
+        short.append(f"<b>Teams behind at halftime score more than the odds expect:</b> {P(se[-2]['ratio'] - 1)} more for teams "
+                     f"losing by 2 or more.{see('halftime')}")
     short_html = (f"<div class=short><h3>In short</h3><ul>{''.join(f'<li>{x}</li>' for x in short)}</ul></div>"
                   if short else "")
 
@@ -355,11 +366,11 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
 <section class=band><div class=wrap>
 <h2>How it's built.</h2>
 <ul class=plain>
-<li><b>Data.</b> Results and odds from every bookmaker recorded for each match, from <a href="https://www.football-data.co.uk">football-data.co.uk</a>.</li>
+<li><b>Data.</b> Results and odds from every sportsbook recorded for each match, from <a href="https://www.football-data.co.uk">football-data.co.uk</a>.</li>
 <li><b>Removing the cut.</b> Three methods compared: proportional, power and Shin's 1993 model.</li>
 <li><b>Uncertainty.</b> 95% ranges from resampling whole matches (the bootstrap).</li>
 <li><b>Tests.</b> Automated checks on every calculation.</li>
-<li><b>Odds.</b> Snapshots from European bookmakers collected by football-data.co.uk.</li>
+<li><b>Odds.</b> Snapshots from European sportsbooks collected by football-data.co.uk.</li>
 </ul>
 </div></section>
 {theme.footer()}

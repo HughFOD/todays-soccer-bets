@@ -103,7 +103,7 @@ function vbar(svg,s,W,tp){
 
 function line(svg,s,W,tp){
   const mob=W<520,H=mob?270:320,top=24,bot=30,n=s.x.length,f=s.fmt;
-  const all=[].concat(...s.series.map(q=>q.values)).filter(v=>v!=null);
+  const all=[].concat(...s.series.map(q=>q.values),...(s.band?[s.band.lo,s.band.hi]:[])).filter(v=>v!=null);
   let lo=Math.min(...all),hi=Math.max(...all);if(s.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}
   if(s.from0)lo=0;
   if(s.zero&&hi>0&&hi<(hi-lo)*0.04)hi=0;
@@ -118,6 +118,9 @@ function line(svg,s,W,tp){
   ax.t.forEach(t=>{const Y=sy(t);el('line',{x1:x0,x2:x1,y1:Y,y2:Y,style:'stroke:var(--grid)'},svg);
     txt(svg,x0-8,Y+4,F(t,tf(f)),{'text-anchor':'end','font-size':AX-1,style:'fill:var(--axis)'})});
   if(s.zero&&ax.lo<0){const Z=sy(0);el('line',{x1:x0,x2:x1,y1:Z,y2:Z,style:'stroke:var(--ink)','stroke-width':1.2},svg)}
+  if(s.band){let d='';s.band.hi.forEach((v,i)=>{d+=(i?'L':'M')+sx(i).toFixed(1)+','+sy(v).toFixed(1)});
+    for(let i=n-1;i>=0;i--)d+='L'+sx(i).toFixed(1)+','+sy(s.band.lo[i]).toFixed(1);
+    el('path',{d:d+'Z',style:'fill:'+col(s.band.color||'b')+';opacity:.13;stroke:none'},svg)}
   const cand=s.ticks.map((t,i)=>[i,t]).filter(p=>p[1]);const gap=Math.max(...cand.map(p=>tw(p[1],AX-1)))+22;
   const every=Math.max(1,Math.ceil(gap/((x1-x0)/Math.max(cand.length,1))));
   cand.forEach(([i,t],k)=>{if(k%every)return;txt(svg,sx(i),H-bot+20,t,{'text-anchor':'middle','font-size':AX-1,style:'fill:var(--axis)'})});
@@ -241,7 +244,7 @@ def longshot(avg: list) -> str:
     vals = [_usd(r) for r in t["return"]]
     notes = [f"{int(n):,} bets" for n in t["bets"]] if "bets" in t else None
     return chart("longshot", "The longer the odds, the more you lose",
-                 "Average result of a $100 bet on every result in each odds range, at a typical bookmaker's price",
+                 "Average result of a $100 bet on every result in each odds range, at a typical sportsbook's price",
                  {"type": "hbar", "labels": labels, "values": vals, "fmt": "usd", "unit": "per $100 bet", "notes": notes},
                  _table(["Odds", "Won or lost per $100"], [[l, _sd(v)] for l, v in zip(labels, vals)]))
 
@@ -251,7 +254,7 @@ def margins(mg: list) -> str:
     y = [round(100 * v, 2) for v in t["avg_margin"]]
     seasons = [f"{s[:4]}/{s[-2:]}" for s in t["season"]]
     return chart("margins", f"Bookmakers' cut has fallen from {y[0]:.0f}% to {y[-1]:.0f}%",
-                 "The bookmaker's built-in cut on an average match, by season",
+                 "The sportsbook's built-in margin on an average match, by season",
                  {"type": "line", "x": seasons, "ticks": [s[:4] for s in t["season"]], "fmt": "pct1",
                   "series": [{"values": y, "color": "a", "mark": [0, len(y) - 1]}]},
                  _table(["Season", "Cut"], [[s, f"{v:.1f}%"] for s, v in zip(seasons, y)]))
@@ -272,7 +275,7 @@ def longshot_by_season(table: list) -> str:
 
 
 def line_moves(moves: list, every: dict | None = None) -> str:
-    """Result of an early $100 bet, by how far the chance moved before kick-off: biggest rise at the top, biggest fall at the bottom."""
+    """Result of an early $100 bet, by how far the chance moved before kickoff: biggest rise at the top, biggest fall at the bottom."""
     t = pd.DataFrame(moves)
     ths = sorted(t["threshold"].unique())
     pick = lambda d, th: t[(t["direction"] == d) & ((t["threshold"] - th).abs() < 1e-9)].iloc[0]
@@ -283,27 +286,29 @@ def line_moves(moves: list, every: dict | None = None) -> str:
     labels = [r[0] for r in rows]
     vals = [_usd(r[1]["return"]) for r in rows]
     notes = [f"{int(r[1]['bets']):,} bets" for r in rows]
-    return chart("line-moves", "Early bets, by how much the chance moved before kick-off",
+    return chart("line-moves", "Early bets, by how much the chance moved before kickoff",
                  "Result of a $100 bet at the first odds. Moves are in percentage points; "
                  "a 5+ point move also counts in the 1+, 2+ and 3+ rows.",
                  {"type": "hbar", "labels": labels, "values": vals, "colors": [r[2] for r in rows], "fmt": "usd",
                   "unit": "per $100 bet", "notes": notes},
-                 _table(["Chance before kick-off", "Won or lost per $100", "Bets"],
+                 _table(["Chance before kickoff", "Won or lost per $100", "Bets"],
                         [[l, _sd(v), n.split()[0]] for l, v, n in zip(labels, vals, notes)]))
 
 
 def flagged(rules: list) -> str:
-    """How often a flagged bet was still a good bet at kick-off, by how much it beat the expected price when flagged."""
+    """How often a flagged bet was still a good bet at kickoff, by how much it beat the expected price when flagged."""
     labels = [f"Beat it by {100 * r['threshold']:.0f}%+" for r in rules]
     vals = [round(100 * r["beat_close"], 1) for r in rules]
     notes = [f"{r['bets']:,} bets" for r in rules]
     return chart("flagged", "The bigger the gap, the more often it holds up",
-                 "How often a flagged bet was still a good bet at kick-off, grouped by how much it beat the expected price "
-                 "when first flagged. Anything above 50% is better than a coin flip.",
+                 "How often a flagged bet was still a good bet at kickoff, grouped by how much it beat the expected price "
+                 "when first flagged. A price that never moved would stay good, so 50% isn't the no-skill line; the fairer "
+                 "measure is the average worth at kickoff, shown under \u201cShow the numbers\u201d.",
                  {"type": "hbar", "labels": labels, "values": vals, "fmt": "pct", "unit": "still a good bet", "notes": notes},
-                 _table(["When flagged", "Bets", "Looked like", "Worth at kick-off", "Still a good bet"],
+                 _table(["When flagged", "Bets", "Looked like", "Worth at kickoff", "Still a good bet", "Actual result"],
                         [[l, f"{r['bets']:,}", f"{100 * r['expected']:+.1f}%", f"{100 * r['edge_vs_close']:+.1f}%",
-                          f"{100 * r['beat_close']:.0f}%"] for l, r in zip(labels, rules)]))
+                          f"{100 * r['beat_close']:.0f}%", f"{100 * r['return']:+.1f}%" if "return" in r else ""]
+                         for l, r in zip(labels, rules)]))
 
 
 def value_bets(curve: pd.DataFrame) -> str:
@@ -326,11 +331,11 @@ def score_effects(se: list) -> str:
     names = {-2: "down 2+", -1: "down 1", 0: "level", 1: "up 1", 2: "up 2+"}
     labels = [names.get(int(m), str(m)).replace(" ", "\n", 1) for m in t["margin"]]
     vals = [round(100 * (r - 1), 1) for r in t["ratio"]]
-    return chart("half-time", "In the second half, teams that are behind score more than expected",
-                 "Second-half goals compared with what the pre-match odds predicted, by the team's score at half-time",
+    return chart("halftime", "In the second half, teams that are behind score more than expected",
+                 "Second-half goals compared with what the pre-match odds predicted, by the team's score at halftime",
                  {"type": "vbar", "labels": labels, "values": vals, "colors": ["b" if v > 0 else "a" for v in vals],
                   "fmt": "pctS", "unit": "goals vs expected"},
-                 _table(["At half-time", "Goals vs expected"],
+                 _table(["At halftime", "Goals vs expected"],
                         [[l.replace("\n", " "), f"{v:+.0f}%"] for l, v in zip(labels, vals)]))
 
 

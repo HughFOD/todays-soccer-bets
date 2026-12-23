@@ -44,8 +44,11 @@ def build() -> str:
 <div class=card><h3>Collect the odds.</h3><p>Every site's odds for every bet, through The Odds API. Prediction-market prices are
 converted to what you get after their trading fee (Kalshi 0.07 &times; p &times; (1&minus;p) per $1 contract,
 Polymarket 0.05 &times; p &times; (1&minus;p)).</p></div>
-<div class=card><h3>Work out what's expected.</h3><p>Each site's odds become chances with its cut removed, then are averaged
-with equal weight. That gives every outcome's expected chance.</p></div>
+<div class=card><h3>Work out what's expected.</h3><p>Each site's odds become chances with its margin removed (Kalshi and
+Polymarket before their fee), then the chances from every site that prices the bet (at least two) are averaged. Kalshi and
+Polymarket count three times as much as a sportsbook, because when they disagree, the sportsbooks usually move toward them by
+kickoff. A site whose chance is
+far from all the others' (15 points or more) is left out as a likely mistake. That gives every outcome's expected chance.</p></div>
 <div class=card><h3>Find the bets that beat it.</h3><p>A bet is listed when a site's odds pay more than its expected chance
 deserves. Gaps over 25% are left out as likely stale or mistyped prices. Heavy favorites (shorter than &minus;600) are only listed
 if they're expected to return at least $3 per $100: they pay so little that a small error in the expected chance can wipe out their edge.</p></div>
@@ -69,8 +72,9 @@ method used club matches, so national team picks haven't been tested the same wa
 <h2>Keeping score.</h2>
 <ul class=facts>
 <li>Every bet listed on the homepage is saved at the price first shown.</li>
-<li>On the morning of the match it's checked again against the latest odds. Still beating what’s expected then is the fairest test,
-because by then the odds have taken in more news.</li>
+<li>On the morning of the match it's checked again against the latest odds. Still beating what’s expected then is the fairest test
+this site can run, because by then the odds have taken in more news. (The check is usually about 11 hours before kickoff, so the
+final team news isn’t in yet.)</li>
 <li>After the match it's settled from the final score, assuming $100 on each bet. Corners and cards in the six leagues are
 settled from each game's statistics. Player bets aren't counted, because there's no free record of who scored or shot.</li>
 <li>Every result is on the <a href="results.html">Results</a> page, where you can filter by won, lost, league or site.</li>

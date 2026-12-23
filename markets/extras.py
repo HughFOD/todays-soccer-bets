@@ -9,8 +9,8 @@ Spending cap: each morning they may use an even share of the credits left before
 back a reserve and the cost of the daily odds for every remaining day. Biggest competitions go first.
 
 Pricing works like match results wherever a site quotes every outcome of a bet (over and under, yes and
-no, all three results): that site's odds become chances with its cut removed, the chances of every site
-are pooled with equal weight into the expected chance, and each site's expected return is expected
+no, all three results): that site's odds become chances with its margin removed, the chances of every site
+are pooled (prediction markets count three times, see usbooks.consensus) into the expected chance, and each site's expected return is expected
 chance x decimal odds - 1. Bets where sites quote only one side (anytime goalscorer, correct score) have
 no expected chance; for those the page shows the best odds and every site's price.
 """
@@ -25,7 +25,7 @@ import pandas as pd
 
 from .consensus import _probs
 from .fairprice import pool
-from .usbooks import after_fees, same_site
+from .usbooks import after_fees, consensus, get, same_site
 
 REGIONS = "us,us_ex"
 WINDOW_HOURS = 24        # fetch matches kicking off within this many hours of the run
@@ -56,7 +56,9 @@ def budget(remaining: float, base_per_day: float, today=None) -> float:
     before renewal, spread evenly over those days."""
     today = today if today is not None else pd.Timestamp.now(tz="America/New_York").tz_localize(None)
     days = days_to_renewal(today)
-    spare = remaining - RESERVE - base_per_day * (days - 1)
+    # Odds for every day left, plus one more day: the exact renewal time isn't known (it has come a day late),
+    # so the last day never spends the next morning's odds.
+    spare = remaining - RESERVE - base_per_day * days
     return max(0.0, spare / days)
 
 
@@ -72,7 +74,7 @@ MARKETS = {
     "draw_no_bet": ("Result", "all", "draw no bet"),
     "h2h_h1": ("Result", "all", "1st half"),
     "double_chance": ("Result", "one", "double chance"),
-    "halftime_fulltime": ("Result", "all", "half time / full time"),
+    "halftime_fulltime": ("Result", "all", "halftime / full time"),
     "alternate_spreads": ("Result", "hcap", "goals"),
     "correct_score": ("Result", "one", "correct score"),
     "alternate_totals_corners": ("Corners", "ou", "corners"),
@@ -81,19 +83,19 @@ MARKETS = {
     "corners_1x2": ("Corners", "all", "most corners"),
     "alternate_totals_cards": ("Cards", "ou", "cards"),
     "alternate_spreads_cards": ("Cards", "hcap", "cards"),
-    "player_goal_scorer_anytime": ("Goalscorers", "one", "to score"),
-    "player_first_goal_scorer": ("Goalscorers", "one", "to score first"),
-    "player_last_goal_scorer": ("Goalscorers", "one", "to score last"),
+    "player_goal_scorer_anytime": ("Goal scorers", "one", "to score"),
+    "player_first_goal_scorer": ("Goal scorers", "one", "to score first"),
+    "player_last_goal_scorer": ("Goal scorers", "one", "to score last"),
     "player_shots_on_target": ("Player shots", "ou", "shots on target"),
     "player_shots_on_target_alternate": ("Player shots", "ou", "shots on target"),
     "player_shots": ("Player shots", "ou", "shots"),
     "player_shots_alternate": ("Player shots", "ou", "shots"),
     "player_assists": ("Player assists", "ou", "assists"),
     "player_assists_alternate": ("Player assists", "ou", "assists"),
-    "player_to_receive_card": ("Player cards", "one", "to be booked"),
-    "player_to_receive_red_card": ("Player cards", "one", "to be sent off"),
+    "player_to_receive_card": ("Player cards", "one", "to get a yellow card"),
+    "player_to_receive_red_card": ("Player cards", "one", "to get a red card"),
 }
-GROUPS = ["Result", "Goals", "Corners", "Cards", "Goalscorers", "Player shots", "Player assists", "Player cards"]
+GROUPS = ["Result", "Goals", "Corners", "Cards", "Goal scorers", "Player shots", "Player assists", "Player cards"]
 
 
 def due(raw: dict, now: pd.Timestamp | None = None, hours: int = WINDOW_HOURS) -> list[tuple[str, str]]:
@@ -135,9 +137,9 @@ def download(key: str, raw: dict, remaining, base_per_day: float = 60) -> tuple[
         url = (f"https://api.the-odds-api.com/v4/sports/{sport}/events/{eid}/odds?regions={REGIONS}"
                f"&markets={markets}&oddsFormat=decimal&apiKey={key}")
         try:
-            with urllib.request.urlopen(url, timeout=30) as r:
-                out[eid] = same_site(json.loads(r.read()))
-                now_left = r.headers.get("x-requests-remaining", remaining)
+            body, hd = get(url)
+            out[eid] = same_site(json.loads(body))
+            now_left = hd.get("x-requests-remaining", remaining)
         except Exception as e:
             print(f"  skipped extra markets for {eid}: {e}")
             continue
@@ -161,13 +163,20 @@ def _label(market: str, name: str, desc: str | None, point, home: str, away: str
     if kind == "yn":
         return f"{unit}: {name}"
     if kind == "hcap":
-        return f"{name} {float(point):+g} {unit}" if point is not None else f"{name} {unit}"
+        if point is None:
+            return f"{name} {unit}"
+        u = unit[:-1] if unit.endswith("s") and abs(float(point)) == 1 else unit
+        return f"{name} {float(point):+g} {u}".replace("-", "\u2212")
     if kind == "one" and market.startswith("player_"):
         return f"{desc or name} {unit}"
     if market == "correct_score":
-        return f"Correct score {name}"
+        parts = [x.rsplit(":", 1) for x in str(name).split("|")]
+        if len(parts) == 2 and all(len(x) == 2 for x in parts):      # "Arsenal:0|Manchester United:1"
+            (t1, g1), (t2, g2) = parts
+            return f"Correct score: {t1} {g1}\u2013{g2} {t2}"
+        return f"Correct score: {name}"
     if market == "corners_1x2":
-        return f"Most corners: {name}"
+        return "Corners tied" if name == "Draw" else f"Most corners: {name}"
     return f"{name} ({unit})"
 
 
@@ -221,11 +230,9 @@ def price(t: pd.DataFrame, min_sites: int = 2) -> pd.DataFrame:
         W = W.dropna()
         if len(W) < min_sites:
             continue
-        P = _probs(W.to_numpy(float))
-        ok = np.isfinite(P).all(1)
-        if ok.sum() < min_sites:
+        C, ok = consensus(W.index, W.to_numpy(float), min_sites)
+        if C is None:
             continue
-        C = pool(np.log(P[ok])[:, None, :], np.ones(ok.sum()) / ok.sum(), 1.0)[0]
         chance = dict(zip(outs, C))
         idx = g.index[g["site"].isin(W.index[ok])]
         t.loc[idx, "chance"] = t.loc[idx, "outcome"].map(chance)

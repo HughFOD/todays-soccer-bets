@@ -49,7 +49,7 @@ html:not(.js) .finder,html:not(.js) .filters,html:not(.js) .hint{display:none}
 """
 
 
-# Order of matches within each day: these competitions first, in this order, then the rest by kick-off time.
+# Order of matches within each day: these competitions first, in this order, then the rest by kickoff time.
 LEAGUE_ORDER = {name: i for i, name in enumerate(
     ["Champions League", "Premier League", "La Liga", "Ligue 1", "Bundesliga", "Serie A"])}
 
@@ -70,12 +70,15 @@ def _row(kind: str, bet: str, odds: float, sites: list[str], edge: float, every:
     e = html.escape
     good = bool(np.isfinite(edge) and edge > 0)
     cls = "pos" if good else "neg"
-    allr = "".join(f"<b>{e(SITES[s][0])}</b><span class=n>{_odds(o)}</span>"
-                   f"<span class='n {'pos' if np.isfinite(g) and g > 0 else 'neg'}'>{_usd(g)}</span>" for s, o, g in every)
-    return (f"<tr class=bet data-kind=\"{e(kind)}\" data-pos={int(good)} data-t=\"{e(bet.lower())}\" tabindex=0 aria-expanded=false><td>{e(bet)}</td>"
+    # every site's price, packed small (site number|American odds|expected cents per $100); the page draws the
+    # table only when the bet is opened, which keeps the page a fraction of the size
+    idx = {k: i for i, k in enumerate(SITES)}
+    allr = ";".join(f"{idx[s]}|{american(o)}|{round(10000 * g) if np.isfinite(g) else 'x'}" for s, o, g in every)
+    return (f"<tr class=bet data-kind=\"{e(kind)}\" data-pos={int(good)} data-t=\"{e(bet.lower())}\" data-a=\"{allr}\" "
+            f"tabindex=0 role=button aria-expanded=false><td>{e(bet)}</td>"
             f"<td class=n><span class=odds>{_odds(odds)}</span><span class=site>{e(' / '.join(sites))}</span></td>"
             f"<td class='n {cls}'>{_usd(edge)}</td></tr>"
-            f"<tr class=all hidden><td colspan=3><div class=allsites>{allr}</div></td></tr>")
+            f"<tr class=all hidden><td colspan=3></td></tr>")
 
 
 def matches_by_day(M: pd.DataFrame, quotes: pd.DataFrame, totals: pd.DataFrame | None,
@@ -140,8 +143,9 @@ def build(M: pd.DataFrame, quotes: pd.DataFrame, totals: pd.DataFrame | None, st
     e = html.escape
     days = matches_by_day(M, quotes, totals, extras=extras, ranked=not search)
     cols = '<colgroup><col><col style="width:30%"><col style="width:26%"></colgroup>'
-    tabs = "".join(f'<button class=daytab data-day="{i}"{" aria-selected=true" if i == 0 else ""}>{e(lab)}'
-                   f'<span>{len(ms)}</span></button>' for i, (lab, ms) in enumerate(days))
+    tabs = "".join(f'<button class=daytab role=tab aria-label="{e(lab)}, {len(ms)} match{"" if len(ms) == 1 else "es"}" data-day="{i}"'
+                   f'{" aria-selected=true" if i == 0 else ""}>{e(lab)}<span aria-hidden=true>{len(ms)}</span></button>'
+                   for i, (lab, ms) in enumerate(days))
     panes = []
     for i, (lab, ms) in enumerate(days):
         cards = []
@@ -179,7 +183,13 @@ def build(M: pd.DataFrame, quotes: pd.DataFrame, totals: pd.DataFrame | None, st
               '<p class="empty none" hidden>Nothing matches. Try another name or filter.</p>')
     bar = finder.split('<p class="empty prompt">')[0]     # the Prices page: same search and filters, no prompt
     hint = '<p class=hint>Tap any bet to compare every site\'s odds.</p>'
-    rows_js = """document.addEventListener('click',function(ev){var r=ev.target.closest('tr.bet');if(!r)return;var o=r.classList.toggle('open');
+    names = ",".join("'" + v[0] + "'" for v in SITES.values())
+    rows_js = """var SN=[""" + names + """];
+function fill(r){var td=r.nextElementSibling.firstChild;if(td.firstChild)return;var d=document.createElement('div');d.className='allsites';
+ r.dataset.a.split(';').forEach(function(x){var p=x.split('|'),c=p[2]==='x'?null:+p[2],b=document.createElement('b'),o=document.createElement('span'),g=document.createElement('span');
+  b.textContent=SN[+p[0]];o.className='n';o.textContent=p[1].replace('-','\u2212');g.className='n '+(c>0?'pos':'neg');
+  g.textContent=c===null?'\u2014':(c<0?'\u2212$':'+$')+(Math.abs(c)/100).toFixed(2);d.append(b,o,g)});td.appendChild(d)}
+document.addEventListener('click',function(ev){var r=ev.target.closest('tr.bet');if(!r)return;fill(r);var o=r.classList.toggle('open');
  r.setAttribute('aria-expanded',o);r.nextElementSibling.hidden=!o});
 document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('tr.bet')){ev.preventDefault();ev.target.click()}});
 document.documentElement.classList.add('js');"""
@@ -203,7 +213,8 @@ function show(){var term=q.value.trim().toLowerCase(),act=!!(term||lg.value||kin
    c.hidden=!rows;if(rows)n++});
   p.hidden=!n;total+=n});
  prompt.hidden=act;none.hidden=!act||total>0}
-[q,lg,kind,pos].forEach(function(el){el.addEventListener('input',show);el.addEventListener('change',show)});
+var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(show,150)});
+[lg,kind,pos].forEach(function(el){el.addEventListener('change',show)});
 """ + rows_js + "show();})();</script>"
     prices_js = """<script>(function(){
 var q=document.getElementById('q'),lg=document.getElementById('lg'),kind=document.getElementById('kind'),pos=document.getElementById('pos');
@@ -220,11 +231,12 @@ function show(){var term=q.value.trim().toLowerCase(),act=!!(term||lg.value||kin
    c.hidden=!rows;if(rows)n++});
   var nm=p.querySelector('.nomatch');if(nm)nm.style.display=act&&!n?'block':'none';
   var t=document.querySelector('.daytab[data-day="'+p.dataset.day+'"]'),sp=t&&t.querySelector('span');
-  if(sp){if(!sp.dataset.all)sp.dataset.all=sp.textContent;sp.textContent=act?n:sp.dataset.all}
+  if(sp){if(!sp.dataset.all)sp.dataset.all=sp.textContent;sp.textContent=act?n:sp.dataset.all;t.hidden=act&&!n}
   counts[p.dataset.day]=n});
  if(act){var cur=document.querySelector('.daypane:not([hidden])');if(cur&&!counts[cur.dataset.day]){
   for(var d in counts){if(counts[d]){var t2=document.querySelector('.daytab[data-day="'+d+'"]');if(t2)t2.click();break}}}}}
-[q,lg,kind,pos].forEach(function(el){el.addEventListener('input',show);el.addEventListener('change',show)});show()})();</script>"""
+var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(show,150)});
+[lg,kind,pos].forEach(function(el){el.addEventListener('change',show)});show()})();</script>"""
     if not days:
         content = "<div class=empty>No upcoming matches in the latest odds.</div>"
     elif search:
@@ -238,7 +250,7 @@ function show(){var term=q.value.trim().toLowerCase(),act=!!(term||lg.value||kin
     else:
         head = (theme.meta("best-prices.html", "Compare the Best Betting Odds Across Sportsbooks for Every Upcoming Match | Today's Soccer Bets",
                            "Where to place each soccer bet: the best odds for every match result and goals line, across US sportsbooks and prediction markets."),
-                "prices", "Best odds", "Compare the Best Betting Odds Across Sportsbooks for Every Upcoming Match.",
+                "prices", "Best odds", "Best odds for every match.",
                 "Which site pays the most for each bet, and what you can expect to win or lose per $100.")
     return f"""<!doctype html><html lang=en><head>{theme.HEAD}
 {head[0]}
@@ -248,7 +260,7 @@ function show(){var term=q.value.trim().toLowerCase(),act=!!(term||lg.value||kin
 <p class=eyebrow>{head[2]}</p>
 <h1>{head[3]}</h1>
 <p class=lede>{head[4]}</p>
-<p class=updated>Last updated {stamp}</p>
+{theme.updated(stamp)}
 </div></section>
 <section class=section style="padding-top:26px"><div class=wrap>
 <p class=sub>Green marks a good bet: the odds pay more than its chance of winning deserves.</p>

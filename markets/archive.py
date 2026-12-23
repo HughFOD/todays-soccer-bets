@@ -20,6 +20,9 @@ def append(t: pd.DataFrame, now: pd.Timestamp, path: Path = PATH) -> int:
     morning's download, so re-running the job doesn't double-count. Returns the number of rows added."""
     if t is None or not len(t):
         return 0
+    t = t[pd.to_datetime(t["kickoff"], utc=True) > now.tz_convert("UTC")]   # in-play odds aren't pre-match prices
+    if not len(t):
+        return 0
     new = t.assign(fetched_at=now.isoformat(timespec="minutes"))[COLS].copy()
     for c in ("h", "d", "a"):
         new[c] = new[c].astype(float).round(4)

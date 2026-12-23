@@ -24,7 +24,9 @@ def meta(path: str, title: str, desc: str) -> str:
             f'<meta property=og:site_name content="{h.escape(SITE_NAME)}"><meta property=og:type content=website>'
             f'<meta property=og:url content="{url}"><meta property=og:title content="{t}">'
             f'<meta property=og:description content="{d}"><meta property=og:image content="{SITE_URL}/og.png">'
-            f'<meta name=twitter:card content=summary_large_image>')
+            f'<meta property=og:image:width content=1200><meta property=og:image:height content=630>'
+            f'<meta property=og:image:alt content="Today\u2019s soccer bets that pay more than their chance deserves">'
+            f'<meta name=twitter:card content=summary_large_image><meta name=twitter:image content="{SITE_URL}/og.png">')
 
 CSS = """
 :root{--bg:#fff;--bg2:#f4f4f1;--tile:#fff;--ink:#141414;--ink2:#333;--muted:#666;--line:#cfcfc8;--hair:#e4e4de;
@@ -109,6 +111,7 @@ td.n,th.n,td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td.n,
 footer{background:var(--bg);color:var(--muted);font-size:12px;line-height:1.5;padding:22px 0 34px}
 footer .wrap{border-top:1px solid var(--line);padding-top:18px}
 footer p{margin:0 0 6px}
+.stale{background:var(--warnbg);color:var(--warn);border-radius:var(--r);padding:8px 12px;font-size:14px;margin:10px 0 0;display:inline-block}
 
 @media (max-width:820px){.cards{grid-template-columns:1fr}}
 @media (max-width:520px){.hero{padding:28px 0 18px}.band{padding:16px 0}.section{padding:30px 0}.stat{padding:12px 12px}
@@ -164,9 +167,22 @@ if(!document.querySelector('.daytab[aria-selected=true]')){var t=document.queryS
 })();</script>"""
 
 
+def updated(stamp: str) -> str:
+    """"Last updated" line. It carries the build time, and a small script adds a warning when the page is more than
+    30 hours old (the daily update didn't run), so nobody bets on yesterday's prices without knowing."""
+    from datetime import datetime, timezone
+    built = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return (f'<p class=updated data-built="{built}">Last updated {stamp}</p>'
+            "<script>(function(){var p=document.currentScript.previousElementSibling,h=(Date.now()-new Date(p.dataset.built))/36e5;"
+            "if(h>30){var d=document.createElement('p');d.className='stale';d.setAttribute('role','status');"
+            "d.textContent='These odds are '+Math.floor(h/24)+(h<48?' day':' days')+' old. Today\u2019s update hasn\u2019t run yet, "
+            "so prices have probably changed.';p.after(d)}})()</script>")
+
+
 def footer() -> str:
     return (f'<footer><div class=wrap><p>Odds from The Odds API. Match history from football-data.co.uk. '
-            f'Prices move constantly, so check the site before acting.</p>'
+            f'Prices move constantly, so check the sportsbook before betting.</p>'
+            f'<p>21+ and in states where betting is legal. Gambling problem? Call 1-800-GAMBLER.</p>'
             f'<p>A data science project in Python by <a href="https://hughod.com/">Hugh O’Donnell</a>. This is a study of pricing, not betting advice. '
             f'<a href="about.html">About</a> · <a href="{REPO_URL}">Code on GitHub</a></p></div></footer>')
 
