@@ -4,3 +4,4 @@ scipy
 scikit-learn>=1.4
 matplotlib
 pytest
+pillow
