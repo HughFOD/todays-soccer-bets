@@ -175,15 +175,16 @@ def test_consensus_comparison_flags_the_generous_site(monkeypatch):
                         "bookmakers": [{"key": k, "title": k, "markets": [{"key": "h2h", "outcomes": [
                             {"name": "A", "price": h}, {"name": "B", "price": a}, {"name": "Draw", "price": d}]}]}
                                        for k, h, d, a in books]}
-    raw = {"soccer_epl|us": [ev([("draftkings", 2.0, 3.4, 3.6), ("fanduel", 2.0, 3.4, 3.6), ("bovada", 9.0, 9.0, 9.0)])],
-           "soccer_epl|us_ex": [ev([("kalshi", 2.08, 3.5, 3.8), ("polymarket", 2.2, 3.4, 3.6)])]}
+    raw = {"soccer_epl|us": [ev([("draftkings", 2.0, 3.4, 3.6), ("fanduel", 2.0, 3.4, 3.6), ("fanatics", 2.2, 3.4, 3.6),
+                                 ("bovada", 9.0, 9.0, 9.0)])],
+           "soccer_epl|us_ex": [ev([("kalshi", 2.04, 3.5, 3.8), ("polymarket", 2.04, 3.5, 3.8)])]}
     t = usbooks.to_table(raw)
     assert "bovada" not in set(t["site"])                     # only the listed US sites count
     M, quotes = usbooks.price(t)
     r = M.iloc[0]
-    assert r["best_site_h"] == "Polymarket" and "Home" in r["flag"]
+    assert r["best_site_h"] == "Fanatics" and "Home" in r["flag"]
     board = usbooks.scoreboard(quotes, t)
-    assert set(board.nlargest(2, "avg_edge")["name"]) == {"Kalshi", "Polymarket"}   # lower cuts, so they pay more
+    assert board.set_index("name").loc["Fanatics", "flagged"] == 1
     assert list(board["site"]) == [k for k in usbooks.SITES if k in set(board["site"])]    # listed in market-share order
 
 
@@ -424,6 +425,25 @@ def test_extras_budget_spreads_credits_to_renewal():
     assert extras.days_to_renewal(pd.Timestamp("2026-11-16")) == 14
     assert extras.days_to_renewal(pd.Timestamp("2026-11-30")) == 30
     assert extras.days_to_renewal(pd.Timestamp("2027-02-27")) == 1      # renews on the 28th in February
-    # 2,000 left with 14 days to go: keep 300 back and 60 a day for the odds, share the rest evenly
-    assert round(extras.budget(2000, 60, pd.Timestamp("2026-11-16"))) == round((2000 - 300 - 60 * 13) / 14)
+    # 2,000 left with 14 days to go: keep 300 back and 60 a day for the odds (plus a spare day), share the rest evenly
+    assert round(extras.budget(2000, 60, pd.Timestamp("2026-11-16"))) == round((2000 - 300 - 60 * 14) / 14)
     assert extras.budget(500, 60, pd.Timestamp("2026-11-16")) == 0
+
+
+def test_consensus_weights_exchanges_and_drops_outliers():
+    import numpy as np
+    from markets import usbooks
+    O = [[2.0, 3.4, 3.6], [2.0, 3.4, 3.6], [2.4, 3.2, 3.0], [1.05, 15, 30]]
+    C, ok = usbooks.consensus(["fanduel", "draftkings", "kalshi", "betmgm"], O)
+    assert list(ok) == [True, True, True, False]               # BetMGM's odd price is left out
+    C2, _ = usbooks.consensus(["fanduel", "draftkings", "fanatics"], O[:3])
+    assert C[0] < C2[0]                                        # Kalshi (3x) pulls the home chance down more than a book does
+    a = usbooks.after_fees("kalshi", 2.0)
+    assert np.isclose(usbooks.before_fees("kalshi", a), 2.0)   # undoing the fee gives the exchange's own price
+
+
+def test_team_totals_keys_differ_by_team():
+    from markets.track import bet_key
+    a = {"id": "e", "kind": "alternate_team_totals", "outcome": "Over", "point": 1.5, "who": "Arsenal"}
+    assert bet_key(a) != bet_key({**a, "who": "Chelsea"})
+    assert bet_key({"id": "e", "kind": "result", "outcome": "h", "point": None}) == "e|result|h|"
