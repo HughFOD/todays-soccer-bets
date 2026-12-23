@@ -1,0 +1,23 @@
+name: Check the daily update ran
+
+# Fails (and GitHub emails the repo owner) if the site hasn't been updated for more than 30 hours.
+on:
+  schedule:
+    - cron: "23 22 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - name: When was the last daily update?
+        run: |
+          last=$(git log -1 --format=%ct --grep="^Daily odds update")
+          if [ -z "$last" ]; then echo "No daily update found"; exit 1; fi
+          age=$(( ( $(date +%s) - last ) / 3600 ))
+          echo "Last daily update: $(git log -1 --format=%ci --grep='^Daily odds update') ($age hours ago)"
+          if [ "$age" -gt 30 ]; then echo "::error::The daily update hasn't run for $age hours"; exit 1; fi
