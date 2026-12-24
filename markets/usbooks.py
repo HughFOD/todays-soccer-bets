@@ -74,6 +74,7 @@ def after_fees(site: str, odds: float) -> float:
 TOTALS_REGION = "us,us_ex"   # goals over/under: sportsbooks and prediction markets
 TOTALS_MAX_LEAGUES = 2  # used only when limiting goals odds to the busiest leagues
 TOTALS_ALL_ABOVE = 2000  # with more credits than this left (a paid plan), fetch goals odds for every league
+PINNACLE_CREDITS = 12  # about what Pinnacle's odds cost a day (one credit per competition with matches)
 TOTALS_DAYS = 1        # fetch goals over/under for leagues with a match today (New York time); keeps the free plan under 500 a month
 ET = "America/New_York"
 
@@ -200,7 +201,9 @@ def download(key: str, dest: Path) -> dict:
     except (TypeError, ValueError):
         base_used = 60.0
     after_base = remaining
-    ext, remaining, info = extras.download(key, out, remaining, base_per_day=max(base_used, 30.0))
+    from . import pinnacle
+    remaining = pinnacle.collect(key, out, remaining)     # saved for testing the picks; never part of `out`
+    ext, remaining, info = extras.download(key, out, remaining, base_per_day=max(base_used + PINNACLE_CREDITS, 30.0))
     log_credits({"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "left_after_odds": after_base,
                  "odds_used": round(base_used), **info, "left": remaining})
     dest.parent.mkdir(parents=True, exist_ok=True)

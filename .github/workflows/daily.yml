@@ -54,7 +54,7 @@ jobs:
           git config user.name "daily-odds-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/index.html docs/this-week.html docs/best-prices.html docs/search.html docs/about.html docs/results.html docs/research.html docs/track-record.csv data/track_record.csv
-          for f in data/odds_history.csv data/credits.csv docs/og.png docs/health.json; do
+          for f in data/odds_history.csv data/credits.csv data/pinnacle_history.csv docs/og.png docs/health.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           for f in docs/week-*.html; do

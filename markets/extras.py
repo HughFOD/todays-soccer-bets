@@ -1,9 +1,11 @@
 """More bets per match: corners, cards, player bets and other markets from The Odds API.
 
 These markets are only available one match at a time (the event odds endpoint), so each match is
-fetched once, on the morning of game day: matches kicking off in the next 24 hours. A match costs one
+fetched on the morning of game day: matches kicking off in the next 24 hours. The next day's early games (before
+EARLY_UNTIL, New York time) are fetched the day before as well, because runs often start hours late and tomorrow's
+could miss them; those get only what today's matches leave, up to EARLY_SHARE of the day's credits. A match costs one
 credit per market returned per region, roughly 15 to 40 credits. Only the scheduled morning run fetches
-them: a run started by hand skips them, so rebuilding the site never pays for the same matches twice.
+them: a run started by hand skips them, so rebuilding the site never pays for them again.
 
 Spending cap: each morning they may use an even share of the credits left before the plan renews, after keeping
 back a reserve and the cost of the daily odds for every remaining day. Biggest competitions go first.
@@ -29,6 +31,8 @@ from .usbooks import after_fees, consensus, get, same_site
 
 REGIONS = "us,us_ex"
 WINDOW_HOURS = 24        # fetch matches kicking off within this many hours of the run
+EARLY_UNTIL = 13         # also fetch the next day's matches kicking off before this hour, New York time
+EARLY_SHARE = 0.5        # those may use at most this share of the day's credits
 MAX_EVENTS = 60          # at most this many matches per run
 RENEWS_ON = 30           # the API plan renews on this day of each month (the last day in shorter months)
 RESERVE = 300            # credits always kept back for emergencies and hand-started runs
@@ -98,7 +102,7 @@ MARKETS = {
 GROUPS = ["Result", "Goals", "Corners", "Cards", "Goal scorers", "Player shots", "Player assists", "Player cards"]
 
 
-def due(raw: dict, now: pd.Timestamp | None = None, hours: int = WINDOW_HOURS) -> list[tuple[str, str]]:
+def due(raw: dict, now: pd.Timestamp | None = None, hours: float = WINDOW_HOURS) -> list[tuple[str, str]]:
     """(league key, event id) of the matches kicking off within `hours`, soonest first."""
     now = now or pd.Timestamp.now(tz="UTC")
     seen, out = set(), []
@@ -114,9 +118,19 @@ def due(raw: dict, now: pd.Timestamp | None = None, hours: int = WINDOW_HOURS) -
     return [(s, i) for _, s, i in sorted(out)]
 
 
+def due_early(raw: dict, now: pd.Timestamp | None = None) -> list[tuple[str, str]]:
+    """The next day's early matches that `due` doesn't reach yet, soonest first."""
+    now = now or pd.Timestamp.now(tz="UTC")
+    tomorrow = now.tz_convert("America/New_York").normalize() + pd.DateOffset(days=1)
+    hours = (tomorrow + pd.Timedelta(hours=EARLY_UNTIL) - now).total_seconds() / 3600
+    today = set(due(raw, now))
+    return [m for m in due(raw, now, hours) if m not in today]
+
+
 def download(key: str, raw: dict, remaining, base_per_day: float = 60) -> tuple[dict, object, dict]:
     """Extra markets for today's matches, within today's share of the credits: ({event id: event odds}, credits left,
-    a summary for the credits log). The biggest competitions go first."""
+    a summary for the credits log). Matches in the next 24 hours come before tomorrow's early ones, and
+    within each the biggest competitions go first."""
     out = {}
     try:
         left = float(remaining)
@@ -128,11 +142,15 @@ def download(key: str, raw: dict, remaining, base_per_day: float = 60) -> tuple[
         print("  extra markets skipped: run started by hand (only the morning run fetches them)")
         return out, remaining, info
     rank = lambda sport: PRIORITY.index(sport) if sport in PRIORITY else len(PRIORITY)
-    todo = sorted(due(raw)[:MAX_EVENTS], key=lambda x: rank(x[0]))
+    now = pd.Timestamp.now(tz="UTC")
+    first = due(raw, now)[:MAX_EVENTS]
+    early = due_early(raw, now)[:MAX_EVENTS - len(first)]
+    todo = ([(s, i, False) for s, i in sorted(first, key=lambda x: rank(x[0]))]
+            + [(s, i, True) for s, i in sorted(early, key=lambda x: rank(x[0]))])
     markets = ",".join(MARKETS)
-    used, per_match = 0.0, FIRST_GUESS
-    for sport, eid in todo:
-        if used + per_match > cap:
+    used, used_early, per_match = 0.0, 0.0, FIRST_GUESS
+    for sport, eid, is_early in todo:
+        if used + per_match > cap or (is_early and used_early + per_match > EARLY_SHARE * cap):
             break
         url = (f"https://api.the-odds-api.com/v4/sports/{sport}/events/{eid}/odds?regions={REGIONS}"
                f"&markets={markets}&oddsFormat=decimal&apiKey={key}")
@@ -144,9 +162,11 @@ def download(key: str, raw: dict, remaining, base_per_day: float = 60) -> tuple[
             print(f"  skipped extra markets for {eid}: {e}")
             continue
         try:
-            used += float(remaining) - float(now_left)
+            cost = float(remaining) - float(now_left)
         except (TypeError, ValueError):
-            used += per_match
+            cost = per_match
+        used += cost
+        used_early += cost if is_early else 0
         remaining = now_left
         per_match = max(per_match, used / len(out))     # cautious: the dearest average so far
     info.update(extras_used=round(used), extras_matches=len(out))
