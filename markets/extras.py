@@ -162,7 +162,7 @@ def download(key: str, raw: dict, remaining, base_per_day: float = 60) -> tuple[
             print(f"  skipped extra markets for {eid}: {e}")
             continue
         try:
-            cost = float(remaining) - float(now_left)
+            cost = max(0.0, float(remaining) - float(now_left))    # the plan can renew mid-run
         except (TypeError, ValueError):
             cost = per_match
         used += cost

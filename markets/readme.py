@@ -107,7 +107,7 @@ American odds: +150 means a $100 bet wins $150; −200 means you bet $200 to win
 
 ```
 markets/usbooks.py     odds from The Odds API; consensus, flags, site rankings
-markets/extras.py      corners, cards and other bets on match days
+markets/extras.py      corners, cards and other bets, on match day or the day before
 markets/site.py        the homepage
 markets/track.py       the track record: saves, re-checks and settles every listed bet
 markets/consensus.py   the consensus method and its historical test

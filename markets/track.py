@@ -731,11 +731,11 @@ def _chance(r) -> str:
 
 def _held_line(good: int, n_chk: int, n: int) -> str:
     """Last week: how many of the bets checked again on match morning were still a better price than expected.
-    Bets first listed on match morning have no second check, and are counted apart rather than as a pass."""
+    Bets with no second check before kickoff are counted apart rather than as a pass."""
     if not n_chk:
         return "<p class=cnote style='margin:10px 0 0'>None of these bets was checked again before kickoff.</p>"
     lead = f"All {good}" if good == n_chk and good > 1 else f"{good} of {n_chk}"
-    rest = "" if n_chk == n else f" The other {n - n_chk} {'was' if n - n_chk == 1 else 'were'} first listed that morning, so there was no second check."
+    rest = "" if n_chk == n else f" The other {n - n_chk} {'was' if n - n_chk == 1 else 'were'} not checked again before kickoff."
     return (f"<p class=cnote style='margin:10px 0 0'><b>{lead}</b> checked again on the morning of the match "
             f"still beat what\u2019s expected.{rest}</p>")
 
@@ -848,7 +848,7 @@ def held_up_html(L: pd.DataFrame, now: pd.Timestamp) -> str:
             f"<div class=stat><div class='v {'pos' if after > 0 else 'neg'}'>{pct(before)} <span class=arr>\u2192</span> {pct(after)}</div>"
             f"<div class=l>average expected return, when listed then on match morning</div></div></div>"
             f"<p class=note>{verdict} Odds are checked once a day, early in the morning, usually about "
-            f"{hours:.0f} hours before kickoff. Picks first listed on match morning have no second check, so they\u2019re left out "
+            f"{hours:.0f} hours before kickoff. Picks that weren\u2019t checked again before kickoff are left out "
             f"({int(((ko < now) & ~(lc > fl)).sum())} so far).</p></div></section>")
 
 

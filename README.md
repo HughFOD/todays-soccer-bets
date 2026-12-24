@@ -84,7 +84,7 @@ Small gaps (under 1%) are mostly noise. Betting the 2%+ prices still returned -1
 
 ```
 markets/usbooks.py     odds from The Odds API; consensus, flags, site rankings
-markets/extras.py      corners, cards and other bets on match days
+markets/extras.py      corners, cards and other bets, on match day or the day before
 markets/site.py        the homepage
 markets/track.py       the track record: saves, re-checks and settles every listed bet
 markets/consensus.py   the consensus method and its historical test
