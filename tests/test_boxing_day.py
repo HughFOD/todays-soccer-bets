@@ -27,7 +27,7 @@ def test_early_games_use_at_most_half_and_come_last(monkeypatch):
     def get(url, **kw):
         calls.append(url.split("/events/")[1].split("/")[0])
         left[0] -= 30
-        return b"{}", {"x-requests-remaining": str(left[0])}
+        return json.dumps(_event()).encode(), {"x-requests-remaining": str(left[0])}
     monkeypatch.setattr(extras, "get", get)
     monkeypatch.setattr(extras, "budget", lambda *a, **k: 240.0)
     monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.request
 
 import numpy as np
@@ -27,12 +28,13 @@ import pandas as pd
 
 from .consensus import _probs
 from .fairprice import pool
-from .usbooks import after_fees, consensus, get, same_site
+from .usbooks import Outage, after_fees, clean, consensus, get, number, same_site
 
 REGIONS = "us,us_ex"
 WINDOW_HOURS = 24        # fetch matches kicking off within this many hours of the run
 EARLY_UNTIL = 13         # also fetch the next day's matches kicking off before this hour, New York time
 EARLY_SHARE = 0.5        # those may use at most this share of the day's credits
+MAX_SECONDS = 8 * 60     # stop fetching after this long (about 45 seconds is normal), so the update still publishes
 MAX_EVENTS = 60          # at most this many matches per run
 RENEWS_ON = 30           # the API plan renews on this day of each month (the last day in shorter months)
 RESERVE = 300            # credits always kept back for emergencies and hand-started runs
@@ -148,23 +150,33 @@ def download(key: str, raw: dict, remaining, base_per_day: float = 60) -> tuple[
     todo = ([(s, i, False) for s, i in sorted(first, key=lambda x: rank(x[0]))]
             + [(s, i, True) for s, i in sorted(early, key=lambda x: rank(x[0]))])
     markets = ",".join(MARKETS)
+    outage, started = Outage(), time.monotonic()
     used, used_early, per_match = 0.0, 0.0, FIRST_GUESS
     for sport, eid, is_early in todo:
         if used + per_match > cap or (is_early and used_early + per_match > EARLY_SHARE * cap):
+            break
+        if time.monotonic() - started > MAX_SECONDS:
+            print("  extra markets are taking too long: going on with the ones fetched so far")
             break
         url = (f"https://api.the-odds-api.com/v4/sports/{sport}/events/{eid}/odds?regions={REGIONS}"
                f"&markets={markets}&oddsFormat=decimal&apiKey={key}")
         try:
             body, hd = get(url)
-            out[eid] = same_site(json.loads(body))
-            now_left = hd.get("x-requests-remaining", remaining)
+            outage.ok()
+            ev = clean(json.loads(body))
+            if ev is None:
+                raise ValueError("unusable reply")
+            out[eid] = same_site(ev)
         except Exception as e:
             print(f"  skipped extra markets for {eid}: {e}")
+            if outage.failed(e):
+                print("  the odds service isn't answering: going on with the extra markets fetched so far")
+                break
             continue
-        try:
-            cost = max(0.0, float(remaining) - float(now_left))    # the plan can renew mid-run
-        except (TypeError, ValueError):
-            cost = per_match
+        now_left = number(hd.get("x-requests-remaining"))
+        if now_left is None:                             # no count in the reply: assume a usual match
+            now_left = max(0.0, left - used - per_match)
+        cost = max(0.0, float(remaining) - now_left)     # the plan can renew mid-run
         used += cost
         used_early += cost if is_early else 0
         remaining = now_left

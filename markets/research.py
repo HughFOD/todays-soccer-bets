@@ -154,8 +154,8 @@ def build(R: dict, curve: pd.DataFrame | None = None, board: pd.DataFrame | None
                       f"{100 * top:.0f} or more, the same bet lost {dollars(mv['drifted']['return'])}."
                       + (f" Betting every result at the first odds lost {dollars(every['return'])}." if every else "")
                       + " You can't know in advance which way the odds will move, so this isn't a strategy; it shows the "
-                      "later odds are better informed. That's why every pick on this site is checked again on the morning of the "
-                      "match (the closest check the daily update allows).",
+                      "later odds are better informed. That's why picks listed ahead of time are checked again in later daily "
+                      "updates, up to kickoff.",
                       f"<p>Late news, like injuries and lineups, moves the odds in the right direction. "
                       f"The odds at kickoff were also more accurate than the first odds offered "
                       f"(error score {f['ll_close']} against {f['ll_open']}; lower is better). "

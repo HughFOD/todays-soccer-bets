@@ -325,13 +325,17 @@ def sports_needed(L: pd.DataFrame, now: pd.Timestamp) -> list[str]:
 
 def fetch_scores(api_key: str, sports: list[str]) -> dict:
     """{event id: (home goals, away goals)} for completed matches in the last 3 days (2 credits per league)."""
-    out = {}
+    from .usbooks import Outage
+    out, outage = {}, Outage()
     for sp in sports:
         url = f"https://api.the-odds-api.com/v4/sports/{sp}/scores/?daysFrom=3&apiKey={api_key}"
         try:
             events = json.loads(_get(url)[0])
+            outage.ok()
         except Exception as e:  # a failed league is retried tomorrow
             print(f"  scores for {sp} not available: {e}")
+            if outage.failed(e):
+                break
             continue
         for ev in events:
             if not ev.get("completed") or not ev.get("scores"):
@@ -384,7 +388,7 @@ def html_section(L: pd.DataFrame, full: bool = False) -> str:
     checked = L[pd.to_datetime(L["last_checked"], utc=True) > pd.to_datetime(L["flagged_at"], utc=True)]
     still = f"{100 * (checked['last_value'] > 0).mean():.0f}%" if len(checked) else "–"
     intro = (f"Every bet listed on this page since {start:%B %-d, %Y}, is saved at the price first shown. "
-             "On the morning of the match it's checked again against the latest odds, and after the match it's settled "
+             "Later daily updates before kickoff check it again against the latest odds, and after the match it's settled "
              "from the final score. Profit assumes $100 on each bet.")
     if not len(g):
         return (f"<section class=section style=padding-top:0><div class=wrap><h2>How the picks have done.</h2><p class=sub>{intro}</p>"
@@ -597,7 +601,7 @@ DOTS_JS = ("<script>document.addEventListener('click',function(ev){var d=ev.targ
            "tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('hl');"
            "setTimeout(function(){tr.classList.remove('hl')},1800)})</script>")
 CHANCE_NOTE = ("<p class=cnote><b>Chance:</b> how likely each bet was to win, from the odds of every site that priced it (2 to 7 sites), with their margins removed. "
-               "An arrow shows how that changed by the morning of the match: <span class=pos>green</span> if it went up, "
+               "An arrow shows how that changed by the last check before kickoff: <span class=pos>green</span> if it went up, "
                "<span class=neg>red</span> if it went down.</p>")
 SETTLED = ["won", "lost", "push", "half won", "half lost"]
 
@@ -720,7 +724,7 @@ def _heavy_note(g: pd.DataFrame) -> str:
 
 
 def _chance(r) -> str:
-    """The bet's chance when listed, and on match morning when that moved: "57% → 62%"."""
+    """The bet's chance when listed, and at the last check before kickoff when that moved: "57% → 62%"."""
     c0 = round(100 * float(r["chance"]))
     lc = r["last_chance"] if pd.notna(r.get("last_chance")) else r["chance"]
     c1 = round(100 * float(lc))
@@ -730,14 +734,14 @@ def _chance(r) -> str:
 
 
 def _held_line(good: int, n_chk: int, n: int) -> str:
-    """Last week: how many of the bets checked again on match morning were still a better price than expected.
+    """Last week: how many of the bets checked again before kickoff were still a better price than expected.
     Bets with no second check before kickoff are counted apart rather than as a pass."""
     if not n_chk:
         return "<p class=cnote style='margin:10px 0 0'>None of these bets was checked again before kickoff.</p>"
     lead = f"All {good}" if good == n_chk and good > 1 else f"{good} of {n_chk}"
-    rest = "" if n_chk == n else f" The other {n - n_chk} {'was' if n - n_chk == 1 else 'were'} not checked again before kickoff."
-    return (f"<p class=cnote style='margin:10px 0 0'><b>{lead}</b> checked again on the morning of the match "
-            f"still beat what\u2019s expected.{rest}</p>")
+    rest = "" if n_chk == n else f" The other {n - n_chk} {'was' if n - n_chk == 1 else 'were'} not checked again."
+    return (f"<p class=cnote style='margin:10px 0 0'><b>{lead}</b> checked again before kickoff still beat "
+            f"what\u2019s expected at the last check.{rest}</p>")
 
 
 def sign_p(k: int, n: int) -> float:
@@ -840,14 +844,14 @@ def held_up_html(L: pd.DataFrame, now: pd.Timestamp) -> str:
                    f"less than {max(1, round(100 * p))}% of the time, so the market really did move {way} the picks.")
     return (f"<section class=section style='padding-top:26px;padding-bottom:0'><div class=wrap><h2>Did the picks beat the market?</h2>"
             f"<p class=sub>A few dozen wins and losses are mostly luck. A better test is whether the other sites had moved toward "
-            f"each pick by the morning of the match.</p>"
+            f"each pick by the last check before kickoff.</p>"
             f"<div class='stats lw hu'><div class=stat><div class=v>{n_tow} of {n_tow + n_away}</div>"
-            f"<div class=l>moved toward the pick by match morning<span class=x>{n_held} of {len(d)} still a good bet</span></div></div>"
+            f"<div class=l>moved toward the pick by the last check<span class=x>{n_held} of {len(d)} still a good bet</span></div></div>"
             f"<div class=stat><div class=v>{100 * c0:.0f}% <span class=arr>\u2192</span> {100 * c1:.0f}%</div>"
-            f"<div class=l>average chance when listed, then on match morning</div></div>"
+            f"<div class=l>average chance when listed, then at the last check</div></div>"
             f"<div class=stat><div class='v {'pos' if after > 0 else 'neg'}'>{pct(before)} <span class=arr>\u2192</span> {pct(after)}</div>"
-            f"<div class=l>average expected return, when listed then on match morning</div></div></div>"
-            f"<p class=note>{verdict} Odds are checked once a day, early in the morning, usually about "
+            f"<div class=l>average expected return, when listed, then at the last check</div></div></div>"
+            f"<p class=note>{verdict} Odds are checked once a day, and the last check is usually about "
             f"{hours:.0f} hours before kickoff. Picks that weren\u2019t checked again before kickoff are left out "
             f"({int(((ko < now) & ~(lc > fl)).sum())} so far).</p></div></section>")
 

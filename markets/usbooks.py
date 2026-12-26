@@ -15,8 +15,10 @@ credits for match results and 30 for goals over/under (two regions each): about
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -148,19 +150,72 @@ def same_site(ev: dict) -> dict:
     return ev
 
 
+def number(x) -> float | None:
+    """x as a finite number, or None."""
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if np.isfinite(v) else None
+
+
+def clean(ev) -> dict | None:
+    """One event from The Odds API without its broken parts, so a bad reply can't stop the update: an outcome
+    without a name or a numeric price (or with a line that isn't a number) is dropped, as is a site or market without
+    a key. Returns None when the match itself is unusable (no id, teams or kickoff time)."""
+    if not isinstance(ev, dict) or not all(isinstance(ev.get(k), str) and ev[k] for k in
+                                           ("id", "home_team", "away_team", "commence_time")):
+        return None
+    try:
+        if pd.Timestamp(ev["commence_time"]).tzinfo is None:
+            return None
+    except ValueError:
+        return None
+    dicts = lambda xs: [x for x in xs if isinstance(x, dict)] if isinstance(xs, list) else []
+    good = lambda o: (isinstance(o.get("name"), str) and number(o.get("price")) is not None
+                      and (o.get("point") is None or number(o["point"]) is not None))
+    tidy = lambda o: {**o, "price": number(o["price"]),
+                      **({"point": number(o["point"])} if isinstance(o.get("point"), str) else {})}
+    return {**ev, "bookmakers": [
+        {**b, "markets": [{**m, "outcomes": [tidy(o) for o in dicts(m.get("outcomes")) if good(o)]}
+                          for m in dicts(b.get("markets")) if isinstance(m.get("key"), str)]}
+        for b in dicts(ev.get("bookmakers")) if isinstance(b.get("key"), str)]}
+
+
+class Outage:
+    """Counts requests in a row that got no answer (a timeout, lost connection or server error), so a loop can stop
+    instead of waiting about a minute on every one. A refusal such as "out of season" (4xx) is an answer."""
+
+    def __init__(self, limit: int = 3):
+        self.limit, self.count = limit, 0
+
+    def ok(self) -> None:
+        self.count = 0
+
+    def failed(self, e: Exception) -> bool:
+        """Record a failure; True when it's time to stop."""
+        answered = isinstance(e, urllib.error.HTTPError) and e.code < 500
+        if answered or not isinstance(e, (urllib.error.URLError, http.client.HTTPException, OSError)):
+            self.count = 0
+        else:
+            self.count += 1
+        return self.count >= self.limit
+
+
 def fetch(key: str, sport: str, region: str, markets: str = "h2h") -> tuple[list, str | None]:
     url = (f"https://api.the-odds-api.com/v4/sports/{sport}/odds?regions={region}&markets={markets}"
            f"&oddsFormat=decimal&apiKey={key}")
     body, headers = get(url)
     fetch.last_cost = headers.get("x-requests-last")
-    return [same_site(ev) for ev in json.loads(body)], headers.get("x-requests-remaining")
+    events = json.loads(body)
+    events = [clean(ev) for ev in events] if isinstance(events, list) else []
+    return [same_site(ev) for ev in events if ev], headers.get("x-requests-remaining")
 
 
 def get(url: str, tries: int = 3, timeout: int = 20):
     """Download a URL, trying again after a short wait if the connection fails or the server errors (not on 4xx,
     which a retry won't fix). Returns (body bytes, headers)."""
     import time
-    import urllib.error
     for i in range(tries):
         try:
             with urllib.request.urlopen(url, timeout=timeout) as r:
@@ -177,15 +232,19 @@ def get(url: str, tries: int = 3, timeout: int = 20):
 def download(key: str, dest: Path) -> dict:
     """Save the raw responses (so pages can be rebuilt without spending credits)."""
     out, remaining, first = {}, None, None
+    outage = Outage()
     for sport in SPORTS:
         for region in REGIONS:
             try:
                 out[f"{sport}|{region}"], remaining = fetch(key, sport, region)
+                outage.ok()
                 if first is None:   # credits left before the first request = after it + what it cost
                     first = float(remaining) + float(getattr(fetch, "last_cost", None) or 1)
             except Exception as e:  # league out of season, or a temporary error
                 print(f"  skipped {sport} {region}: {e}")
                 out[f"{sport}|{region}"] = []
+                if outage.failed(e):   # keep the last good pages; the back-up run tries again
+                    raise SystemExit("The odds service isn't answering, so the pages were left as they were.")
     try:
         paid = float(remaining) > TOTALS_ALL_ABOVE
     except (TypeError, ValueError):
@@ -193,8 +252,12 @@ def download(key: str, dest: Path) -> dict:
     for sport in (SPORTS if paid else soon_sports(out)):
         try:
             out[f"{sport}|{TOTALS_REGION}|totals"], remaining = fetch(key, sport, TOTALS_REGION, "totals")
+            outage.ok()
         except Exception as e:
             print(f"  skipped {sport} totals: {e}")
+            if outage.failed(e):
+                print("  the odds service isn't answering: going on without the other goals odds")
+                break
     from . import extras
     try:
         base_used = float(first) - float(remaining)
