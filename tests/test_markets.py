@@ -447,3 +447,10 @@ def test_team_totals_keys_differ_by_team():
     a = {"id": "e", "kind": "alternate_team_totals", "outcome": "Over", "point": 1.5, "who": "Arsenal"}
     assert bet_key(a) != bet_key({**a, "who": "Chelsea"})
     assert bet_key({"id": "e", "kind": "result", "outcome": "h", "point": None}) == "e|result|h|"
+
+
+def test_daily_job_uses_new_york_dates():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "daily.yml").read_text()
+    assert "date -u" not in text       # an evening run would be labeled tomorrow, and tomorrow's runs would skip
+    assert text.count("TZ=America/New_York date +%Y-%m-%d") == 2      # the check and the commit title

@@ -267,7 +267,7 @@ def download(key: str, dest: Path) -> dict:
     from . import pinnacle
     remaining = pinnacle.collect(key, out, remaining)     # saved for testing the picks; never part of `out`
     ext, remaining, info = extras.download(key, out, remaining, base_per_day=max(base_used + PINNACLE_CREDITS, 30.0))
-    log_credits({"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "left_after_odds": after_base,
+    log_credits({"date": pd.Timestamp.now(tz=ET).strftime("%Y-%m-%d"), "left_after_odds": after_base,
                  "odds_used": round(base_used), **info, "left": remaining})
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps({"fetched": datetime.now(timezone.utc).isoformat(), "remaining": remaining,
