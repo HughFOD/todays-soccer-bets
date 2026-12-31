@@ -19,6 +19,15 @@ ET = ZoneInfo("America/New_York")
 REPO_URL = "https://github.com/HughFOD/todays-soccer-bets"
 
 CSS = theme.CSS + """
+.hero .what{margin:12px 0 0;font-size:16px;font-weight:600}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0 0}
+.score a{background:var(--tile);color:inherit;padding:14px 18px}.score a:hover{background:var(--bg2);text-decoration:none}
+.score .v{display:block;font:600 clamp(29px,5.4vw,46px)/1.1 var(--mono);letter-spacing:-.04em;white-space:nowrap}
+.score .v.neg{color:var(--bad)}.score .v.pos{color:var(--good)}
+.score .l{display:block;font-size:14px;color:var(--ink2);margin-top:6px;line-height:1.35}
+.stats.three{grid-template-columns:repeat(3,1fr)}
+.onebet{margin:20px 0 0;font-size:16px;line-height:1.55;color:var(--ink2)}.onebet b{color:var(--ink)}
+@media (max-width:520px){.score{margin-top:16px}.score a{padding:12px}.score .l{font-size:13px}.onebet{font-size:15px;margin-top:16px}.hero .what{font-size:15px;margin-top:8px}}
 .bet-win{font-size:12px;color:var(--muted);margin-top:2px}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .pick{background:var(--bg2);border-radius:var(--r);padding:22px 22px 20px;display:flex;flex-direction:column;gap:4px}
@@ -241,6 +250,11 @@ def chance_pair(expected: float, paid: float) -> tuple[str, str]:
     return (a, b) if a != b else (f"{100 * expected:.1f}%", f"{100 * paid:.1f}%")
 
 
+def an(pct: str) -> str:
+    """"a 79.7% chance" but "an 81.5% chance" / "an 11% chance" (said "eighty", "eleven", "eighteen")."""
+    return "an" if pct.startswith("8") or re.match(r"1[18](\D|$)", pct) else "a"
+
+
 def why_html(b: dict) -> str:
     """The reasoning behind one pick: what the sites say together, what the best site pays, and the gap."""
     e = html.escape
@@ -249,8 +263,6 @@ def why_html(b: dict) -> str:
     best = ev[0][1] if ev else b["dec"]
     others = [(s, o) for s, o in ev if o < best - 1e-9]
     nxt = (f" The next best price is {e(others[0][0])} at {american(others[0][1]).replace('-', '−')}." if others else "")
-    # "a 79.7% chance" but "an 81.5% chance" / "an 11% chance" (said "eighty", "eleven", "eighteen")
-    an = lambda s: "an" if s.startswith("8") or re.match(r"1[18](\D|$)", s) else "a"
     ch, pd_ = f"{100 * b['chance']:.1f}%", f"{100 * b['paid']:.1f}%"
     text = (f"{b['n_sites'] or len(ev)} sites price this bet. With each site's margin removed, together they give it {an(ch)} "
             f"<b>{ch}</b> chance (fair odds {fair.replace('-', '−')}). {e(' and '.join(b['sites']))} "
@@ -320,9 +332,40 @@ def days_html(days: list[tuple[str, list[dict]]]) -> str:
     return f'<div class=daytabs role=tablist>{tabs}</div>{"".join(panes)}{theme.FRESH_JS}{js}'
 
 
+ABOUT_URL = "https://hughod.com/notes/soccer.html"
+
+
+def score_html(rec: dict | None) -> str:
+    """The record at the top of the page: bets won and lost, and the money, at the same size."""
+    if not rec:
+        return ""
+    p = round(rec["profit"])
+    word = "lost" if p < 0 else "won"
+    return (f'<div class=score><a href="results.html"><span class=v>{rec["won"]}\u2013{rec["lost"]}</span>'
+            f"<span class=l>bets won and lost since {rec['since']:%b %-d}</span></a>"
+            f'<a href="results.html"><span class="v {"neg" if p < 0 else "pos"}">{"\u2212" if p < 0 else "+"}${abs(p):,}</span>'
+            f"<span class=l>money {word}, if you had bet $100 on each</span></a></div>")
+
+
+def example_html(x: dict | None) -> str:
+    """One settled bet explained in plain words."""
+    if not x:
+        return ""
+    e = html.escape
+    chance, paid = chance_pair(x["chance"], 1 / x["odds"])
+    win, cents = 100 * (x["odds"] - 1), round(10000 * x["edge"])
+    worth = f"{cents} cent{'' if cents == 1 else 's'}" if cents < 100 else f"${cents / 100:.2f}"
+    result = (f"{e(x['team'])} won, so that bet made ${win:,.0f}. If they hadn\u2019t, it would have lost $100." if x["won"] else
+              f"{e(x['team'])} didn\u2019t win, so that bet lost $100.")
+    return (f"<p class=onebet><b>One bet, explained:</b> {e(x['team'])} to beat {e(x['other'])} on {x['date']:%b %-d}. "
+            f"The average odds from {x['n_sites']} sites gave them {an(chance)} {chance} chance. {e(x['site'])}\u2019s odds "
+            f"treated it as {an(paid)} {paid} chance, so a $100 bet would win ${win:,.0f}. If the average is right, that bet is worth about "
+            f"{worth} more than it costs. {result}</p>")
+
+
 def build(M: pd.DataFrame, quotes: pd.DataFrame, board: pd.DataFrame, R: dict | None, stamp: str, remaining=None,
           totals: pd.DataFrame | None = None, extras: pd.DataFrame | None = None, record_html: str = "",
-          record_tile: tuple[str, str] | None = None, listed: dict | None = None) -> str:
+          record: dict | None = None, example: dict | None = None, listed: dict | None = None) -> str:
     e = html.escape
     present = [s for s in SITES if len(quotes) and s in set(quotes["site"])]
     n_flags = int(sum(1 for f in M["flag"] if f)) if len(M) else 0
@@ -336,9 +379,6 @@ def build(M: pd.DataFrame, quotes: pd.DataFrame, board: pd.DataFrame, R: dict | 
             for b in bets:
                 if bet_key(b) in listed:
                     b["listed"] = listed[bet_key(b)]
-    record_tile_html = (f'<a class=stat href="results.html" style="color:inherit;text-decoration:none"><div class=v>{e(record_tile[0])}</div>'
-                        f'<div class=l>{e(record_tile[1]).replace(chr(10), "<br>")}</div></a>' if record_tile else
-                        f"<div class=stat><div class=v>{sum(len(b) for _, b in days)}</div><div class=l>bets that beat what's expected</div></div>")
     picks_html = days_html(days)
     n_value = sum(len(b) for _, b in days)
 
@@ -368,29 +408,29 @@ def build(M: pd.DataFrame, quotes: pd.DataFrame, board: pd.DataFrame, R: dict | 
                        f"</span></summary>{''.join(blocks)}</details>")
 
     return f"""<!doctype html><html lang=en><head>{theme.HEAD}
-{theme.meta("", "Today's Soccer Bets", "Every morning: the soccer bets at FanDuel, DraftKings, Fanatics, BetMGM, Caesars, Kalshi and Polymarket that pay more than their chance of winning deserves.")}
+{theme.meta("", "Today's Soccer Bets", "Can you beat the betting odds? An experiment that tracks soccer bets paying more than the average odds say they should, and whether they win or lose money.")}
 <style>{CSS}</style></head><body>
 {theme.nav("week")}
 <section class=hero><div class=wrap>
-<p class=eyebrow>Updated every morning</p>
-<h1>Bets that beat what's expected.</h1>
-<p class=lede>Today's best-value soccer bets, and where to place them.</p>
-<div class=ctas><a class=btn href="#best">See today's bets</a><a class="btn ghost" href="best-prices.html">Best price for every bet</a></div>
+<h1>Can you beat the betting odds?</h1>
+<p class=lede>This is an experiment. Each day it looks for soccer bets that pay more than the average odds say they should, then tracks whether they win or lose money.</p>
+<p class=what><a href="{ABOUT_URL}">What is this?&nbsp;›</a></p>
+{score_html(record)}
+{example_html(example)}
 {theme.updated(stamp)}
 </div></section>
 
 <section class=section id=best style="padding-bottom:0"><div class=wrap>
-<h2>Ranked by expected return.</h2>
+<h2>The bets, ranked by expected return.</h2>
 <p class=sub>Odds are each site’s estimate of how likely a result is, plus its profit margin. Remove each site’s margin, average every site that prices the bet, and you get a better guide to each result’s true chance than any one site’s odds. Kalshi and Polymarket count three times as much, because when they disagree with the sportsbooks, the sportsbooks usually move toward them by kickoff. When one site pays more than that chance deserves, the bet is listed here, ranked by how much it overpays. The green number is the expected profit per $100 bet.</p>
 <p class=note style="margin:-22px 0 22px">Kalshi and Polymarket odds are shown after their trading fee.</p>
 </div></section>
 
 <section class=band><div class=wrap>
-<div class=stats>
+<div class="stats three">
 <a class=stat href="best-prices.html" style="color:inherit;text-decoration:none"><div class=v>{len(M)}</div><div class=l>upcoming matches</div></a>
 <a class=stat href="about.html#covered" style="color:inherit;text-decoration:none"><div class=v>{len(SITES)}</div><div class=l>sportsbooks and prediction markets</div></a>
 <a class=stat href="#best" style="color:inherit;text-decoration:none"><div class=v id=nbets>{n_value}</div><div class=l id=nbets-l>upcoming bet{'' if n_value == 1 else 's'} paying more than {'it' if n_value == 1 else 'they'} should</div></a>
-{record_tile_html}
 </div></div></section>
 
 <section class=section style="padding-top:18px"><div class=wrap>
