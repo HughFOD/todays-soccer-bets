@@ -422,11 +422,13 @@ def test_results_page_lists_every_settled_bet_with_filters():
 def test_extras_budget_spreads_credits_to_renewal():
     import pandas as pd
     from markets import extras
-    assert extras.days_to_renewal(pd.Timestamp("2026-11-16")) == 14
-    assert extras.days_to_renewal(pd.Timestamp("2026-11-30")) == 30
-    assert extras.days_to_renewal(pd.Timestamp("2027-02-27")) == 1      # renews on the 28th in February
-    # 2,000 left with 14 days to go: keep 300 back and 60 a day for the odds (plus a spare day), share the rest evenly
-    assert round(extras.budget(2000, 60, pd.Timestamp("2026-11-16"))) == round((2000 - 300 - 60 * 14) / 14)
+    assert extras.days_to_renewal(pd.Timestamp("2026-11-16")) == 15
+    assert extras.days_to_renewal(pd.Timestamp("2026-11-30")) == 1
+    assert extras.days_to_renewal(pd.Timestamp("2026-12-01")) == 31
+    assert extras.days_to_renewal(pd.Timestamp("2026-12-31")) == 1      # renews on January 1
+    assert extras.days_to_renewal(pd.Timestamp("2027-02-27")) == 2
+    # 2,000 left with 15 days to go: keep 300 back and 60 a day for the odds (plus a spare day), share the rest evenly
+    assert round(extras.budget(2000, 60, pd.Timestamp("2026-11-16"))) == round((2000 - 300 - 60 * 15) / 15)
     assert extras.budget(500, 60, pd.Timestamp("2026-11-16")) == 0
 
 
