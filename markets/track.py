@@ -957,12 +957,29 @@ def results_page(L: pd.DataFrame, stamp: str) -> str:
 </body></html>"""
 
 
-def headline(L: pd.DataFrame) -> tuple[str, str] | None:
-    """Homepage tile: the record so far, e.g. ("22–4", "won–lost so far · +$149 from $100 on each")."""
-    if not len(L):
-        return None
-    g = L[L["result"].isin(["won", "lost", "push", "half won", "half lost"])]
+def headline(L: pd.DataFrame) -> dict | None:
+    """The record so far for the top of the homepage: bets won and lost, how many were settled, the profit at $100 a
+    bet and the day the first one was listed."""
+    g = L[L["result"].isin(SETTLED)] if len(L) else L
     if not len(g):
         return None
-    w, lo = int(g["result"].isin(["won", "half won"]).sum()), int(g["result"].isin(["lost", "half lost"]).sum())
-    return f"{w}–{lo}", f"won–lost so far\n{_usd(g['profit'].sum())} profit at $100 a bet"
+    return {"won": int(g["result"].isin(["won", "half won"]).sum()), "lost": int(g["result"].isin(["lost", "half lost"]).sum()),
+            "n": len(g), "profit": float(g["profit"].sum()),
+            "since": pd.to_datetime(L["flagged_at"], utc=True).min().tz_convert("America/New_York")}
+
+
+def example(L: pd.DataFrame) -> dict | None:
+    """The bet the homepage explains in words: always the latest settled "team to win" bet, won or lost, so it's
+    never a hand-picked winner."""
+    if not len(L):
+        return None
+    g = L[L["result"].isin(["won", "lost"]) & (L["kind"] == "result") & L["outcome"].isin(["h", "a"])]
+    if not len(g):
+        return None
+    ko = pd.to_datetime(g["kickoff"], utc=True)
+    r = g.loc[ko.idxmax()]
+    home = r["outcome"] == "h"
+    return {"team": r["home"] if home else r["away"], "other": r["away"] if home else r["home"],
+            "date": ko.max().tz_convert("America/New_York"), "site": str(r["sites"]).split(",")[0].strip(),
+            "n_sites": int(r["n_sites"]), "chance": float(r["chance"]), "odds": float(r["odds"]),
+            "edge": float(r["edge"]), "won": r["result"] == "won"}
