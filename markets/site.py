@@ -341,10 +341,13 @@ def score_html(rec: dict | None) -> str:
         return ""
     p = round(rec["profit"])
     word = "lost" if p < 0 else "won"
+    # more wins than losses but money lost looks like a mistake, so say why
+    why = (f"<p class=onebet>Why it lost money with more wins than losses: a winning bet made about ${rec['avg_win']:,.0f} on average, "
+           "but a losing bet cost the full $100.</p>" if p < 0 and rec["won"] > rec["lost"] else "")
     return (f'<div class=score><a href="results.html"><span class=v>{rec["won"]}\u2013{rec["lost"]}</span>'
             f"<span class=l>bets won and lost since {rec['since']:%b %-d}</span></a>"
             f'<a href="results.html"><span class="v {"neg" if p < 0 else "pos"}">{"\u2212" if p < 0 else "+"}${abs(p):,}</span>'
-            f"<span class=l>money {word}, if you had bet $100 on each</span></a></div>")
+            f"<span class=l>money {word}, if you had bet $100 on each</span></a></div>{why}")
 
 
 def example_html(x: dict | None) -> str:
@@ -352,12 +355,13 @@ def example_html(x: dict | None) -> str:
     if not x:
         return ""
     e = html.escape
-    chance, paid = chance_pair(x["chance"], 1 / x["odds"])
+    chance, paid = (f"{100 * v:.{1 if abs(x['chance'] - 1 / x['odds']) >= 0.001 else 2}f}%" for v in (x["chance"], 1 / x["odds"]))
     win, cents = 100 * (x["odds"] - 1), round(10000 * x["edge"])
     worth = f"{cents} cent{'' if cents == 1 else 's'}" if cents < 100 else f"${cents / 100:.2f}"
     result = (f"{e(x['team'])} won, so that bet made ${win:,.0f}. If they hadn\u2019t, it would have lost $100." if x["won"] else
               f"{e(x['team'])} didn\u2019t win, so that bet lost $100.")
-    return (f"<p class=onebet><b>One bet, explained:</b> {e(x['team'])} to beat {e(x['other'])} on {x['date']:%b %-d}. "
+    return (f"<p class=onebet><b>One bet, explained:</b> {e(x['team'])} to beat {e(x['other'])} on {x['date']:%b %-d}, the latest "
+            f"finished bet here on a team to win. "
             f"The average odds from {x['n_sites']} sites gave them {an(chance)} {chance} chance. {e(x['site'])}\u2019s odds "
             f"treated it as {an(paid)} {paid} chance, so a $100 bet would win ${win:,.0f}. If the average is right, that bet is worth about "
             f"{worth} more than it costs. {result}</p>")

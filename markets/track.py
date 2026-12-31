@@ -964,7 +964,7 @@ def headline(L: pd.DataFrame) -> dict | None:
     if not len(g):
         return None
     return {"won": int(g["result"].isin(["won", "half won"]).sum()), "lost": int(g["result"].isin(["lost", "half lost"]).sum()),
-            "n": len(g), "profit": float(g["profit"].sum()),
+            "profit": float(g["profit"].sum()), "avg_win": float(g.loc[g["result"] == "won", "profit"].mean()),
             "since": pd.to_datetime(L["flagged_at"], utc=True).min().tz_convert("America/New_York")}
 
 
@@ -974,6 +974,7 @@ def example(L: pd.DataFrame) -> dict | None:
     if not len(L):
         return None
     g = L[L["result"].isin(["won", "lost"]) & (L["kind"] == "result") & L["outcome"].isin(["h", "a"])]
+    g = g.dropna(subset=["home", "away", "sites", "n_sites", "chance", "odds", "edge", "kickoff"])
     if not len(g):
         return None
     ko = pd.to_datetime(g["kickoff"], utc=True)
