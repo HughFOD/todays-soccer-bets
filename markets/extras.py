@@ -36,7 +36,7 @@ EARLY_UNTIL = 13         # also fetch the next day's matches kicking off before 
 EARLY_SHARE = 0.5        # those may use at most this share of the day's credits
 MAX_SECONDS = 8 * 60     # stop fetching after this long (about 45 seconds is normal), so the update still publishes
 MAX_EVENTS = 60          # at most this many matches per run
-RENEWS_ON = 30           # the API plan renews on this day of each month (the last day in shorter months)
+RENEWS_ON = 1            # the API plan renews on this day of each month (in Nov and Dec 2026 it had not renewed on the 30th)
 RESERVE = 300            # credits always kept back for emergencies and hand-started runs
 FIRST_GUESS = 30         # credits one match is assumed to cost until the run has measured it
 # extra markets for the biggest competitions first, when the budget doesn't cover every match
